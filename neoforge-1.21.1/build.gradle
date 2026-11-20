@@ -1,0 +1,61 @@
+plugins {
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = "${mod_id}-neoforge-1.21.1"
+}
+version = "${mod_version}+1.21.1"
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+def commons = commonDirs('1.21.1')
+
+sourceSets {
+    main {
+        java {
+            srcDir project(':core').file('src/main/java')
+            commons.each { srcDir new File(it, 'src/main/java') }
+        }
+        resources { commons.each { srcDir new File(it, 'src/main/resources') } }
+    }
+}
+
+neoForge {
+    version = neoforge_version_1_21_1
+    mods {
+        create(mod_id) { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = file(findProperty('gameDir') ?: 'run')
+            systemProperty 'control_freak.smoke', (findProperty('smoke') ?: '').toString()
+            jvmArgument "-Xmx${findProperty('heap') ?: '3G'}"
+            programArguments.addAll '--width', '1280', '--height', '720'
+        }
+    }
+}
+
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    // -Pcontrolify puts controlify (3.x) + yacl in the dev run, only to test the controller link
+    if (findProperty('controlify')) {
+        runtimeOnly "maven.modrinth:controlify:RqsNKKLK"
+        runtimeOnly "maven.modrinth:yacl:7TVdVtxF"
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [version: project.version, mod_id: mod_id, mod_name: mod_name, mod_description: mod_description, mod_authors: mod_authors, mod_license: mod_license]
+    inputs.properties props
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
