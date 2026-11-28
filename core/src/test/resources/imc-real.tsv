@@ -1,0 +1,310 @@
+id	name	category	mod	place	placeLabel	modDefault	current
+key.jump	Jump	key.categories.movement	Minecraft	GAME	In game	1:32:0	1:32:0
+key.sneak	Sneak	key.categories.movement	Minecraft	GAME	In game	1:340:0	1:340:0
+key.sprint	Sprint	key.categories.movement	Minecraft	GAME	In game	1:341:0	1:341:0
+key.left	Strafe Left	key.categories.movement	Minecraft	GAME	In game	1:65:0	1:65:0
+key.right	Strafe Right	key.categories.movement	Minecraft	GAME	In game	1:68:0	1:68:0
+key.back	Walk Backwards	key.categories.movement	Minecraft	GAME	In game	1:83:0	1:83:0
+key.forward	Walk Forwards	key.categories.movement	Minecraft	GAME	In game	1:87:0	1:87:0
+key.attack	Attack/Destroy	key.categories.gameplay	Minecraft	GAME	In game	2:0:0	2:0:0
+key.dragon_change_view	Change 3rd person camera for dragon	key.categories.gameplay	Minecraft	ANY	Everywhere	1:296:0	1:296:0
+key.dragon_fireAttack	Dragon Breath	key.categories.gameplay	Minecraft	ANY	Everywhere	1:82:0	1:82:0
+key.dragon_down	Dragon Down	key.categories.gameplay	Minecraft	ANY	Everywhere	1:88:0	1:49:2
+key.dragon_strike	Dragon Strike	key.categories.gameplay	Minecraft	ANY	Everywhere	1:71:0	1:71:0
+key.pickItem	Pick Block	key.categories.gameplay	Minecraft	ANY	Everywhere	2:2:0	2:2:0
+key.use	Use Item/Place Block	key.categories.gameplay	Minecraft	ANY	Everywhere	2:1:0	2:1:0
+key.drop	Drop Selected Item	key.categories.inventory	Minecraft	ANY	Everywhere	1:81:0	1:81:0
+key.hotbar.1	Hotbar Slot 1	key.categories.inventory	Minecraft	ANY	Everywhere	1:49:0	1:49:0
+key.hotbar.2	Hotbar Slot 2	key.categories.inventory	Minecraft	ANY	Everywhere	1:50:0	1:50:0
+key.hotbar.3	Hotbar Slot 3	key.categories.inventory	Minecraft	ANY	Everywhere	1:51:0	1:51:0
+key.hotbar.4	Hotbar Slot 4	key.categories.inventory	Minecraft	ANY	Everywhere	1:52:0	1:52:0
+key.hotbar.5	Hotbar Slot 5	key.categories.inventory	Minecraft	ANY	Everywhere	1:53:0	1:53:0
+key.hotbar.6	Hotbar Slot 6	key.categories.inventory	Minecraft	ANY	Everywhere	1:54:0	1:54:0
+key.hotbar.7	Hotbar Slot 7	key.categories.inventory	Minecraft	ANY	Everywhere	1:55:0	1:55:0
+key.hotbar.8	Hotbar Slot 8	key.categories.inventory	Minecraft	ANY	Everywhere	1:56:0	1:56:0
+key.hotbar.9	Hotbar Slot 9	key.categories.inventory	Minecraft	ANY	Everywhere	1:57:0	1:57:0
+key.inventory	Open/Close Inventory	key.categories.inventory	Minecraft	ANY	Everywhere	1:69:0	1:69:0
+key.swapOffhand	Swap Item With Off Hand	key.categories.inventory	Minecraft	ANY	Everywhere	1:70:0	1:70:0
+key.loadToolbarActivator	Load Hotbar Activator	key.categories.creative	Minecraft	ANY	Everywhere	1:88:0	1:88:0
+key.saveToolbarActivator	Save Hotbar Activator	key.categories.creative	Minecraft	ANY	Everywhere	1:67:0	1:67:0
+key.playerlist	List Players	key.categories.multiplayer	Minecraft	GAME	In game	1:258:0	1:258:0
+key.chat	Open Chat	key.categories.multiplayer	Minecraft	GAME	In game	1:84:0	1:84:0
+key.command	Open Command	key.categories.multiplayer	Minecraft	GAME	In game	1:47:0	1:47:0
+key.socialInteractions	Social Interactions Screen	key.categories.multiplayer	Minecraft	ANY	Everywhere	1:80:0	1:80:0
+key.advancements	Advancements	key.categories.misc	Minecraft	ANY	Everywhere	1:76:0	1:76:0
+key.special_ability	Alex's Caves Special Ability	key.categories.misc	Minecraft	ANY	Everywhere	1:71:0	1:258:3
+key.dynamic_fps.toggle_disabled	Disable Dynamic FPS (Toggle)	key.categories.misc	Dynamic FPS	ANY	Everywhere	none	none
+key.dynamic_fps.toggle_forced	Force Unfocused Mode (Toggle)	key.categories.misc	Dynamic FPS	ANY	Everywhere	none	none
+key.spectatorOutlines	Highlight Players (Spectators)	key.categories.misc	Minecraft	ANY	Everywhere	none	none
+gnetum.config.keyMapping	Open Gnetum Config	key.categories.misc	Gnetum	GAME	In game	1:269:0	1:269:0
+key.screenshot	Take Screenshot	key.categories.misc	Minecraft	ANY	Everywhere	1:291:0	1:291:0
+key.smoothCamera	Toggle Cinematic Camera	key.categories.misc	Minecraft	GAME	In game	none	none
+key.fullscreen	Toggle Fullscreen	key.categories.misc	Minecraft	ANY	Everywhere	1:300:0	1:300:0
+key.togglePerspective	Toggle Perspective	key.categories.misc	Minecraft	GAME	In game	1:294:0	1:294:0
+accessories.key.open_accessories_screen	Open Accessories Screen	accessories.key.category.accessories	Accessories	ANY	Everywhere	1:72:0	1:293:0
+key.aether.gravitite_jump_ability.desc	Activate Gravitite Jump	key.aether.category	The Aether	ANY	Everywhere	1:32:0	1:81:3
+key.aether.open_accessories.desc	Open/Close Accessories Inventory	key.aether.category	The Aether	ANY	Everywhere	1:73:0	1:89:3
+key.aether.invisibility_toggle.desc	Toggle Invisibility	key.aether.category	The Aether	ANY	Everywhere	1:86:0	1:69:2
+key.apotheosis.toggle_radial_mining	Change Radial Mining Mode	key.categories.apotheosis	Apotheosis	GAME	In game	1:79:2	1:77:2
+key.apotheosis.compare_equipment	Compare Hovered Equipment	key.categories.apotheosis	Apotheosis	GUI	In menus	1:340:0	none
+key.apotheosis.link_item_to_chat	Link Hovered Item to Chat	key.categories.apotheosis	Apotheosis	GUI	In menus	1:84:1	none
+key.apotheosis.open_world_tier_select	Open World Tier Select	key.categories.apotheosis	Apotheosis	GAME	In game	1:84:2	1:72:1
+key.apotheosis.toggle_attribute_bonuses	Toggle Boots Attribute Bonuses	key.categories.apotheosis	Apotheosis	GAME	In game	1:75:2	none
+key.ars_nouveau.next_slot	(Spell Book) Next Slot	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:88:0	1:86:3
+key.ars_nouveau.open_book	(Spell Book) Open Book	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:67:0	1:69:3
+key.ars_nouveau.previous_slot	(Spell Book) Previous Slot	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:90:0	1:90:0
+key.ars_nouveau.head_curio_hotkey	Head Curio Menu	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:71:0	1:72:3
+key.ars_nouveau.open_documentation	Open Documentation	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:341:0	1:294:3
+key.ars_nouveau.qc1	Quick Cast Slot 01	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:49:3
+key.ars_nouveau.qc2	Quick Cast Slot 02	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:50:3
+key.ars_nouveau.qc3	Quick Cast Slot 03	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:51:3
+key.ars_nouveau.qc4	Quick Cast Slot 04	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:52:3
+key.ars_nouveau.qc5	Quick Cast Slot 05	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:53:3
+key.ars_nouveau.qc6	Quick Cast Slot 06	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:54:3
+key.ars_nouveau.qc7	Quick Cast Slot 07	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:55:3
+key.ars_nouveau.qc8	Quick Cast Slot 08	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:56:3
+key.ars_nouveau.qc9	Quick Cast Slot 09	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:57:3
+key.ars_nouveau.qc10	Quick Cast Slot 10	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	1:48:3
+key.ars_nouveau.familiar_toggle	Summon/Dispel Familiar	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	none	none
+key.ars_nouveau.selection_hud	Toggle Selection HUD	key.category.ars_nouveau.general	Ars Nouveau	ANY	Everywhere	1:86:0	1:84:3
+key.ars_additions.open_lectern	[Ars Additions] Activate Warp Index	key.category.ars_nouveau.general	Ars Additions	GAME	In game	none	none
+key.ars_elemental.open_pouch	[Elemental] Open trinkets pouch	key.category.ars_nouveau.general	Ars Elemental	ANY	Everywhere	1:74:0	1:84:1
+keybinds.bettercombat.feint	Feint	Better Combat	Better Combat	ANY	Everywhere	none	none
+keybinds.bettercombat.toggle_mine_with_weapons	Toggle Mine with weapons	Better Combat	Better Combat	ANY	Everywhere	none	none
+key.carry.desc	Carry	key.carry.category	Carry On	ANY	Everywhere	none	none
+key.cataclysm.ability	Cataclysm Ability	key.categories.cataclysm	L_Ender's Cataclysm 1.21.1	ANY	Everywhere	1:86:0	1:86:0
+key.cataclysm.boots_ability	Cataclysm Boots Ability	key.categories.cataclysm	L_Ender's Cataclysm 1.21.1	ANY	Everywhere	1:86:0	1:88:1
+key.cataclysm.chestplate_ability	Cataclysm Chestplate Ability	key.categories.cataclysm	L_Ender's Cataclysm 1.21.1	ANY	Everywhere	1:89:0	1:67:3
+key.cataclysm.helmet_ability	Cataclysm Helmet Ability	key.categories.cataclysm	L_Ender's Cataclysm 1.21.1	ANY	Everywhere	1:67:0	1:96:0
+keybinds.combat_roll.roll	Roll	combat_roll.mod_name	Combat Roll	ANY	Everywhere	1:82:0	1:69:1
+key.constructionwand.wand_option	Wand Options	key.constructionwand.category	Construction Wand KOTS	ANY	Everywhere	1:341:0	1:299:0
+keyinfo.copycats.fill_copycat	Fill Copycat with Material	Copycats	Create: Copycats+	ANY	Everywhere	1:342:0	1:52:2
+create.keyinfo.toolbelt	Access Nearby Toolboxes	Create	Create	ANY	Everywhere	1:342:0	1:52:1
+create.keyinfo.alt_modifier	Alt Modifier	Create	Create	ANY	Everywhere	1:342:0	1:86:2
+create.keyinfo.ctrl_modifier	Ctrl Modifier	Create	Create	ANY	Everywhere	1:341:0	1:50:2
+create.keyinfo.toolmenu	Focus Schematic Overlay	Create	Create	ANY	Everywhere	1:342:0	1:79:3
+create.keyinfo.rotate_menu	Open Block Rotation Menu	Create	Create	ANY	Everywhere	none	none
+create.keyinfo.shift_modifier	Shift Modifier	Create	Create	ANY	Everywhere	1:340:0	1:67:2
+simulated.keyinfo.rotate_mode	Physics Staff Rotate Mode	Create Simulated	Create Simulated	ANY	Everywhere	1:258:0	1:50:1
+simulated.keyinfo.scroll_down	Scroll Down	Create Simulated	Create Simulated	ANY	Everywhere	none	none
+simulated.keyinfo.scroll_up	Scroll Up	Create Simulated	Create Simulated	ANY	Everywhere	none	none
+key.curios.open.desc	Open/Close Curios Inventory	key.curios.category	Curios API	ANY	Everywhere	1:71:0	1:73:3
+key.eidolon_repraised.open_docs	Open Codex	key.categories.eidolon_repraised	Eidolon:Repraised	ANY	Everywhere	1:341:0	1:295:0
+key.embersatlas.open_settings	Atlas settings	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	none	none
+key.embersatlas.enlarge_minimap	Enlarge minimap	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:90:0	1:77:3
+key.embersatlas.marker_list	Marker list	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:85:0	1:85:0
+key.embersatlas.zoom_in	Minimap zoom in	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:73:0	1:73:0
+key.embersatlas.zoom_out	Minimap zoom out	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:79:0	1:79:0
+key.embersatlas.new_marker	New marker here	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:66:0	1:66:0
+key.embersatlas.cycle_look	Next map style	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	none	none
+key.embersatlas.open_world_map	Open world map	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	1:77:0	1:77:0
+key.embersatlas.ping	Ping	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	2:2:0	1:53:1
+key.embersatlas.switch_preset	Switch minimap preset	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	none	none
+key.embersatlas.temporary_marker	Temporary marker where you look	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	none	none
+key.embersatlas.toggle_minimap	Toggle minimap	key.categories.embersatlas	Ember's Atlas	ANY	Everywhere	none	none
+key.embersquesting.center	Center on selected quest	key.categories.embersquesting	Ember's Questing	GUI	In menus	1:67:0	none
+key.embersquesting.fit	Fit quest map to view	key.categories.embersquesting	Ember's Questing	GUI	In menus	1:70:0	none
+key.embersquesting.open	Open quest book	key.categories.embersquesting	Ember's Questing	ANY	Everywhere	1:75:0	1:75:0
+key.embersquesting.inbox	Open quest inbox	key.categories.embersquesting	Ember's Questing	GUI	In menus	1:73:0	none
+key.embersquesting.todo	Open quest to-do list	key.categories.embersquesting	Ember's Questing	GUI	In menus	1:78:0	1:54:1
+key.embersquesting.pin	Pin selected quest	key.categories.embersquesting	Ember's Questing	GUI	In menus	1:80:0	1:84:0
+key.embersquesting.layer_down	Preview layer down (sneak: move back)	key.categories.embersquesting	Ember's Questing	GAME	In game	1:264:0	none
+key.embersquesting.layer_up	Preview layer up (sneak: move away)	key.categories.embersquesting	Ember's Questing	GAME	In game	1:265:0	none
+key.embersquesting.rotate_preview	Rotate build preview	key.categories.embersquesting	Ember's Questing	GAME	In game	1:82:0	none
+key.embersquesting.preview_missing	Show missing preview blocks	key.categories.embersquesting	Ember's Questing	GAME	In game	1:72:0	1:72:0
+key.embersquesting.preview_left	Switch preview view (sneak: move left)	key.categories.embersquesting	Ember's Questing	GAME	In game	1:263:0	none
+key.embersquesting.preview_right	Switch preview view (sneak: move right)	key.categories.embersquesting	Ember's Questing	GAME	In game	1:262:0	none
+key.embersquesting.debug	Toggle debug overlay	key.categories.embersquesting	Ember's Questing	ANY	Everywhere	none	none
+key.embersquesting.edit	Toggle quest edit mode	key.categories.embersquesting	Ember's Questing	GUI	In menus	none	none
+key.embersquesting.tracker	Toggle quest tracker	key.categories.embersquesting	Ember's Questing	ANY	Everywhere	none	none
+embersclaims.key.map	Open claim map	embersclaims.key.category	Ember's Teams and Claims	GAME	In game	1:78:0	1:77:1
+embersclaims.key.party	Open party screen	embersclaims.key.category	Ember's Teams and Claims	GAME	In game	none	none
+embersclaims.key.borders_hold	Show claim borders while held	embersclaims.key.category	Ember's Teams and Claims	GAME	In game	none	none
+embersclaims.key.borders	Toggle claim borders	embersclaims.key.category	Ember's Teams and Claims	GAME	In game	none	none
+key.entityculling.toggle	Debug toggle culling	text.entityculling.title	EntityCulling	ANY	Everywhere	none	none
+key.familiarslib.screen_key	Open Familiar Selection Screen	key.familiarslib.summoning_keys	FamiliarsLib	GAME	In game	1:72:0	1:89:1
+key.familiarslib.summoning_key	Summon/Unsummon Familiar	key.familiarslib.summoning_keys	FamiliarsLib	GAME	In game	1:88:0	1:54:1
+key.fieldguide.open	Open Field Guide	category.fieldguide.main	Field Guide	ANY	Everywhere	1:66:0	1:71:1
+key.fieldguide.scan	Start Scanning	category.fieldguide.main	Field Guide	ANY	Everywhere	none	none
+key.control_freak.cycle	Next profile	key.categories.control_freak	Control Freak	GAME	In game	none	none
+key.control_freak.open	Open Key Binds	key.categories.control_freak	Control Freak	GAME	In game	none	none
+key.gtbcs_spell_lib.lore_item_next	Lore Item Next Page	key.categories.gtbcs_spell_lib	GTBC's SpellLib	ANY	Everywhere	1:262:0	1:67:1
+key.gtbcs_spell_lib.lore_item_previous	Lore Item Previous Page	key.categories.gtbcs_spell_lib	GTBC's SpellLib	ANY	Everywhere	1:263:0	1:90:2
+key.gear_balancer.open	Open Gear Balancer	key.categories.gear_balancer	Gear Balancer	ANY	Everywhere	none	none
+key.hexerei.book_hovering_recipe	Show Recipe	hexerei.key.category.book_hovering	Hexerei	GAME	In game	1:82:0	1:294:1
+key.hexerei.book_hovering_uses	Show Uses	hexerei.key.category.book_hovering	Hexerei	GAME	In game	1:85:0	1:85:3
+key.hexerei.broomDismount	Dismount	hexerei.key.category.broom	Hexerei	GAME	In game	1:340:0	none
+key.hexerei.broomDown	Down	hexerei.key.category.broom	Hexerei	GAME	In game	1:341:0	none
+key.hexerei.broomUp	Up	hexerei.key.category.broom	Hexerei	GAME	In game	1:32:0	none
+key.hexerei.broomActivate	Broom Activate	hexerei.key.category.broom	Hexerei	GAME	In game	1:71:0	1:96:2
+key.hexerei.glasses_zoom	Zoom	hexerei.key.category.glasses	Hexerei	GAME	In game	1:90:0	none
+key.hollowmarch.activate_lucky_clover	Activate Armor Ability	key.categories.hollowmarch	Hollowmarch	ANY	Everywhere	1:82:0	2:3:0
+key.immersiveoverlays.settings	Open Config	key.category.immersiveoverlays.keybinds	Immersive Overlays	ANY	Everywhere	none	none
+key.immersiveoverlays.toggle	Toggle Overlays	key.category.immersiveoverlays.keybinds	Immersive Overlays	ANY	Everywhere	none	none
+inventorio.keys.rocket_boost	Firework Rocket Boost	inventorio.keys.category	Inventorio	ANY	Everywhere	none	none
+inventorio.keys.next_utility	Next Utility	inventorio.keys.category	Inventorio	ANY	Everywhere	2:3:0	1:81:1
+inventorio.keys.open_global_settings	Open Inventorio Global Settings	inventorio.keys.category	Inventorio	ANY	Everywhere	1:79:0	1:301:0
+inventorio.keys.open_player_settings	Open Inventorio Player Settings	inventorio.keys.category	Inventorio	ANY	Everywhere	1:73:0	1:298:0
+inventorio.keys.prev_utility	Previous Utility	inventorio.keys.category	Inventorio	ANY	Everywhere	2:4:0	1:71:3
+inventorio.keys.empty_utility	Switch to Empty Utility Slot	inventorio.keys.category	Inventorio	ANY	Everywhere	none	none
+inventorio.keys.use_utility	Use Utility	inventorio.keys.category	Inventorio	ANY	Everywhere	none	none
+iris.keybind.reload	Reload Shaders	iris.keybinds	Iris	ANY	Everywhere	1:82:0	1:45:0
+iris.keybind.shaderPackSelection	Shaderpack Selection Screen	iris.keybinds	Iris	ANY	Everywhere	1:79:0	1:89:0
+iris.keybind.toggleShaders	Toggle Shaders	iris.keybinds	Iris	ANY	Everywhere	1:75:0	1:96:3
+iris.keybind.wireframe	Wireframe (SP only)	iris.keybinds	Iris	ANY	Everywhere	none	none
+key.irons_spellbooks.spellbook_cast	Cast Selected Spell	key.irons_spellbooks.group_1	Iron's Spells 'n Spellbooks	GAME	In game	1:86:0	1:66:2
+key.irons_spellbooks.spell_bar_modifier	Spell Bar Scroll Modifier	key.irons_spellbooks.group_1	Iron's Spells 'n Spellbooks	GAME	In game	1:342:0	1:293:1
+key.irons_spellbooks.spell_wheel	Spell Wheel Hold	key.irons_spellbooks.group_1	Iron's Spells 'n Spellbooks	GAME	In game	1:82:0	1:54:2
+key.irons_spellbooks.spell_wheel_toggle	Spell Wheel Toggle	key.irons_spellbooks.group_1	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_1	Quick Cast Slot 01	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_2	Quick Cast Slot 02	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_3	Quick Cast Slot 03	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_4	Quick Cast Slot 04	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_5	Quick Cast Slot 05	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_6	Quick Cast Slot 06	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_7	Quick Cast Slot 07	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_8	Quick Cast Slot 08	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_9	Quick Cast Slot 09	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_10	Quick Cast Slot 10	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_11	Quick Cast Slot 11	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_12	Quick Cast Slot 12	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_13	Quick Cast Slot 13	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_14	Quick Cast Slot 14	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.irons_spellbooks.spell_quick_cast_15	Quick Cast Slot 15	key.irons_spellbooks.group_2	Iron's Spells 'n Spellbooks	GAME	In game	none	none
+key.jei.cheatOneItem	Cheat One Item	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:0	1:66:2
+key.jei.cheatOneItem2	Cheat One Item (Alternate)	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:0	1:293:1
+key.jei.cheatOneItemToInventory	Cheat One Item to Inventory	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:3	1:72:0
+key.jei.cheatItemStack	Cheat One Stack	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:1	1:295:3
+key.jei.cheatItemStack2	Cheat One Stack (Alternate)	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:2:0	1:54:2
+key.jei.cheatItemStackToInventory	Cheat One Stack to Inventory	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:3	1:73:1
+key.jei.toggleCheatMode	Toggle Cheat Mode	jei.key.category.cheat.mode	Just Enough Items	GUI	In menus	none	none
+key.jei.copy.recipe.id	Copy Recipe ID to Clipboard	jei.key.category.dev.tools	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleHideIngredient	Hide Ingredient	jei.key.category.edit.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:2	1:258:0
+key.jei.toggleWildcardHideIngredient	Hide Ingredient (With Wildcard)	jei.key.category.edit.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:2	1:54:1
+key.jei.toggleEditMode	Toggle Hide Ingredients Mode	jei.key.category.edit.mode	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleCheatModeConfigButton	Toggle Cheat Mode	jei.key.category.hover.config.button	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:2	1:61:0
+key.jei.toggleHideIngredientsWhenNotSearching	Toggle Hide Ingredients When Not Searching	jei.key.category.hover.config.button	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:2	1:84:0
+key.jei.bookmark	Add/Remove Bookmark	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:65:0	1:32:0
+key.jei.maxTransferRecipeBookmark	Craft Bookmarked Recipe (Many)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:2	1:77:1
+key.jei.transferRecipeBookmark	Craft Bookmarked Recipe (One)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:1	1:294:0
+key.jei.quickMove	Quick Move Ghost Item	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:1	1:96:2
+key.jei.shareToChat	Share Item to Chat	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	none	none
+key.jei.showRecipe	Show Recipe for Hovered Ingredient	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:82:0	1:83:0
+key.jei.showRecipe2	Show Recipe for Hovered Ingredient (Alternate)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:0	1:65:0
+key.jei.showUses	Show Uses for Hovered Ingredient	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:85:0	1:68:0
+key.jei.showUses2	Show Uses for Hovered Ingredient (Alternate)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:0	1:87:0
+key.jei.nextPage	Next Page	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.previousPage	Previous Page	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.focusSearch	Select Search Bar	jei.key.category.overlays	Just Enough Items	GUI	In menus	1:70:2	1:294:0
+key.jei.toggleBookmarkOverlay	Show/Hide Bookmarked Ingredients	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleOverlay	Show/Hide JEI Overlays	jei.key.category.overlays	Just Enough Items	GUI	In menus	1:79:2	1:68:0
+key.jei.closeRecipeGui	Close Recipes GUI	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:256:0	1:96:2
+key.jei.maxTransferRecipeGui	Craft Hovered Recipe (Many)	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.transferRecipeGui	Craft Hovered Recipe (One)	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.recipeForward	Next Recipe	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.nextCategory	Next Recipe Category	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:267:1	1:72:0
+key.jei.nextRecipePage	Next Recipe Page	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:267:0	1:66:2
+key.jei.pauseRecipeCycling	Pause Recipe Ingredient Cycling	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:340:0	1:54:2
+key.jei.recipeBack	Previous Recipe	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:259:0	1:65:0
+key.jei.previousCategory	Previous Recipe Category	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:266:1	1:32:0
+key.jei.previousRecipePage	Previous Recipe Page	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:266:0	1:83:0
+key.jei.clearSearchBar	Clear Search Filter	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:0	1:78:3
+key.jei.nextSearch	Next Search	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:264:3	1:264:3
+key.jei.previousSearch	Previous Search	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:265:3	1:265:3
+key.jade.narrate	Narrate	modmenu.nameTranslation.jade	Jade	GAME	In game	1:325:0	1:325:0
+key.jade.config	Open Config	modmenu.nameTranslation.jade	Jade	GAME	In game	1:320:0	1:320:0
+key.jade.show_details	Show Details	modmenu.nameTranslation.jade	Jade	GAME	In game	1:340:0	1:78:3
+key.jade.show_overlay	Show Overlay	modmenu.nameTranslation.jade	Jade	GAME	In game	1:321:0	1:295:3
+key.jade.show_recipes	Show Recipes	modmenu.nameTranslation.jade	Jade	GAME	In game	1:323:0	1:44:0
+key.jade.show_uses	Show Uses	modmenu.nameTranslation.jade	Jade	GAME	In game	1:324:0	1:293:2
+key.jade.toggle_liquid	Toggle Fluid	modmenu.nameTranslation.jade	Jade	GAME	In game	1:322:0	1:74:3
+key.kubejs.kubedex	Kubedex	key.categories.kubejs	KubeJS	ANY	Everywhere	1:75:0	1:82:2
+key.legendary_monsters.fiery_boots_ability	Legendary Monsters Boots Ability	key.categories.legendary_monsters	legendary_monsters	ANY	Everywhere	1:88:0	2:4:0
+key.legendary_monsters.mossy_chestplate_ability	Legendary Monsters Chestplate Ability	key.categories.legendary_monsters	legendary_monsters	ANY	Everywhere	1:82:0	1:82:3
+key.legendary_monsters.helmet_ability	Helmet ability	key.categories.legendary_monsters	legendary_monsters	ANY	Everywhere	1:67:0	1:70:3
+key.legendary_monsters.roar_ability	Roar ability	key.categories.legendary_monsters	legendary_monsters	ANY	Everywhere	1:82:0	1:90:1
+key.modernfix.config	Open config screen	key.modernfix	ModernFix	ANY	Everywhere	none	none
+key.phobiafilter.cover_all	Cover every mob	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	1:297:0	1:297:0
+key.phobiafilter.nearby	List nearby mobs by name	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	1:298:0	1:78:0
+key.phobiafilter.settings	Open settings	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	none	none
+placebo.toggleTrails	Toggle Supporter Trails	key.categories.placebo	Placebo	ANY	Everywhere	1:329:0	1:70:1
+placebo.toggleWings	Toggle Supporter Wings	key.categories.placebo	Placebo	ANY	Everywhere	1:328:0	1:82:1
+key.ponder.ponder	Ponder	key.categories.ponder	Ponder	ANY	Everywhere	1:87:0	1:71:2
+quark.emote.no	No	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.yes	Yes	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.wave	Wave	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.salute	Salute	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.cheer	Cheer	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.clap	Clap	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.think	Think	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.point	Point	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.shrug	Shrug	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.headbang	Headbang	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.weep	Weep	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.emote.facepalm	Facepalm	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.dance	Dance (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.tpose	T-Pose (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.dab	Dab (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.jet	Jet (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.exorcist	Exorcist (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.patreon_emote.zombie	Zombie (Patreon)	quark.gui.keygroup.emote	Quark	ANY	Everywhere	none	none
+quark.keybind.transfer_extract	Extract Items	quark.gui.keygroup.inv	Quark	GUI	In menus	none	none
+quark.keybind.transfer_insert	Insert Items	quark.gui.keygroup.inv	Quark	GUI	In menus	none	none
+quark.keybind.shift_lock	Shift Lock	quark.gui.keygroup.inv	Quark	GUI	In menus	none	none
+quark.keybind.sort_player	Sort Player Inventory	quark.gui.keygroup.inv	Quark	ANY	Everywhere	none	none
+quark.keybind.sort_container	Sort Target Inventory	quark.gui.keygroup.inv	Quark	GUI	In menus	none	none
+quark.keybind.back	Back	quark.gui.keygroup.misc	Quark	ANY	Everywhere	2:3:0	1:258:2
+quark.keybind.camera_mode	Camera Mode	quark.gui.keygroup.misc	Quark	ANY	Everywhere	1:301:0	1:51:1
+quark.keybind.change_hotbar	Hotbar Swapper	quark.gui.keygroup.misc	Quark	ANY	Everywhere	1:90:0	1:96:1
+quark.keybind.narrator_full_readout	Narrator Full Readout	quark.gui.keygroup.misc	Quark	ANY	Everywhere	none	none
+quark.keybind.narrator_readout	Narrator Readout	quark.gui.keygroup.misc	Quark	ANY	Everywhere	none	none
+quark.keybind.lock_rotation	Rotation Lock	quark.gui.keygroup.misc	Quark	ANY	Everywhere	1:75:0	1:81:2
+quark.keybind.variant_selector	Variant Selector	quark.gui.keygroup.misc	Quark	ANY	Everywhere	1:82:0	1:84:2
+quark.keybind.autorun	Walk Automatically	quark.gui.keygroup.misc	Quark	ANY	Everywhere	none	none
+key.familiarslib.familiar_quick_summon_1	Quick Summon Familiar 01	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_2	Quick Summon Familiar 02	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_3	Quick Summon Familiar 03	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_4	Quick Summon Familiar 04	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_5	Quick Summon Familiar 05	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_6	Quick Summon Familiar 06	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_7	Quick Summon Familiar 07	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_8	Quick Summon Familiar 08	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_9	Quick Summon Familiar 09	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.familiarslib.familiar_quick_summon_10	Quick Summon Familiar 10	key.familiarslib.quick_summoning_keys	FamiliarsLib	GAME	In game	none	none
+key.refinedstorage.clear_crafting_grid_matrix_to_inventory	Clear Crafting Grid matrix to inventory	mod.refinedstorage	Refined Storage	ANY	Everywhere	none	none
+key.refinedstorage.clear_crafting_grid_matrix_to_network	Clear Crafting Grid matrix to network	mod.refinedstorage	Refined Storage	GUI	In menus	1:88:2	1:87:0
+key.refinedstorage.focus_search_bar	Focus search bar	mod.refinedstorage	Refined Storage	ANY	Everywhere	1:258:0	1:49:1
+key.refinedstorage.open_portable_grid	Open Portable Grid	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.refinedstorage.open_wireless_autocrafting_monitor	Open Wireless Autocrafting Monitor	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.refinedstorage.open_wireless_grid	Open Wireless Grid	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.refinedstorage_quartz_arsenal.open_wireless_crafting_grid	Open Wireless Crafting Grid	mod.refinedstorage_quartz_arsenal	Refined Storage - Quartz Arsenal	GAME	In game	none	none
+key.reliable_remover.emi_delete	EMI Delete	category.reliable_remover	Reliable Remover	ANY	Everywhere	1:261:0	1:70:2
+key.reliable_remover.jei_delete	JEI Delete	category.reliable_remover	Reliable Remover	ANY	Everywhere	1:261:0	1:51:2
+key.scrollabletooltips.scroll	Hold to Scroll Tooltips	key.categories.scrollabletooltips	Scrollable Tooltips	GUI	In menus	1:341:0	1:258:0
+key.simplyswords.mainhand_ability	Use Mainhand Weapon Ability	key.categories.simplyswords	Simply Swords	ANY	Everywhere	none	none
+key.simplyswords.offhand_ability	Use Offhand Weapon Ability	key.categories.simplyswords	Simply Swords	ANY	Everywhere	none	none
+key.simplytooltips.capture_gif	Capture Tooltip GIF	simplytooltips.key.category	Simply Tooltips	ANY	Everywhere	1:72:0	1:48:0
+key.simplytooltips.cycle_tab	Cycle Tooltip Tab	simplytooltips.key.category	Simply Tooltips	ANY	Everywhere	1:71:0	1:88:2
+key.sophisticatedbackpacks.open_backpack	Open Backpack	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	OTHER	Special (BackpackKeyConflictContext)	1:66:0	1:294:0
+key.sophisticatedbackpacks.inventory_interaction	Run Inventory Interaction Upgrades	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	GAME	In game	1:67:0	1:85:1
+key.sophisticatedbackpacks.tool_swap	Swap tool based on current block/entity	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	GAME	In game	none	none
+key.sophisticatedbackpacks.toggle_upgrade_1	Switch Upgrade in the 1st Slot On/Off	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	ANY	Everywhere	1:90:3	1:90:3
+key.sophisticatedbackpacks.toggle_upgrade_2	Switch Upgrade in the 2nd Slot On/Off	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	ANY	Everywhere	1:88:3	1:88:3
+key.sophisticatedbackpacks.toggle_upgrade_3	Switch Upgrade in the 3rd Slot On/Off	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	ANY	Everywhere	none	none
+key.sophisticatedbackpacks.toggle_upgrade_4	Switch Upgrade in the 4th Slot On/Off	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	ANY	Everywhere	none	none
+key.sophisticatedbackpacks.toggle_upgrade_5	Switch Upgrade in the 5th Slot On/Off	key.category.sophisticatedbackpacks.main	Sophisticated Backpacks	ANY	Everywhere	none	none
+key.sophisticatedcore.sort	Sort Storage/Backpack	key.category.sophisticatedcore.main	Sophisticated Core	OTHER	Special (SophisticatedScreenKeyConflictContext)	2:2:0	1:294:0
+key.sophisticatedcore.transfer_to_inventory	Transfer to Inventory	key.category.sophisticatedcore.main	Sophisticated Core	OTHER	Special (ContainerScreenKeyConflictContext)	1:93:0	1:84:0
+key.sophisticatedcore.transfer_to_storage	Transfer to Storage	key.category.sophisticatedcore.main	Sophisticated Core	OTHER	Special (ContainerScreenKeyConflictContext)	1:91:0	1:83:0
+railways.keyinfo.bogey_menu	Open Bogey Menu	Steam 'n' Rails	Create: Steam 'n' Rails 1.21.1	ANY	Everywhere	1:342:0	1:66:1
+railways.keyinfo.cycle_menu	Open Cycle Menu	Steam 'n' Rails	Create: Steam 'n' Rails 1.21.1	ANY	Everywhere	1:342:0	1:293:3
+key.structurecredits.deactivate_key	Deactivate Structure Message	category.structurecredits.keys	Structure Credits	ANY	Everywhere	none	none
+key.structurecredits.dont_show_key	Never Show This Structure Again	category.structurecredits.keys	Structure Credits	ANY	Everywhere	none	none
+key.structurecredits.show_again_key	Show Structure Message Again	category.structurecredits.keys	Structure Credits	ANY	Everywhere	none	none
+supplementaries.keybind.quiver	Quiver	supplementaries.gui.controls	Supplementaries	ANY	Everywhere	1:86:0	1:53:2
+key.talkbox.advance	Advance Dialogue	key.categories.talkbox	Talkbox	ANY	Everywhere	1:257:0	1:258:1
+key.talkbox.backlog	Dialogue Backlog	key.categories.talkbox	Talkbox	ANY	Everywhere	1:72:0	1:66:3
+key.talkbox.edit	Edit This Line	key.categories.talkbox	Talkbox	ANY	Everywhere	none	none
+key.talkbox.journal	Open Journal	key.categories.talkbox	Talkbox	ANY	Everywhere	1:74:0	1:74:0
+key.talkbox.settings	Open Talkbox Settings	key.categories.talkbox	Talkbox	ANY	Everywhere	none	none
+key.talkbox.skip	Skip Cutscene (hold)	key.categories.talkbox	Talkbox	ANY	Everywhere	1:259:0	1:86:1

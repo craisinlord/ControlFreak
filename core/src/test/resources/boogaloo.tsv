@@ -1,0 +1,321 @@
+id	name	category	mod	place	placeLabel	modDefault	current
+key.jump	Jump	key.categories.movement	Minecraft	GAME	In game	1:32	1:32
+key.sneak	Sneak	key.categories.movement	Minecraft	GAME	In game	1:340	1:340
+key.sprint	Sprint	key.categories.movement	Minecraft	GAME	In game	1:341	1:341
+key.left	Strafe Left	key.categories.movement	Minecraft	GAME	In game	1:65	1:65
+key.right	Strafe Right	key.categories.movement	Minecraft	GAME	In game	1:68	1:68
+key.back	Walk Backwards	key.categories.movement	Minecraft	GAME	In game	1:83	1:83
+key.forward	Walk Forwards	key.categories.movement	Minecraft	GAME	In game	1:87	1:87
+key.attack	Attack/Destroy	key.categories.gameplay	Minecraft	GAME	In game	2:0	2:0
+key.dragon_change_view	Change 3rd person camera for dragon	key.categories.gameplay	Minecraft	ANY	Everywhere	1:296	1:296
+key.dragon_fireAttack	Dragon Breath	key.categories.gameplay	Minecraft	ANY	Everywhere	1:82	1:82
+key.dragon_down	Dragon Down	key.categories.gameplay	Minecraft	ANY	Everywhere	1:88	1:88
+key.dragon_strike	Dragon Strike	key.categories.gameplay	Minecraft	ANY	Everywhere	1:71	1:71
+key.pickItem	Pick Block	key.categories.gameplay	Minecraft	ANY	Everywhere	2:2	2:2
+key.use	Use Item/Place Block	key.categories.gameplay	Minecraft	ANY	Everywhere	2:1	2:1
+key.drop	Drop Selected Item	key.categories.inventory	Minecraft	ANY	Everywhere	1:81	1:81
+key.hotbar.1	Hotbar Slot 1	key.categories.inventory	Minecraft	ANY	Everywhere	1:49	1:49
+key.hotbar.2	Hotbar Slot 2	key.categories.inventory	Minecraft	ANY	Everywhere	1:50	1:50
+key.hotbar.3	Hotbar Slot 3	key.categories.inventory	Minecraft	ANY	Everywhere	1:51	1:51
+key.hotbar.4	Hotbar Slot 4	key.categories.inventory	Minecraft	ANY	Everywhere	1:52	1:52
+key.hotbar.5	Hotbar Slot 5	key.categories.inventory	Minecraft	ANY	Everywhere	1:53	1:53
+key.hotbar.6	Hotbar Slot 6	key.categories.inventory	Minecraft	ANY	Everywhere	1:54	1:54
+key.hotbar.7	Hotbar Slot 7	key.categories.inventory	Minecraft	ANY	Everywhere	1:55	1:55
+key.hotbar.8	Hotbar Slot 8	key.categories.inventory	Minecraft	ANY	Everywhere	1:56	1:56
+key.hotbar.9	Hotbar Slot 9	key.categories.inventory	Minecraft	ANY	Everywhere	1:57	1:57
+key.inventory	Open/Close Inventory	key.categories.inventory	Minecraft	ANY	Everywhere	1:69	1:69
+cos.key.opencosarmorinventory	OpenCosmeticArmorInventory	key.categories.inventory	Minecraft	ANY	Everywhere	none	none
+key.swapOffhand	Swap Item With Off Hand	key.categories.inventory	Minecraft	ANY	Everywhere	1:70	1:70
+key.loadToolbarActivator	Load Hotbar Activator	key.categories.creative	Minecraft	ANY	Everywhere	none	none
+key.saveToolbarActivator	Save Hotbar Activator	key.categories.creative	Minecraft	ANY	Everywhere	none	none
+key.playerlist	List Players	key.categories.multiplayer	Minecraft	GAME	In game	1:258	1:258
+key.chat	Open Chat	key.categories.multiplayer	Minecraft	GAME	In game	1:84	1:84
+key.command	Open Command	key.categories.multiplayer	Minecraft	GAME	In game	1:47	1:47
+key.socialInteractions	Social Interactions Screen	key.categories.multiplayer	Minecraft	ANY	Everywhere	none	none
+key.advancements	Advancements	key.categories.misc	Minecraft	ANY	Everywhere	1:76	1:76
+key.special_ability	Alex's Caves Special Ability	key.categories.misc	Minecraft	ANY	Everywhere	1:71	1:71
+key.dynamic_fps.toggle_disabled	Disable Dynamic FPS (Toggle)	key.categories.misc	Dynamic FPS	ANY	Everywhere	none	none
+key.dynamic_fps.toggle_forced	Force Unfocused Mode (Toggle)	key.categories.misc	Dynamic FPS	ANY	Everywhere	none	none
+key.infinity_gauntlet.gauntlet_powers	Gauntlet Power	key.categories.misc	infinity gauntlet	ANY	Everywhere	1:89	1:89
+key.spectatorOutlines	Highlight Players (Spectators)	key.categories.misc	Minecraft	ANY	Everywhere	none	none
+gnetum.config.keyMapping	Open Gnetum Config	key.categories.misc	Gnetum	GAME	In game	1:269	1:269
+key.inventorypets.petnaming	Pet Namer	key.categories.misc	Inventory Pets	GAME	In game	none	none
+key.infinity.f4	Place a Nether Portal	key.categories.misc	Infinite Dimensions	ANY	Everywhere	1:293	1:293
+key.infinity_gauntlet.a_swap	Stone Ability Swap	key.categories.misc	infinity gauntlet	ANY	Everywhere	1:265	1:265
+key.infinity_gauntlet.select_u_ikey	Stone swap key	key.categories.misc	infinity gauntlet	ANY	Everywhere	1:71	1:71
+key.screenshot	Take Screenshot	key.categories.misc	Minecraft	ANY	Everywhere	1:291	1:291
+key.smoothCamera	Toggle Cinematic Camera	key.categories.misc	Minecraft	GAME	In game	none	none
+lambdynlights.key.toggle_fps_dynamic_lighting	Toggle First-Person Lighting	key.categories.misc	LambDynamicLights	ANY	Everywhere	none	none
+key.fullscreen	Toggle Fullscreen	key.categories.misc	Minecraft	ANY	Everywhere	1:300	1:300
+key.togglePerspective	Toggle Perspective	key.categories.misc	Minecraft	GAME	In game	1:294	1:294
+key.infinity_gauntlet.ui_key	UI Selection	key.categories.misc	infinity gauntlet	ANY	Everywhere	1:71	1:71
+key.antos.archive_lookup	Look Up in Archive	key.categories.antos	AntOS	GUI	In menus	1:87	1:87
+key.antos.open_antos	Open AntOS	key.categories.antos	AntOS	ANY	Everywhere	1:80	1:80
+key.antos.toggle_task_tracker	Toggle Pinned Task Tracker	key.categories.antos	AntOS	ANY	Everywhere	none	none
+key.antarchy.tigers_eye_camouflage	Adaptive Camouflage	key.categories.antarchy	Antarchy	GAME	In game	1:82	1:82
+key.antarchy.brutalfly_flap	Brutalfly Elytra: Flap	key.categories.antarchy	Antarchy	GAME	In game	1:340	1:340
+key.antarchy.mount_special	Mount: Special / Charge	key.categories.antarchy	Antarchy	GAME	In game	1:341	1:341
+key.antarchy.mount_flight_toggle	Mount: Toggle Flight	key.categories.antarchy	Antarchy	GAME	In game	1:82	1:82
+key.antarchy.portal_gun_reset	Portal Gun Reset	key.categories.antarchy	Antarchy	GAME	In game	1:82	1:82
+key.antarchy.portal_gun_zoom	Portal Gun Zoom	key.categories.antarchy	Antarchy	GAME	In game	2:2	2:2
+key.antarchy.royal_inversion_toggle	Royal Assailant: Toggle Inversion	key.categories.antarchy	Antarchy	GAME	In game	1:82	1:82
+key.antarchy.royal_boundary	Royal Boundary	key.categories.antarchy	Antarchy	GAME	In game	1:71	1:71
+key.antarchy.mount_beam	Royal Mount: Beam	key.categories.antarchy	Antarchy	GAME	In game	1:72	1:72
+key.antarchy.mount_signature	Royal Mount: Command / Time Field	key.categories.antarchy	Antarchy	GAME	In game	1:74	1:74
+key.bda.mounted_fire	Dragon Fire	key.categories.bda	Berk Dragon Academy	ANY	Everywhere	none	none
+key.bda.mounted_bite	Mounted Dragon Bite	key.categories.bda	Berk Dragon Academy	ANY	Everywhere	none	none
+key.bda.mounted_ranged_attack	Mounted Dragon Ranged Attack	key.categories.bda	Berk Dragon Academy	ANY	Everywhere	none	none
+key.bda.mounted_free_look	Mounted Flight Free Look	key.categories.bda	Berk Dragon Academy	ANY	Everywhere	none	none
+key.bda.open_book_of_dragons	Open Book of Dragons	key.categories.bda	Berk Dragon Academy	ANY	Everywhere	none	none
+keybinds.bettercombat.feint	Feint	Better Combat	Better Combat	ANY	Everywhere	none	none
+keybinds.bettercombat.toggle_mine_with_weapons	Toggle Mine with weapons	Better Combat	Better Combat	ANY	Everywhere	none	none
+key.bookofdragons.dismount	Dismount (press twice)	key.category.bookofdragons	Book of Dragons	GAME	In game	1:82	1:82
+key.bookofdragons.dragon_sprint	Dragon Sprint	key.category.bookofdragons	Book of Dragons	GAME	In game	1:341	1:341
+key.bookofdragons.free_camera	Free Camera / Lock On	key.category.bookofdragons	Book of Dragons	GAME	In game	2:1	2:1
+key.bookofdragons.grab	Grab (hold to reach, press to let go)	key.category.bookofdragons	Book of Dragons	GAME	In game	1:88	1:88
+key.bookofdragons.open_inventory	Open Dragon Inventory	key.category.bookofdragons	Book of Dragons	GAME	In game	1:71	1:71
+key.bookofdragons.primary_ability	Primary Ability (Breath)	key.category.bookofdragons	Book of Dragons	GAME	In game	2:0	2:0
+key.bookofdragons.secondary_ability	Secondary Ability	key.category.bookofdragons	Book of Dragons	GAME	In game	1:67	1:67
+key.bookofdragons.target_lock	Target Lock (toggle)	key.category.bookofdragons	Book of Dragons	GAME	In game	1:90	1:90
+key.buildinggadgets2.anchor	Anchor	key.buildinggadgets2.category	Building Gadgets 2	OTHER	Special (KeyConflictContextGadget)	1:72	1:72
+key.buildinggadgets2.range	Range	key.buildinggadgets2.category	Building Gadgets 2	OTHER	Special (KeyConflictContextGadget)	1:82	1:82
+key.buildinggadgets2.settings_menu	Settings Menu	key.buildinggadgets2.category	Building Gadgets 2	OTHER	Special (KeyConflictContextGadget)	1:71	1:71
+key.buildinggadgets2.undo	Undo	key.buildinggadgets2.category	Building Gadgets 2	OTHER	Special (KeyConflictContextGadget)	1:85	1:85
+key.control_freak.cycle	Next profile	key.categories.control_freak	Control Freak	GAME	In game	none	none
+key.control_freak.open	Open Key Binds	key.categories.control_freak	Control Freak	GAME	In game	none	none
+key.curios.open.desc	Open/Close Curios Inventory	key.curios.category	Curios API	ANY	Everywhere	1:59	1:59
+key.createcybernetics.unsafe_jack_out	Emergency Jack Out	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:45:s	1:45:s
+key.createcybernetics.infolog_gui	Open A Slotted Infolog	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	none	none
+key.createcybernetics.arm_cannon	Open Arm Cannon	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:75:a	1:75:a
+key.createcybernetics.arm_cannon_wheel	Open Arm Cannon Wheel	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:75:s	1:75:s
+key.createcybernetics.cyberdeck	Open Cyberdeck	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:48	1:48
+key.createcybernetics.cyberdeck_wheel	Open Cyberdeck Wheel	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:73:a	1:73:a
+key.createcybernetics.cyberware_wheel	Open Cyberware Toggle Menu/Cyberspace Macroprogram Wheel	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:73:s	1:73:s
+key.createcybernetics.heat_engine	Open Heat Engine	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:48:a	1:48:a
+key.createcybernetics.spinal_injector	Open Spinal Injector	key.categories.createcybernetics	Cybernetics	ANY	Everywhere	1:48:s	1:48:s
+key.dca.next	Next track	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	none	none
+key.dca.player	Open soundtrack and audio settings	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	1:297	1:297
+key.dca.pause	Pause or resume soundtrack	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	none	none
+key.dca.reunion	Play selected reunion song	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	1:298	1:298
+key.dca.previous	Previous track	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	none	none
+key.dca.debug	Toggle dragon audio diagnostics	key.categories.dragon_cinematic_audio	Dragon Cinematic Audio	ANY	Everywhere	none	none
+key.entityculling.toggle	Debug toggle culling	text.entityculling.title	EntityCulling	ANY	Everywhere	none	none
+key.ftbchunks.claim_manager	Open Claim Manager	key.categories.ftbchunks	FTB Chunks	ANY	Everywhere	1:77:a	1:77:a
+key.ftbteams.open_gui	Open Teams GUI	key.categories.ftbteams	FTB Teams	ANY	Everywhere	none	none
+ftbultimine.change_shape.next	Cycle to Next Shape	key.categories.ftbultimine	FTB Ultimine	ANY	Everywhere	1:265	1:265
+ftbultimine.change_shape.prev	Cycle to Previous Shape	key.categories.ftbultimine	FTB Ultimine	ANY	Everywhere	1:264	1:264
+key.ftbultimine	FTB Ultimine	key.categories.ftbultimine	FTB Ultimine	ANY	Everywhere	1:96	1:96
+key.gear_balancer.open	Open Gear Balancer	key.categories.gear_balancer	Gear Balancer	ANY	Everywhere	none	none
+key.hats.open_gui	Open Hats Menu	key.categories.hats	Hats (Classic)	ANY	Everywhere	1:72:a	1:72:a
+key.marvellegacy.ability_1_key	Ability #1	key.categories.marvellegacy	Marvel Legacy	ANY	Everywhere	1:82	1:82
+key.integrated_superheroes.ability_10	Ability #10	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	1:88:a	1:88:a
+key.integrated_superheroes.ability_11	Ability #11	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	2:3	2:3
+key.integrated_superheroes.ability_12	Ability #12	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	2:4	2:4
+key.marvellegacy.ability_2_key	Ability #2	key.categories.marvellegacy	Marvel Legacy	ANY	Everywhere	1:71	1:71
+key.marvellegacy.ability_3_key	Ability #3	key.categories.marvellegacy	Marvel Legacy	ANY	Everywhere	1:86	1:86
+key.marvellegacy.ability_4_key	Ability #4	key.categories.marvellegacy	Marvel Legacy	ANY	Everywhere	1:67	1:67
+key.marvellegacy.ability_5_key	Ability #5	key.categories.marvellegacy	Marvel Legacy	ANY	Everywhere	1:88	1:88
+key.integrated_superheroes.ability_6	Ability #6	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	1:70:a	1:70:a
+key.integrated_superheroes.ability_7	Ability #7	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	1:71:a	1:71:a
+key.integrated_superheroes.ability_8	Ability #8	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	1:86:a	1:86:a
+key.integrated_superheroes.ability_9	Ability #9	key.categories.marvellegacy	Integrated Superheroes	GAME	In game	1:67:a	1:67:a
+Import Packs (Developers Only)	Import Packs (Developers Only)	Immersive Vehicles (MTS)	Immersive Vehicles (MTS)	ANY	Everywhere	none	none
+Open configuration screen	Open configuration screen	Immersive Vehicles (MTS)	Immersive Vehicles (MTS)	ANY	Everywhere	none	none
+key.boogaloo_core.toggle_combat_style	Toggle Better Combat	key.categories.boogaloo_core	Boogaloo Core	GAME	In game	1:66:a	1:66:a
+key.integrated_superheroes.gauntlet_space_destination	Choose Space Stone Destination	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	GAME	In game	1:79	1:79
+key.integrated_superheroes.gauntlet_scroll_modifier	Gauntlet Scroll Modifier (hold)	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	OTHER	Special (com.craisinlord.integrated_superheroes.gauntlet.GauntletKeyMappings$1@2cef2542)	1:342	1:342
+key.integrated_superheroes.gauntlet_next_ability	Next Gauntlet Ability	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	GAME	In game	1:264	1:264
+key.integrated_superheroes.gauntlet_next_stone	Next Gauntlet Stone	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	GAME	In game	1:262	1:262
+key.integrated_superheroes.gauntlet_previous_ability	Previous Gauntlet Ability	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	GAME	In game	1:265	1:265
+key.integrated_superheroes.gauntlet_previous_stone	Previous Gauntlet Stone	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	GAME	In game	1:263	1:263
+key.integrated_superheroes.gauntlet_ability_info	Show Gauntlet Ability Details	key.categories.integrated_superheroes.gauntlet	Integrated Superheroes	OTHER	Special (com.craisinlord.integrated_superheroes.gauntlet.GauntletKeyMappings$1@2cef2542)	1:342	1:342
+key.integrated_superheroes.suit_throttle_down	Throttle Down	key.categories.integrated_superheroes.suit	Integrated Superheroes	GAME	In game	1:45	1:45
+key.integrated_superheroes.suit_throttle_up	Throttle Up	key.categories.integrated_superheroes.suit	Integrated Superheroes	GAME	In game	1:61	1:61
+key.inventoryessentials.screen_bulk_drop	Bulk Drop out of Screen	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	2:0:s	2:0:s
+key.inventoryessentials.dump_to_container	Dump to Container	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	none	none
+key.inventoryessentials.restock_container	Restock Container	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	none	none
+key.inventoryessentials.restock_inventory	Restock Inventory	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	none	none
+key.inventoryessentials.sort_inventory	Sort Inventory	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	2:2	2:2
+key.inventoryessentials.single_transfer	Transfer one	key.categories.inventoryessentials	Inventory Essentials	GUI	In menus	2:0:c	2:0:c
+iris.keybind.reload	Reload Shaders	iris.keybinds	Iris	ANY	Everywhere	none	none
+iris.keybind.shaderPackSelection	Shaderpack Selection Screen	iris.keybinds	Iris	ANY	Everywhere	1:79	1:79
+iris.keybind.toggleShaders	Toggle Shaders	iris.keybinds	Iris	ANY	Everywhere	1:298	1:298
+iris.keybind.wireframe	Wireframe (SP only)	iris.keybinds	Iris	ANY	Everywhere	none	none
+key.jei.cheatOneItem	Cheat One Item	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0	2:0
+key.jei.cheatOneItem2	Cheat One Item (Alternate)	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1	2:1
+key.jei.cheatItemStack	Cheat One Stack	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:s	2:0:s
+key.jei.cheatItemStack2	Cheat One Stack (Alternate)	jei.key.category.cheat.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:2	2:2
+key.jei.toggleCheatMode	Toggle Cheat Mode	jei.key.category.cheat.mode	Just Enough Items	GUI	In menus	none	none
+key.jei.copy.recipe.id	Copy Recipe ID to Clipboard	jei.key.category.dev.tools	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleHideIngredient	Hide Ingredient	jei.key.category.edit.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:c	2:0:c
+key.jei.toggleWildcardHideIngredient	Hide Ingredient (With Wildcard)	jei.key.category.edit.mode	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1:c	2:1:c
+key.jei.toggleEditMode	Toggle Hide Ingredients Mode	jei.key.category.edit.mode	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleCheatModeConfigButton	Toggle Cheat Mode	jei.key.category.hover.config.button	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:c	2:0:c
+key.jei.bookmark	Add/Remove Bookmark	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:65	1:65
+key.jei.maxTransferRecipeBookmark	Craft Bookmarked Recipe (Many)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:c	2:0:c
+key.jei.transferRecipeBookmark	Craft Bookmarked Recipe (One)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:s	2:0:s
+key.jei.quickMove	Quick Move Ghost Item	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0:s	2:0:s
+key.jei.shareToChat	Share Item to Chat	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	none	none
+key.jei.showRecipe	Show Recipe for Hovered Ingredient	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:82	1:82
+key.jei.showRecipe2	Show Recipe for Hovered Ingredient (Alternate)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:0	2:0
+key.jei.showUses	Show Uses for Hovered Ingredient	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:85	1:85
+key.jei.showUses2	Show Uses for Hovered Ingredient (Alternate)	jei.key.category.mouse.hover	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1	2:1
+key.jei.nextPage	Next Page	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.previousPage	Previous Page	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.focusSearch	Select Search Bar	jei.key.category.overlays	Just Enough Items	GUI	In menus	1:70:c	1:70:c
+key.jei.toggleBookmarkOverlay	Show/Hide Bookmarked Ingredients	jei.key.category.overlays	Just Enough Items	GUI	In menus	none	none
+key.jei.toggleOverlay	Show/Hide JEI Overlays	jei.key.category.overlays	Just Enough Items	GUI	In menus	1:79:c	1:79:c
+key.jei.closeRecipeGui	Close Recipes GUI	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:256	1:256
+key.jei.maxTransferRecipeGui	Craft Hovered Recipe (Many)	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.transferRecipeGui	Craft Hovered Recipe (One)	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.recipeForward	Next Recipe	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	none	none
+key.jei.nextCategory	Next Recipe Category	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:267:s	1:267:s
+key.jei.nextRecipePage	Next Recipe Page	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:267	1:267
+key.jei.pauseRecipeCycling	Pause Recipe Ingredient Cycling	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:340	1:340
+key.jei.recipeBack	Previous Recipe	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:259	1:259
+key.jei.previousCategory	Previous Recipe Category	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:266:s	1:266:s
+key.jei.previousRecipePage	Previous Recipe Page	jei.key.category.recipe.gui	Just Enough Items	GUI	In menus	1:266	1:266
+key.jei.clearSearchBar	Clear Search Filter	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	2:1	2:1
+key.jei.nextSearch	Next Search	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:264	1:264
+key.jei.previousSearch	Previous Search	jei.key.category.search	Just Enough Items	OTHER	Special (JeiForgeKeyConflictContexts)	1:265	1:265
+key.jade.narrate	Narrate	modmenu.nameTranslation.jade	Jade	GAME	In game	1:325	1:325
+key.jade.config	Open Config	modmenu.nameTranslation.jade	Jade	GAME	In game	1:320	1:320
+key.jade.show_details	Show Details	modmenu.nameTranslation.jade	Jade	GAME	In game	1:340	1:340
+key.jade.show_overlay	Show Overlay	modmenu.nameTranslation.jade	Jade	GAME	In game	1:321	1:321
+key.jade.show_recipes	Show Recipes	modmenu.nameTranslation.jade	Jade	GAME	In game	1:323	1:323
+key.jade.show_uses	Show Uses	modmenu.nameTranslation.jade	Jade	GAME	In game	1:324	1:324
+key.jade.toggle_liquid	Toggle Fluid	modmenu.nameTranslation.jade	Jade	GAME	In game	1:322	1:322
+key.kubejs.kubedex	Kubedex	key.categories.kubejs	Integrated Boogaloo	ANY	Everywhere	none	none
+key.marvel.summon_suit	Summon Suit	key.categories.marvel	Marvel Superheroes	GAME	In game	1:72:s	1:72:s
+key.marvel.toggle_helmet	Toggle Helmet	key.categories.marvel	Marvel Superheroes	GAME	In game	1:72	1:72
+key.marvel.primary_suit_ability	Use Primary Suit Ability	key.categories.marvel	Marvel Superheroes	GAME	In game	1:82	1:82
+key.marvel.secondary_suit_ability	Use Secondary Suit Ability	key.categories.marvel	Marvel Superheroes	GAME	In game	1:71:s	1:71
+key.modernfix.config	Open config screen	key.modernfix	ModernFix	ANY	Everywhere	none	none
+morph.key.ability	Ability 1	key.categories.morph	Morph	ANY	Everywhere	1:70:a	1:70:a
+morph.key.ability10	Ability 10	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.ability11	Ability 11	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.ability2	Ability 2	key.categories.morph	Morph	ANY	Everywhere	1:71:a	1:71:a
+morph.key.ability3	Ability 3	key.categories.morph	Morph	ANY	Everywhere	1:86:a	1:86:a
+morph.key.ability4	Ability 4	key.categories.morph	Morph	ANY	Everywhere	1:67:a	1:67:a
+morph.key.ability5	Ability 5	key.categories.morph	Morph	ANY	Everywhere	1:88:a	1:88:a
+morph.key.ability6	Ability 6	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.ability7	Ability 7	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.ability8	Ability 8	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.ability9	Ability 9	key.categories.morph	Morph	ANY	Everywhere	none	none
+morph.key.favourite	Favorites	key.categories.morph	Morph	ANY	Everywhere	1:268	1:268
+morph.key.selectorDown	Selector Down	key.categories.morph	Morph	ANY	Everywhere	1:93	1:93
+morph.key.selectorLeft	Selector Left	key.categories.morph	Morph	ANY	Everywhere	1:44	1:44
+morph.key.selectorRight	Selector Right	key.categories.morph	Morph	ANY	Everywhere	1:46	1:46
+morph.key.selectorUp	Selector Up	key.categories.morph	Morph	ANY	Everywhere	1:91	1:91
+key.oritech.augment_screen	Implant Controls [Hold]	key.oritech.hotkey_category	Oritech	ANY	Everywhere	1:73	1:73
+key.pet_project.roster	Pet roster	key.categories.pet_project	Pet Project	ANY	Everywhere	none	none
+key.pet_project.whistle	Whistle for pets	key.categories.pet_project	Pet Project	ANY	Everywhere	none	none
+key.phobiafilter.cover_all	Cover every mob	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	1:297	1:297
+key.phobiafilter.nearby	List nearby mobs by name	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	1:298	1:298
+key.phobiafilter.settings	Open settings	key.categories.phobiafilter	Phobia Filter	ANY	Everywhere	none	none
+placebo.toggleTrails	Toggle Supporter Trails	key.categories.placebo	Placebo	ANY	Everywhere	1:329	1:329
+placebo.toggleWings	Toggle Supporter Wings	key.categories.placebo	Placebo	ANY	Everywhere	1:328	1:328
+key.refinedstorage.clear_crafting_grid_matrix_to_inventory	Clear Crafting Grid matrix to inventory	mod.refinedstorage	Refined Storage	ANY	Everywhere	none	none
+key.refinedstorage.clear_crafting_grid_matrix_to_network	Clear Crafting Grid matrix to network	mod.refinedstorage	Refined Storage	GUI	In menus	1:88:c	1:88:c
+key.refinedstorage.focus_search_bar	Focus search bar	mod.refinedstorage	Refined Storage	ANY	Everywhere	1:258	1:258
+key.refinedstorage.open_portable_grid	Open Portable Grid	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.refinedstorage.open_wireless_autocrafting_monitor	Open Wireless Autocrafting Monitor	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.refinedstorage.open_wireless_grid	Open Wireless Grid	mod.refinedstorage	Refined Storage	GAME	In game	none	none
+key.reliable_remover.emi_delete	EMI Delete	category.reliable_remover	Reliable Remover	ANY	Everywhere	1:261	1:261
+key.reliable_remover.jei_delete	JEI Delete	category.reliable_remover	Reliable Remover	ANY	Everywhere	1:261	1:261
+key.scguns.enable_exo_boots	Enable Exo Boots	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:78:a	1:78:a
+key.scguns.enable_exo_helmet	Enable Exo Helmet	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:78:s	1:78:s
+key.scguns.inspect	Inspect	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:88	1:88
+key.scguns.melee	Melee	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:75	1:75
+key.scguns.attachments	Modify Attachments	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:90	1:90
+key.scguns.enable_exo_chestplate	Open ExoSuit Pouches	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:78	1:78
+key.scguns.reload	Reload	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:82	1:82
+key.scguns.swap_ammo	Swap Ammo Type	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:74	1:74
+key.scguns.unload	Unload	key.categories.scguns	Scorched Guns	ANY	Everywhere	1:82:s	1:82:s
+key.securitycraft.setDefaultViewingDirection	Set default viewing direction	key.categories.securitycraft	SecurityCraft	ANY	Everywhere	1:85	1:85
+key.securitycraft.cameraActivateNightVision	Toggle Night Vision	key.categories.securitycraft	SecurityCraft	ANY	Everywhere	1:78	1:78
+key.securitycraft.cameraEmitRedstone	Toggle Redstone Output	key.categories.securitycraft	SecurityCraft	ANY	Everywhere	1:82	1:82
+key.securitycraft.cameraZoomIn	Zoom In	key.categories.securitycraft	SecurityCraft	ANY	Everywhere	1:61	1:61
+key.securitycraft.cameraZoomOut	Zoom Out	key.categories.securitycraft	SecurityCraft	ANY	Everywhere	1:45	1:45
+supplementaries.keybind.quiver	Quiver	supplementaries.gui.controls	Supplementaries	ANY	Everywhere	none	none
+key.tempad.new_location	Open Tempad New Location App	category.tempad	Tempad	ANY	Everywhere	none	none
+key.tempad.shortcut	Open Tempad Screen	category.tempad	Tempad	ANY	Everywhere	none	none
+key.tempad.travel_timeline	Open Tempad Travel Timeline App	category.tempad	Tempad	ANY	Everywhere	none	none
+key.tempad.macro	Use Tempad Macro	category.tempad	Tempad	ANY	Everywhere	none	none
+key.timevortex.helm_cloak	Cloak (at the Helm)	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	1:73	1:73
+key.timevortex.helm_flight	Flight On/Off (at the Helm)	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	1:71	1:71
+key.timevortex.helm_monitor	Open Monitor (at the Helm)	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	1:82	1:82
+key.timevortex.settings	Open Settings	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	none	none
+key.timevortex.helm_doors	Open/Shut Doors (at the Helm)	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	1:79	1:79
+key.timevortex.helm_spin	Spin Way (at the Helm)	key.categories.timevortex	The Time Vortex Mod	ANY	Everywhere	1:86	1:86
+key.thematic.ability_0	Ability 1	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.ability_1	Ability 2	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.ability_2	Ability 3	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.ability_3	Ability 4	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.ability_4	Ability 5	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.ability_5	Ability 6	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.acrobatics_dodge	Acrobatics Dodge	category.thematic	Thematic	ANY	Everywhere	1:340	1:340
+key.thematic.cosmetic	Cosmetic Key	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.equip_item	Equip Item	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.lower_speed	Lower Speed	category.thematic	Thematic	ANY	Everywhere	1:264	1:264
+key.thematic.serv_ping	Ping Location (Server)	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.builder_lock	Projector: Cycle Axis Lock	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.builder_mode	Projector: Cycle Mode	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.builder_cards	Projector: Open Cards	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.builder_undo	Projector: Undo Build	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.raise_speed	Raise Speed	category.thematic	Thematic	ANY	Everywhere	1:265	1:265
+key.thematic.ultimate	Ultimate Ability	category.thematic	Thematic	ANY	Everywhere	none	none
+key.thematic.utility	Utility Ability	category.thematic	Thematic	ANY	Everywhere	none	none
+key.travelersbackpack.ability	Enable/Disable Special Ability	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.travelersbackpack.inventory	Open Backpack	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	1:66	1:66
+key.travelersbackpack.sort	Sort Backpack	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.travelersbackpack.cycle_tool	Swap Tool/Change Hose Mode	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	1:90	1:90
+key.travelersbackpack.toggle_upgrade_0	Toggle Upgrade in the 1st slot	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.travelersbackpack.toggle_upgrade_1	Toggle Upgrade in the 2nd slot	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.travelersbackpack.toggle_upgrade_2	Toggle Upgrade in the 3rd slot	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.travelersbackpack.toggle_upgrade_3	Toggle Upgrade in the 4th slot	key.travelersbackpack.category	Traveler's Backpack	ANY	Everywhere	none	none
+key.viltrumitecore.ability_1	Ability 1	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:82	1:82
+key.viltrumitecore.ability_2	Ability 2	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:71	1:71
+key.viltrumitecore.ability_3	Ability 3	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:86	1:86
+key.viltrumitecore.ability_4	Ability 4	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:67	1:67
+key.viltrumitecore.ability_5	Ability 5	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:66	1:66
+key.viltrumitecore.ability_6	Ability 6	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:70:a	1:70:a
+key.viltrumitecore.ability_menu	Ability Menu	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:39	1:39
+key.viltrumitecore.ability_swap	Ability Swap	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:92	1:92
+key.viltrumitecore.dashboard	Dashboard	category.viltrumitecore.keys	Viltrumite	ANY	Everywhere	1:80:a	1:80:a
+key.wan_ancient_beasts.special_ability	Special Ability	key.categories.wan_ancient_beasts	Wan's Ancient Beasts	GAME	In game	1:71	1:71
+key.witchery.dismount	Dismount Broom	key.categories.witchery	Witchery	ANY	Everywhere	none	none
+key.witchery.edit_hud	Edit HUD	key.categories.witchery	Witchery	ANY	Everywhere	none	none
+key.witchery.open_ability_selection	Open Ability Selection	key.categories.witchery	Witchery	ANY	Everywhere	1:89	1:89
+key.witchery.toggle_quest_hud	Quest HUD	key.categories.witchery	Witchery	ANY	Everywhere	1:74:s	1:74:s
+key.witchery.utility_button	Utility Button	key.categories.witchery	Witchery	ANY	Everywhere	1:342	1:342
+gui.xaero_alternative_list_players	"List Players" Alternative	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_enlarge_map	Enlarge Minimap	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_minimap_server_profiles	Minimap Server Settings	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_minimap_settings	Minimap Settings	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_new_waypoint	New Waypoint	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	1:85:s	1:85:s
+gui.xaero_waypoints_key	Open Waypoint Screen	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	1:85	1:85
+gui.xaero_instant_waypoint	Quick Waypoint	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	1:334	1:334
+gui.xaero_reverse_entity_radar	Reverse Radar Render Order	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_switch_waypoint_set	Switch Waypoint Set	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_display_all_sets	Toggle All WP Sets Render	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_pac_chunk_claims	Toggle Chunk Claims	Xaero's Minimap	PAC	ANY	Everywhere	none	none
+gui.xaero_toggle_grid	Toggle Chunk Grid	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_entity_radar	Toggle Entity Radar	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_waypoints	Toggle In-World Waypoints	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_light_overlay	Toggle Light Overlay	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_manual_cave_mode	Toggle Manual Cave Mode	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_map	Toggle Minimap	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_map_waypoints	Toggle On-Map Waypoints	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_slime	Toggle Slime Chunks	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_tracked_players_in_world	Toggle Tracked Players In World	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_toggle_tracked_players_on_map	Toggle Tracked Players On Map	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_zoom_in	Zoom In Minimap	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_zoom_out	Zoom Out Minimap	Xaero's Minimap	Xaero's Minimap	ANY	Everywhere	none	none
+gui.xaero_world_map_server_settings	Open Server Settings	Xaero's World Map	Xaero's World Map	ANY	Everywhere	none	none
+gui.xaero_open_settings	Open Settings	Xaero's World Map	Xaero's World Map	ANY	Everywhere	none	none
+gui.xaero_open_map	Open World Map	Xaero's World Map	Xaero's World Map	ANY	Everywhere	1:77	1:77
+gui.xaero_quick_confirm	Quick Manual Confirmation	Xaero's World Map	Xaero's World Map	ANY	Everywhere	1:344	1:344
+gui.xaero_toggle_dimension	Toggle Dimension	Xaero's World Map	Xaero's World Map	ANY	Everywhere	none	none
+gui.xaero_map_zoom_in	Zoom In (alternative)	Xaero's World Map	Xaero's World Map	ANY	Everywhere	none	none
+gui.xaero_map_zoom_out	Zoom Out (alternative)	Xaero's World Map	Xaero's World Map	ANY	Everywhere	none	none
