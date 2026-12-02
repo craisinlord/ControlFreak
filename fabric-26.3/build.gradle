@@ -1,0 +1,76 @@
+plugins {
+    id 'net.fabricmc.fabric-loom'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-26.3"
+}
+version = "${mod_version}+26.3"
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(25) }
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        url = 'https://maven.siphalor.de/'
+        content { includeGroupByRegex(/de\.siphalor\..*/) }
+    }
+}
+
+def commons = commonDirs('26.3')
+def gameDir = file(findProperty('gameDir') ?: 'run')
+
+sourceSets {
+    main {
+        java {
+            srcDir project(':core').file('src/main/java')
+            commons.each { srcDir new File(it, 'src/main/java') }
+            srcDir rootProject.file('fabric-shared/src/main/java')
+        }
+        resources { commons.each { srcDir new File(it, 'src/main/resources') } }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version_26_3}"
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version_26_3}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
+    // optional: real modifier keys. -Pamecs puts it in the dev run
+    compileOnly "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc26.3.0:1.0.3"
+    if (findProperty('amecs')) {
+        localRuntime "maven.modrinth:amecs:1.6.6+mc26.3"
+    }
+    // -Pcontrolify puts controlify (3.x) + yacl in the dev run, only to test the controller link
+    if (findProperty('controlify')) {
+        localRuntime "maven.modrinth:controlify:fo76vL20"
+        localRuntime "maven.modrinth:yacl:s9SjoFu1"
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/control_freak.accesswidener')
+    runs {
+        client {
+            // loom resolves runDir against the project, so pass the game dir straight to minecraft
+            programArgs '--gameDir', gameDir.absolutePath, '--width', '1280', '--height', '720'
+            property 'control_freak.smoke', (findProperty('smoke') ?: '').toString()
+            vmArg "-Xmx${findProperty('heap') ?: '2G'}"
+        }
+    }
+}
+
+tasks.named('runClient') {
+    doFirst { gameDir.mkdirs() }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [version: project.version, mod_id: mod_id, mod_name: mod_name, mod_description: mod_description, mod_authors: mod_authors, mod_license: mod_license]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
