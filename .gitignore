@@ -1,0 +1,38 @@
+# gradle and build output
+build/
+.gradle/
+out/
+bin/
+run/
+run-*/
+logs/
+*.log
+
+# ide
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# local notes
+README.md
+docs/
+PROPOSAL.md
+QUESTIONS.md
+REVIEW.md
+AUDIT.md
+ITERATION-*.md
+CLAUDE.md
+CONTINUE.md
+.claude/
+
+# local test runs, prototypes and drafts
+**/client/Smoke.java
+smoke-results/
+m0/
+logo-drafts/
+*.py
+
+# jars go on the release pages
+release/

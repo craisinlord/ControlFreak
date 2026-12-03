@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "${mod_description}",
+  "authors": ["${mod_authors}"],
+  "license": "${mod_license}",
+  "icon": "control_freak_icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.craisinlord.controlfreak.fabric.ControlFreakFabric"]
+  },
+  "mixins": ["control_freak.mixins.json"],
+  "accessWidener": "control_freak.accesswidener",
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*",
+    "minecraft": "1.21.1",
+    "java": ">=21"
+  }
+}

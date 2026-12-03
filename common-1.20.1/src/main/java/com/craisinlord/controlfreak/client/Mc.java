@@ -1,0 +1,52 @@
+package com.craisinlord.controlfreak.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.client.gui.screens.OptionsSubScreen;
+import net.minecraft.client.gui.screens.controls.ControlsScreen;
+import net.minecraft.client.gui.screens.controls.KeyBindsScreen;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.level.LevelSettings;
+import net.minecraft.world.level.levelgen.WorldOptions;
+import net.minecraft.world.level.levelgen.presets.WorldPresets;
+
+// the bits that moved around between 1.20.1 and 1.21.1
+final class Mc {
+    static final SystemToast.SystemToastIds TOAST = SystemToast.SystemToastIds.PERIODIC_NOTIFICATION;
+
+    private Mc() {
+    }
+
+    static boolean keyBinds(Screen s) {
+        return s instanceof KeyBindsScreen;
+    }
+
+    static boolean controls(Screen s) {
+        return s instanceof ControlsScreen;
+    }
+
+    static Screen parent(Screen s) {
+        // lastScreen is opened up by the loader's AT / access widener
+        return ((OptionsSubScreen) s).lastScreen;
+    }
+
+    static Screen keyBindsScreen(Minecraft mc) {
+        return new KeyBindsScreen(new ControlsScreen(new TitleScreen(), mc.options), mc.options);
+    }
+
+    static void toast(Component title, Component body) {
+        SystemToast.addOrUpdate(Minecraft.getInstance().getToasts(), TOAST, title, body);
+    }
+
+    static boolean toastShown() {
+        return Minecraft.getInstance().getToasts().getToast(SystemToast.class, TOAST) != null;
+    }
+
+    static void flatWorld(Minecraft mc, String name, LevelSettings settings, WorldOptions options) {
+        mc.createWorldOpenFlows().createFreshLevel(name, settings, options,
+                access -> access.registryOrThrow(Registries.WORLD_PRESET).getHolderOrThrow(WorldPresets.FLAT).value().createWorldDimensions());
+    }
+}

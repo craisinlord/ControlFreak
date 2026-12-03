@@ -1,0 +1,25 @@
+allprojects {
+    group = mod_group_id
+    version = mod_version
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.neoforged.net/releases' }
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+    }
+    tasks.withType(Jar).configureEach {
+        from(rootProject.file('LICENSE')) {
+            rename { "LICENSE_${mod_id}" }
+        }
+        // -Psmokejar keeps the dev test run in the jar
+        if (!project.hasProperty('smokejar')) {
+            exclude 'com/craisinlord/controlfreak/client/Smoke.class', 'com/craisinlord/controlfreak/client/Smoke$*.class'
+        }
+    }
+}
+
+// shared code first, then the version family, then the one version
+ext.commonDirs = { String mc ->
+    ['common-shared', mc.startsWith('1.') ? 'common-1.x-shared' : 'common-26-shared', "common-$mc"].collect { rootProject.file(it) }
+}

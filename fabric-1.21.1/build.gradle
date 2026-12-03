@@ -1,0 +1,82 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap'
+}
+
+base {
+    archivesName = "${mod_id}-fabric-1.21.1"
+}
+version = "${mod_version}+1.21.1"
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        url = 'https://maven.siphalor.de/'
+        content { includeGroupByRegex(/de\.siphalor\..*/) }
+    }
+}
+
+def commons = commonDirs('1.21.1')
+
+sourceSets {
+    main {
+        java {
+            srcDir project(':core').file('src/main/java')
+            commons.each { srcDir new File(it, 'src/main/java') }
+            srcDir rootProject.file('fabric-shared/src/main/java')
+        }
+        resources { commons.each { srcDir new File(it, 'src/main/resources') } }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version_1_21_1}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version_1_21_1}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_1_21_1}"
+    // optional: real modifier keys. -Pamecs puts it in the dev run
+    // pinned below latest, newer amecs jars need a newer loom than this build has.
+    // the dev run uses just the modifiers module, the 1.21.1 bundle wants a separate amecsapi jar
+    modCompileOnly "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc1.21.1:1.0.2"
+    if (findProperty('amecs')) {
+        modLocalRuntime "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc1.21.1:1.0.2"
+    }
+    // -Pcontrolify puts controlify (3.x) + yacl in the dev run, only to test the controller link
+    if (findProperty('controlify')) {
+        modLocalRuntime "maven.modrinth:controlify:y9bu5RxH"
+        modLocalRuntime "maven.modrinth:yacl:o3cDn8Vp"
+    }
+}
+
+loom {
+    accessWidenerPath = file('src/main/resources/control_freak.accesswidener')
+    mods {
+        register(mod_id) { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            // runDir has to be relative, so an outside game dir goes in as --gameDir
+            runDir 'run'
+            property 'control_freak.smoke', (findProperty('smoke') ?: '').toString()
+            vmArg "-Xmx${findProperty('heap') ?: '2G'}"
+            programArgs '--width', '1280', '--height', '720'
+            if (findProperty('gameDir')) {
+                programArgs '--gameDir', file(findProperty('gameDir')).absolutePath
+            }
+        }
+    }
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def props = [version: project.version, mod_id: mod_id, mod_name: mod_name, mod_description: mod_description, mod_authors: mod_authors, mod_license: mod_license]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}

@@ -1,0 +1,308 @@
+id	category	key	skip	baseline	after_move_spare	after_move_old_key	name	mod
+key.jump	key.categories.movement	key.keyboard.space		-			Jump	minecraft
+key.sneak	key.categories.movement	key.keyboard.left.shift		-			Sneak	minecraft
+key.sprint	key.categories.movement	key.keyboard.left.control		-			Sprint	minecraft
+key.left	key.categories.movement	key.keyboard.a		-			Strafe Left	minecraft
+key.right	key.categories.movement	key.keyboard.d		-			Strafe Right	minecraft
+key.back	key.categories.movement	key.keyboard.s		-			Walk Backwards	minecraft
+key.forward	key.categories.movement	key.keyboard.w		-			Walk Forwards	minecraft
+key.attack	key.categories.gameplay	key.mouse.left	mouse	-			Attack/Destroy	minecraft
+key.dragon_change_view	key.categories.gameplay	key.keyboard.f7		-			Change 3rd person camera for dragon	IceAndFireCE
+key.dragon_fireAttack	key.categories.gameplay	key.keyboard.r		-			Dragon Breath	IceAndFireCE
+key.dragon_down	key.categories.gameplay	key.keyboard.x		-			Dragon Down	IceAndFireCE
+key.dragon_strike	key.categories.gameplay	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	-	top.theillusivec4.curios.client.gui.CuriosScreen	Dragon Strike	IceAndFireCE
+key.pickItem	key.categories.gameplay	key.mouse.middle	mouse	-			Pick Block	minecraft
+key.use	key.categories.gameplay	key.mouse.right	mouse	-			Use Item/Place Block	minecraft
+key.drop	key.categories.inventory	key.keyboard.q		-			Drop Selected Item	minecraft
+key.hotbar.1	key.categories.inventory	key.keyboard.1		-			Hotbar Slot 1	minecraft
+key.hotbar.2	key.categories.inventory	key.keyboard.2		-			Hotbar Slot 2	minecraft
+key.hotbar.3	key.categories.inventory	key.keyboard.3		-			Hotbar Slot 3	minecraft
+key.hotbar.4	key.categories.inventory	key.keyboard.4		-			Hotbar Slot 4	minecraft
+key.hotbar.5	key.categories.inventory	key.keyboard.5		-			Hotbar Slot 5	minecraft
+key.hotbar.6	key.categories.inventory	key.keyboard.6		-			Hotbar Slot 6	minecraft
+key.hotbar.7	key.categories.inventory	key.keyboard.7		-			Hotbar Slot 7	minecraft
+key.hotbar.8	key.categories.inventory	key.keyboard.8		-			Hotbar Slot 8	minecraft
+key.hotbar.9	key.categories.inventory	key.keyboard.9		-			Hotbar Slot 9	minecraft
+key.inventory	key.categories.inventory	key.keyboard.e		net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen	net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen	-	Open/Close Inventory	minecraft
+key.swapOffhand	key.categories.inventory	key.keyboard.f		-			Swap Item With Offhand	minecraft
+key.loadToolbarActivator	key.categories.creative	key.keyboard.x		-			Load Hotbar Activator	minecraft
+key.saveToolbarActivator	key.categories.creative	key.keyboard.c		-			Save Hotbar Activator	minecraft
+key.playerlist	key.categories.multiplayer	key.keyboard.tab		-			List Players	minecraft
+key.chat	key.categories.multiplayer	key.keyboard.t		net.minecraft.client.gui.screens.ChatScreen	net.minecraft.client.gui.screens.ChatScreen	-	Open Chat	minecraft
+key.command	key.categories.multiplayer	key.keyboard.slash		net.minecraft.client.gui.screens.ChatScreen	net.minecraft.client.gui.screens.ChatScreen	-	Open Command	minecraft
+key.socialInteractions	key.categories.multiplayer	key.keyboard.p		-			Social Interactions Screen	minecraft
+key.advancements	key.categories.misc	key.keyboard.l		net.minecraft.client.gui.screens.advancements.AdvancementsScreen	net.minecraft.client.gui.screens.advancements.AdvancementsScreen	-	Advancements	minecraft
+key.special_ability	key.categories.misc	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	-	top.theillusivec4.curios.client.gui.CuriosScreen	Alex's Caves Special Ability	alexscaves
+key.dynamic_fps.toggle_disabled	key.categories.misc	key.keyboard.unknown	unbound	-			Disable Dynamic FPS (Toggle)	dynamic-fps
+key.dynamic_fps.toggle_forced	key.categories.misc	key.keyboard.unknown	unbound	-			Force Unfocused Mode (Toggle)	dynamic-fps
+key.spectatorOutlines	key.categories.misc	key.keyboard.unknown	unbound	-			Highlight Players (Spectators)	minecraft
+gnetum.config.keyMapping	key.categories.misc	key.keyboard.end		me.decce.gnetum.gui.ConfigScreen	me.decce.gnetum.gui.ConfigScreen	-	Open Gnetum Config	gnetum
+key.screenshot	key.categories.misc	key.keyboard.f2	excluded	-			Take Screenshot	minecraft
+key.smoothCamera	key.categories.misc	key.keyboard.unknown	unbound	-			Toggle Cinematic Camera	minecraft
+key.fullscreen	key.categories.misc	key.keyboard.f11	excluded	-			Toggle Fullscreen	minecraft
+key.togglePerspective	key.categories.misc	key.keyboard.f5		-			Toggle Perspective	minecraft
+accessories.key.open_accessories_screen	accessories.key.category.accessories	key.keyboard.h		io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	-		
+key.aether.gravitite_jump_ability.desc	key.aether.category	key.keyboard.space		-			Activate Gravitite Jump	aether
+key.aether.open_accessories.desc	key.aether.category	key.keyboard.i		com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	me.shedaniel.clothconfig2.gui.ClothConfigScreen	Open/Close Accessories Inventory	aether
+key.aether.invisibility_toggle.desc	key.aether.category	key.keyboard.v		-			Toggle Invisibility	aether
+key.apotheosis.toggle_radial_mining	key.categories.apotheosis	key.keyboard.o	modifier	-			Change Radial Mining Mode	Apotheosis
+key.apotheosis.compare_equipment	key.categories.apotheosis	key.keyboard.left.shift		-			Compare Hovered Equipment	Apotheosis
+key.apotheosis.link_item_to_chat	key.categories.apotheosis	key.keyboard.t	modifier	-			Link Hovered Item to Chat	Apotheosis
+key.apotheosis.open_world_tier_select	key.categories.apotheosis	key.keyboard.t	modifier	-			Open World Tier Select	Apotheosis
+key.apotheosis.toggle_attribute_bonuses	key.categories.apotheosis	key.keyboard.k	modifier	-			Toggle Boots Attribute Bonuses	Apotheosis
+key.ars_nouveau.next_slot	key.category.ars_nouveau.general	key.keyboard.x		-			(Spell Book) Next Slot	ars_nouveau
+key.ars_nouveau.open_book	key.category.ars_nouveau.general	key.keyboard.c		-			(Spell Book) Open Book	ars_nouveau
+key.ars_nouveau.previous_slot	key.category.ars_nouveau.general	key.keyboard.z		-			(Spell Book) Previous Slot	ars_nouveau
+key.ars_nouveau.head_curio_hotkey	key.category.ars_nouveau.general	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	-	top.theillusivec4.curios.client.gui.CuriosScreen	Head Curio Menu	ars_nouveau
+key.ars_nouveau.open_documentation	key.category.ars_nouveau.general	key.keyboard.left.control		-			Open Documentation	ars_nouveau
+key.ars_nouveau.qc1	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 01	ars_nouveau
+key.ars_nouveau.qc2	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 02	ars_nouveau
+key.ars_nouveau.qc3	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 03	ars_nouveau
+key.ars_nouveau.qc4	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 04	ars_nouveau
+key.ars_nouveau.qc5	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 05	ars_nouveau
+key.ars_nouveau.qc6	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 06	ars_nouveau
+key.ars_nouveau.qc7	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 07	ars_nouveau
+key.ars_nouveau.qc8	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 08	ars_nouveau
+key.ars_nouveau.qc9	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 09	ars_nouveau
+key.ars_nouveau.qc10	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Quick Cast Slot 10	ars_nouveau
+key.ars_nouveau.familiar_toggle	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			Summon/Dispel Familiar	ars_nouveau
+key.ars_nouveau.selection_hud	key.category.ars_nouveau.general	key.keyboard.v		-			Toggle Selection HUD	ars_nouveau
+key.ars_additions.open_lectern	key.category.ars_nouveau.general	key.keyboard.unknown	unbound	-			[Ars Additions] Activate Warp Index	ars_additions
+key.ars_elemental.open_pouch	key.category.ars_nouveau.general	key.keyboard.j		com.craisinlord.talkbox.client.screen.JournalScreen	-	com.craisinlord.talkbox.client.screen.JournalScreen	[Elemental] Open trinkets pouch	ars_elemental
+keybinds.bettercombat.feint	Better Combat	key.keyboard.unknown	unbound	-			Feint	bettercombat
+keybinds.bettercombat.toggle_mine_with_weapons	Better Combat	key.keyboard.unknown	unbound	-			Toggle Mine with weapons	bettercombat
+key.carry.desc	key.carry.category	key.keyboard.unknown	unbound	-			Carry	carryon
+key.cataclysm.ability	key.categories.cataclysm	key.keyboard.v		-			Cataclysm Ability	integrated_cataclysm
+key.cataclysm.boots_ability	key.categories.cataclysm	key.keyboard.v		-			Cataclysm Boots Ability	integrated_cataclysm
+key.cataclysm.chestplate_ability	key.categories.cataclysm	key.keyboard.y		-			Cataclysm Chestplate Ability	integrated_cataclysm
+key.cataclysm.helmet_ability	key.categories.cataclysm	key.keyboard.c		-			Cataclysm Helmet Ability	integrated_cataclysm
+keybinds.combat_roll.roll	combat_roll.mod_name	key.keyboard.r		-			Roll	combat_roll
+key.constructionwand.wand_option	key.constructionwand.category	key.keyboard.left.control		-			Wand Options	constructionwand-kots
+keyinfo.copycats.fill_copycat	Copycats	key.keyboard.left.alt		-			Fill Copycat with Material	copycats
+create.keyinfo.toolbelt	Create	key.keyboard.left.alt		-			Access Nearby Toolboxes	create
+create.keyinfo.alt_modifier	Create	key.keyboard.left.alt		-			Alt Modifier	create
+create.keyinfo.ctrl_modifier	Create	key.keyboard.left.control		-			Ctrl Modifier	create
+create.keyinfo.toolmenu	Create	key.keyboard.left.alt		-			Focus Schematic Overlay	create
+create.keyinfo.rotate_menu	Create	key.keyboard.unknown	unbound	-			Open Block Rotation Menu	create
+create.keyinfo.shift_modifier	Create	key.keyboard.left.shift		-			Shift Modifier	create
+simulated.keyinfo.rotate_mode	Create Simulated	key.keyboard.tab		-				
+simulated.keyinfo.scroll_down	Create Simulated	key.keyboard.unknown	unbound	-				
+simulated.keyinfo.scroll_up	Create Simulated	key.keyboard.unknown	unbound	-				
+key.curios.open.desc	key.curios.category	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	top.theillusivec4.curios.client.gui.CuriosScreen	-	Open/Close Curios Inventory	curios
+key.eidolon_repraised.open_docs	key.categories.eidolon_repraised	key.keyboard.left.control		-			Open Codex	eidolon_repraised
+key.embersatlas.open_settings	key.categories.embersatlas	key.keyboard.unknown	unbound	-			Atlas settings	embersatlas
+key.embersatlas.enlarge_minimap	key.categories.embersatlas	key.keyboard.z		-			Enlarge minimap	embersatlas
+key.embersatlas.marker_list	key.categories.embersatlas	key.keyboard.u		dev.tysontheember.embersatlas.client.marker.MarkerListScreen	dev.tysontheember.embersatlas.client.marker.MarkerListScreen	-	Marker list	embersatlas
+key.embersatlas.zoom_in	key.categories.embersatlas	key.keyboard.i		com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	-	com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	Minimap zoom in	embersatlas
+key.embersatlas.zoom_out	key.categories.embersatlas	key.keyboard.o		me.shedaniel.clothconfig2.gui.ClothConfigScreen	-	me.shedaniel.clothconfig2.gui.ClothConfigScreen	Minimap zoom out	embersatlas
+key.embersatlas.new_marker	key.categories.embersatlas	key.keyboard.b		dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	com.evandev.fieldguide.client.gui.screens.FieldGuideJournalScreen	New marker here	embersatlas
+key.embersatlas.cycle_look	key.categories.embersatlas	key.keyboard.unknown	unbound	-			Next map style	embersatlas
+key.embersatlas.open_world_map	key.categories.embersatlas	key.keyboard.m		dev.tysontheember.embersatlas.client.worldmap.WorldMapScreen	dev.tysontheember.embersatlas.client.worldmap.WorldMapScreen	-	Open world map	embersatlas
+key.embersatlas.ping	key.categories.embersatlas	key.mouse.middle	mouse	-			Ping	embersatlas
+key.embersatlas.switch_preset	key.categories.embersatlas	key.keyboard.unknown	unbound	-			Switch minimap preset	embersatlas
+key.embersatlas.temporary_marker	key.categories.embersatlas	key.keyboard.unknown	unbound	-			Temporary marker where you look	embersatlas
+key.embersatlas.toggle_minimap	key.categories.embersatlas	key.keyboard.unknown	unbound	-			Toggle minimap	embersatlas
+key.embersquesting.center	key.categories.embersquesting	key.keyboard.c		-			Center on selected quest	embersquesting
+key.embersquesting.fit	key.categories.embersquesting	key.keyboard.f		-			Fit quest map to view	embersquesting
+key.embersquesting.open	key.categories.embersquesting	key.keyboard.k		dev.tysontheember.embersquesting.client.ui.QuestScreen	dev.tysontheember.embersquesting.client.ui.QuestScreen	-	Open quest book	embersquesting
+key.embersquesting.inbox	key.categories.embersquesting	key.keyboard.i		com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	-	com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	Open quest inbox	embersquesting
+key.embersquesting.todo	key.categories.embersquesting	key.keyboard.n		dev.tysontheember.embersclaims.client.ClaimMapScreen	-	dev.tysontheember.embersclaims.client.ClaimMapScreen	Open quest to-do list	embersquesting
+key.embersquesting.pin	key.categories.embersquesting	key.keyboard.p		-			Pin selected quest	embersquesting
+key.embersquesting.layer_down	key.categories.embersquesting	key.keyboard.down		-			Preview layer down (sneak: move back)	embersquesting
+key.embersquesting.layer_up	key.categories.embersquesting	key.keyboard.up		-			Preview layer up (sneak: move away)	embersquesting
+key.embersquesting.rotate_preview	key.categories.embersquesting	key.keyboard.r		-			Rotate build preview	embersquesting
+key.embersquesting.preview_missing	key.categories.embersquesting	key.keyboard.b		dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	-	dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	Show missing preview blocks	embersquesting
+key.embersquesting.preview_left	key.categories.embersquesting	key.keyboard.left		-			Switch preview view (sneak: move left)	embersquesting
+key.embersquesting.preview_right	key.categories.embersquesting	key.keyboard.right		-			Switch preview view (sneak: move right)	embersquesting
+key.embersquesting.debug	key.categories.embersquesting	key.keyboard.unknown	unbound	-			Toggle debug overlay	embersquesting
+key.embersquesting.edit	key.categories.embersquesting	key.keyboard.unknown	unbound	-			Toggle quest edit mode	embersquesting
+key.embersquesting.tracker	key.categories.embersquesting	key.keyboard.unknown	unbound	-			Toggle quest tracker	embersquesting
+embersclaims.key.map	embersclaims.key.category	key.keyboard.n		dev.tysontheember.embersclaims.client.ClaimMapScreen	dev.tysontheember.embersclaims.client.ClaimMapScreen	-	Open claim map	embersclaims
+embersclaims.key.party	embersclaims.key.category	key.keyboard.unknown	unbound	-			Open party screen	embersclaims
+embersclaims.key.borders_hold	embersclaims.key.category	key.keyboard.unknown	unbound	-			Show claim borders while held	embersclaims
+embersclaims.key.borders	embersclaims.key.category	key.keyboard.unknown	unbound	-			Toggle claim borders	embersclaims
+key.entityculling.toggle	text.entityculling.title	key.keyboard.unknown	unbound	-			Debug toggle culling	entityculling
+key.familiarslib.screen_key	key.familiarslib.summoning_keys	key.keyboard.h		io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	-	io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	Open Familiar Selection Screen	familiarslib
+key.familiarslib.summoning_key	key.familiarslib.summoning_keys	key.keyboard.x		-			Summon/Unsummon Familiar	familiarslib
+key.fieldguide.open	category.fieldguide.main	key.keyboard.b		dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	com.evandev.fieldguide.client.gui.screens.FieldGuideJournalScreen	dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	Open Field Guide	fieldguide
+key.fieldguide.scan	category.fieldguide.main	key.keyboard.unknown	unbound	-			Start Scanning	fieldguide
+key.gtbcs_spell_lib.lore_item_next	key.categories.gtbcs_spell_lib	key.keyboard.right		-			Lore Item Next Page	gtbcs_spell_lib
+key.gtbcs_spell_lib.lore_item_previous	key.categories.gtbcs_spell_lib	key.keyboard.left		-			Lore Item Previous Page	gtbcs_spell_lib
+key.gear_balancer.open	key.categories.gear_balancer	key.keyboard.unknown	unbound	-			Open Gear Balancer	gear_balancer
+key.hexerei.book_hovering_recipe	hexerei.key.category.book_hovering	key.keyboard.r		-			Show Recipe	hexerei
+key.hexerei.book_hovering_uses	hexerei.key.category.book_hovering	key.keyboard.u		dev.tysontheember.embersatlas.client.marker.MarkerListScreen	-	dev.tysontheember.embersatlas.client.marker.MarkerListScreen	Show Uses	hexerei
+key.hexerei.broomDismount	hexerei.key.category.broom	key.keyboard.left.shift		-			Dismount	hexerei
+key.hexerei.broomDown	hexerei.key.category.broom	key.keyboard.left.control		-			Down	hexerei
+key.hexerei.broomUp	hexerei.key.category.broom	key.keyboard.space		-			Up	hexerei
+key.hexerei.broomActivate	hexerei.key.category.broom	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	-	top.theillusivec4.curios.client.gui.CuriosScreen		hexerei
+key.hexerei.glasses_zoom	hexerei.key.category.glasses	key.keyboard.z		-			Zoom	hexerei
+key.hollowmarch.activate_lucky_clover	key.categories.hollowmarch	key.keyboard.r		-			Activate Armor Ability	hollowmarch
+key.immersiveoverlays.settings	key.category.immersiveoverlays.keybinds	key.keyboard.unknown	unbound	-			Open Config	immersiveoverlays
+key.immersiveoverlays.toggle	key.category.immersiveoverlays.keybinds	key.keyboard.unknown	unbound	-			Toggle Overlays	immersiveoverlays
+inventorio.keys.rocket_boost	inventorio.keys.category	key.keyboard.unknown	unbound	-			Firework Rocket Boost	inventorio
+inventorio.keys.next_utility	inventorio.keys.category	key.mouse.4	mouse	-			Next Utility	inventorio
+inventorio.keys.open_global_settings	inventorio.keys.category	key.keyboard.o		me.shedaniel.clothconfig2.gui.ClothConfigScreen	me.shedaniel.clothconfig2.gui.ClothConfigScreen	net.irisshaders.iris.gui.screen.ShaderPackScreen	Open Inventorio Global Settings	inventorio
+inventorio.keys.open_player_settings	inventorio.keys.category	key.keyboard.i		com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	me.shedaniel.clothconfig2.gui.ClothConfigScreen	com.aetherteam.aether.client.gui.screen.inventory.AetherAccessoriesScreen	Open Inventorio Player Settings	inventorio
+inventorio.keys.prev_utility	inventorio.keys.category	key.mouse.5	mouse	-			Previous Utility	inventorio
+inventorio.keys.empty_utility	inventorio.keys.category	key.keyboard.unknown	unbound	-			Switch to Empty Utility Slot	inventorio
+inventorio.keys.use_utility	inventorio.keys.category	key.keyboard.unknown	unbound	-			Use Utility	inventorio
+iris.keybind.reload	iris.keybinds	key.keyboard.r		-			Reload Shaders	iris
+iris.keybind.shaderPackSelection	iris.keybinds	key.keyboard.o		me.shedaniel.clothconfig2.gui.ClothConfigScreen	net.irisshaders.iris.gui.screen.ShaderPackScreen	me.shedaniel.clothconfig2.gui.ClothConfigScreen	Shaderpack Selection Screen	iris
+iris.keybind.toggleShaders	iris.keybinds	key.keyboard.k		dev.tysontheember.embersquesting.client.ui.QuestScreen	-	dev.tysontheember.embersquesting.client.ui.QuestScreen	Toggle Shaders	iris
+iris.keybind.wireframe	iris.keybinds	key.keyboard.unknown	unbound	-			Wireframe (SP only)	iris
+key.irons_spellbooks.spellbook_cast	key.irons_spellbooks.group_1	key.keyboard.v		-			Cast Selected Spell	irons_spellbooks
+key.irons_spellbooks.spell_bar_modifier	key.irons_spellbooks.group_1	key.keyboard.left.alt		-			Spell Bar Scroll Modifier	irons_spellbooks
+key.irons_spellbooks.spell_wheel	key.irons_spellbooks.group_1	key.keyboard.r		-			Spell Wheel Hold	irons_spellbooks
+key.irons_spellbooks.spell_wheel_toggle	key.irons_spellbooks.group_1	key.keyboard.unknown	unbound	-			Spell Wheel Toggle	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_1	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 01	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_2	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 02	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_3	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 03	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_4	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 04	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_5	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 05	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_6	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 06	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_7	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 07	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_8	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 08	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_9	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 09	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_10	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 10	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_11	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 11	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_12	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 12	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_13	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 13	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_14	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 14	irons_spellbooks
+key.irons_spellbooks.spell_quick_cast_15	key.irons_spellbooks.group_2	key.keyboard.unknown	unbound	-			Quick Cast Slot 15	irons_spellbooks
+key.jei.cheatOneItem	jei.key.category.cheat.mode	key.mouse.left	mouse	-			Cheat One Item	jei
+key.jei.cheatOneItem2	jei.key.category.cheat.mode	key.mouse.right	mouse	-			Cheat One Item (Alternate)	jei
+key.jei.cheatOneItemToInventory	jei.key.category.cheat.mode	key.mouse.right	mouse	-			Cheat One Item to Inventory	jei
+key.jei.cheatItemStack	jei.key.category.cheat.mode	key.mouse.left	mouse	-			Cheat One Stack	jei
+key.jei.cheatItemStack2	jei.key.category.cheat.mode	key.mouse.middle	mouse	-			Cheat One Stack (Alternate)	jei
+key.jei.cheatItemStackToInventory	jei.key.category.cheat.mode	key.mouse.left	mouse	-			Cheat One Stack to Inventory	jei
+key.jei.toggleCheatMode	jei.key.category.cheat.mode	key.keyboard.unknown	unbound	-			Toggle Cheat Mode	jei
+key.jei.copy.recipe.id	jei.key.category.dev.tools	key.keyboard.unknown	unbound	-			Copy Recipe ID to Clipboard	jei
+key.jei.toggleHideIngredient	jei.key.category.edit.mode	key.mouse.left	mouse	-			Hide Ingredient	jei
+key.jei.toggleWildcardHideIngredient	jei.key.category.edit.mode	key.mouse.right	mouse	-			Hide Ingredient (With Wildcard)	jei
+key.jei.toggleEditMode	jei.key.category.edit.mode	key.keyboard.unknown	unbound	-			Toggle Hide Ingredients Mode	jei
+key.jei.toggleCheatModeConfigButton	jei.key.category.hover.config.button	key.mouse.left	mouse	-			Toggle Cheat Mode	jei
+key.jei.toggleHideIngredientsWhenNotSearching	jei.key.category.hover.config.button	key.mouse.right	mouse	-			Toggle Hide Ingredients When Not Searching	jei
+key.jei.bookmark	jei.key.category.mouse.hover	key.keyboard.a		-			Add/Remove Bookmark	jei
+key.jei.maxTransferRecipeBookmark	jei.key.category.mouse.hover	key.mouse.left	mouse	-			Craft Bookmarked Recipe (Many)	jei
+key.jei.transferRecipeBookmark	jei.key.category.mouse.hover	key.mouse.left	mouse	-			Craft Bookmarked Recipe (One)	jei
+key.jei.quickMove	jei.key.category.mouse.hover	key.mouse.left	mouse	-			Quick Move Ghost Item	jei
+key.jei.shareToChat	jei.key.category.mouse.hover	key.keyboard.unknown	unbound	-			Share Item to Chat	jei
+key.jei.showRecipe	jei.key.category.mouse.hover	key.keyboard.r		-			Show Recipe for Hovered Ingredient	jei
+key.jei.showRecipe2	jei.key.category.mouse.hover	key.mouse.left	mouse	-			Show Recipe for Hovered Ingredient (Alternate)	jei
+key.jei.showUses	jei.key.category.mouse.hover	key.keyboard.u		dev.tysontheember.embersatlas.client.marker.MarkerListScreen	-	dev.tysontheember.embersatlas.client.marker.MarkerListScreen	Show Uses for Hovered Ingredient	jei
+key.jei.showUses2	jei.key.category.mouse.hover	key.mouse.right	mouse	-			Show Uses for Hovered Ingredient (Alternate)	jei
+key.jei.nextPage	jei.key.category.overlays	key.keyboard.unknown	unbound	-			Next Page	jei
+key.jei.previousPage	jei.key.category.overlays	key.keyboard.unknown	unbound	-			Previous Page	jei
+key.jei.focusSearch	jei.key.category.overlays	key.keyboard.f	modifier	-			Select Search Bar	jei
+key.jei.toggleBookmarkOverlay	jei.key.category.overlays	key.keyboard.unknown	unbound	-			Show/Hide Bookmarked Ingredients	jei
+key.jei.toggleOverlay	jei.key.category.overlays	key.keyboard.o	modifier	-			Show/Hide JEI Overlays	jei
+key.jei.closeRecipeGui	jei.key.category.recipe.gui	key.keyboard.escape		net.minecraft.client.gui.screens.PauseScreen	-	net.minecraft.client.gui.screens.PauseScreen	Close Recipes GUI	jei
+key.jei.maxTransferRecipeGui	jei.key.category.recipe.gui	key.keyboard.unknown	unbound	-			Craft Hovered Recipe (Many)	jei
+key.jei.transferRecipeGui	jei.key.category.recipe.gui	key.keyboard.unknown	unbound	-			Craft Hovered Recipe (One)	jei
+key.jei.recipeForward	jei.key.category.recipe.gui	key.keyboard.unknown	unbound	-			Next Recipe	jei
+key.jei.nextCategory	jei.key.category.recipe.gui	key.keyboard.page.down	modifier	-			Next Recipe Category	jei
+key.jei.nextRecipePage	jei.key.category.recipe.gui	key.keyboard.page.down		-			Next Recipe Page	jei
+key.jei.pauseRecipeCycling	jei.key.category.recipe.gui	key.keyboard.left.shift		-			Pause Recipe Ingredient Cycling	jei
+key.jei.recipeBack	jei.key.category.recipe.gui	key.keyboard.backspace		-			Previous Recipe	jei
+key.jei.previousCategory	jei.key.category.recipe.gui	key.keyboard.page.up	modifier	-			Previous Recipe Category	jei
+key.jei.previousRecipePage	jei.key.category.recipe.gui	key.keyboard.page.up		-			Previous Recipe Page	jei
+key.jei.clearSearchBar	jei.key.category.search	key.mouse.right	mouse	-			Clear Search Filter	jei
+key.jei.nextSearch	jei.key.category.search	key.keyboard.down		-			Next Search	jei
+key.jei.previousSearch	jei.key.category.search	key.keyboard.up		-			Previous Search	jei
+key.jade.narrate	modmenu.nameTranslation.jade	key.keyboard.keypad.5		-			Narrate	Jade
+key.jade.config	modmenu.nameTranslation.jade	key.keyboard.keypad.0		snownee.jade.gui.HomeConfigScreen	snownee.jade.gui.HomeConfigScreen	-	Open Config	Jade
+key.jade.show_details	modmenu.nameTranslation.jade	key.keyboard.left.shift		-			Show Details	Jade
+key.jade.show_overlay	modmenu.nameTranslation.jade	key.keyboard.keypad.1		-			Show Overlay	Jade
+key.jade.show_recipes	modmenu.nameTranslation.jade	key.keyboard.keypad.3		-			Show Recipes	Jade
+key.jade.show_uses	modmenu.nameTranslation.jade	key.keyboard.keypad.4		-			Show Uses	Jade
+key.jade.toggle_liquid	modmenu.nameTranslation.jade	key.keyboard.keypad.2		-			Toggle Fluid	Jade
+key.kubejs.kubedex	key.categories.kubejs	key.keyboard.k		dev.tysontheember.embersquesting.client.ui.QuestScreen	-	dev.tysontheember.embersquesting.client.ui.QuestScreen		
+key.legendary_monsters.fiery_boots_ability	key.categories.legendary_monsters	key.keyboard.x		-			Legendary Monsters Boots Ability	legendary_monsters
+key.legendary_monsters.mossy_chestplate_ability	key.categories.legendary_monsters	key.keyboard.r		-			Legendary Monsters Chestplate Ability	legendary_monsters
+key.legendary_monsters.helmet_ability	key.categories.legendary_monsters	key.keyboard.c		-				legendary_monsters
+key.legendary_monsters.roar_ability	key.categories.legendary_monsters	key.keyboard.r		-				legendary_monsters
+key.modernfix.config	key.modernfix	key.keyboard.unknown	unbound	-			Open config screen	modernfix
+key.phobiafilter.cover_all	key.categories.phobiafilter	key.keyboard.f8		-			Cover every mob	phobiafilter
+key.phobiafilter.nearby	key.categories.phobiafilter	key.keyboard.f9		com.craisinlord.phobiafilter.ui.NearbyScreen	com.craisinlord.phobiafilter.ui.NearbyScreen	-	List nearby mobs by name	phobiafilter
+key.phobiafilter.settings	key.categories.phobiafilter	key.keyboard.unknown	unbound	-			Open settings	phobiafilter
+placebo.toggleTrails	key.categories.placebo	key.keyboard.keypad.9		-			Toggle Supporter Trails	Placebo
+placebo.toggleWings	key.categories.placebo	key.keyboard.keypad.8		-			Toggle Supporter Wings	Placebo
+key.ponder.ponder	key.categories.ponder	key.keyboard.w		-				
+quark.emote.no	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			No	Quark
+quark.emote.yes	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Yes	Quark
+quark.emote.wave	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Wave	Quark
+quark.emote.salute	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Salute	Quark
+quark.emote.cheer	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Cheer	Quark
+quark.emote.clap	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Clap	Quark
+quark.emote.think	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Think	Quark
+quark.emote.point	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Point	Quark
+quark.emote.shrug	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Shrug	Quark
+quark.emote.headbang	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Headbang	Quark
+quark.emote.weep	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Weep	Quark
+quark.emote.facepalm	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Facepalm	Quark
+quark.keybind.patreon_emote.dance	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Dance (Patreon)	Quark
+quark.keybind.patreon_emote.tpose	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			T-Pose (Patreon)	Quark
+quark.keybind.patreon_emote.dab	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Dab (Patreon)	Quark
+quark.keybind.patreon_emote.jet	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Jet (Patreon)	Quark
+quark.keybind.patreon_emote.exorcist	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Exorcist (Patreon)	Quark
+quark.keybind.patreon_emote.zombie	quark.gui.keygroup.emote	key.keyboard.unknown	unbound	-			Zombie (Patreon)	Quark
+quark.keybind.transfer_extract	quark.gui.keygroup.inv	key.keyboard.unknown	unbound	-			Extract Items	Quark
+quark.keybind.transfer_insert	quark.gui.keygroup.inv	key.keyboard.unknown	unbound	-			Insert Items	Quark
+quark.keybind.shift_lock	quark.gui.keygroup.inv	key.keyboard.unknown	unbound	-			Shift Lock	Quark
+quark.keybind.sort_player	quark.gui.keygroup.inv	key.keyboard.unknown	unbound	-			Sort Player Inventory	Quark
+quark.keybind.sort_container	quark.gui.keygroup.inv	key.keyboard.unknown	unbound	-			Sort Target Inventory	Quark
+quark.keybind.back	quark.gui.keygroup.misc	key.mouse.4	mouse	-			Back	Quark
+quark.keybind.camera_mode	quark.gui.keygroup.misc	key.keyboard.f12		-			Camera Mode	Quark
+quark.keybind.change_hotbar	quark.gui.keygroup.misc	key.keyboard.z		-			Hotbar Swapper	Quark
+quark.keybind.narrator_full_readout	quark.gui.keygroup.misc	key.keyboard.unknown	unbound	-			Narrator Full Readout	Quark
+quark.keybind.narrator_readout	quark.gui.keygroup.misc	key.keyboard.unknown	unbound	-			Narrator Readout	Quark
+quark.keybind.lock_rotation	quark.gui.keygroup.misc	key.keyboard.k		dev.tysontheember.embersquesting.client.ui.QuestScreen	-	dev.tysontheember.embersquesting.client.ui.QuestScreen	Rotation Lock	Quark
+quark.keybind.variant_selector	quark.gui.keygroup.misc	key.keyboard.r		-			Variant Selector	Quark
+quark.keybind.autorun	quark.gui.keygroup.misc	key.keyboard.unknown	unbound	-			Walk Automatically	Quark
+key.familiarslib.familiar_quick_summon_1	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 01	familiarslib
+key.familiarslib.familiar_quick_summon_2	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 02	familiarslib
+key.familiarslib.familiar_quick_summon_3	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 03	familiarslib
+key.familiarslib.familiar_quick_summon_4	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 04	familiarslib
+key.familiarslib.familiar_quick_summon_5	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 05	familiarslib
+key.familiarslib.familiar_quick_summon_6	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 06	familiarslib
+key.familiarslib.familiar_quick_summon_7	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 07	familiarslib
+key.familiarslib.familiar_quick_summon_8	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 08	familiarslib
+key.familiarslib.familiar_quick_summon_9	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 09	familiarslib
+key.familiarslib.familiar_quick_summon_10	key.familiarslib.quick_summoning_keys	key.keyboard.unknown	unbound	-			Quick Summon Familiar 10	familiarslib
+key.refinedstorage.clear_crafting_grid_matrix_to_inventory	mod.refinedstorage	key.keyboard.unknown	unbound	-			Clear Crafting Grid matrix to inventory	refinedstorage
+key.refinedstorage.clear_crafting_grid_matrix_to_network	mod.refinedstorage	key.keyboard.x	modifier	-			Clear Crafting Grid matrix to network	refinedstorage
+key.refinedstorage.focus_search_bar	mod.refinedstorage	key.keyboard.tab		-			Focus search bar	refinedstorage
+key.refinedstorage.open_portable_grid	mod.refinedstorage	key.keyboard.unknown	unbound	-			Open Portable Grid	refinedstorage
+key.refinedstorage.open_wireless_autocrafting_monitor	mod.refinedstorage	key.keyboard.unknown	unbound	-			Open Wireless Autocrafting Monitor	refinedstorage
+key.refinedstorage.open_wireless_grid	mod.refinedstorage	key.keyboard.unknown	unbound	-			Open Wireless Grid	refinedstorage
+key.refinedstorage_quartz_arsenal.open_wireless_crafting_grid	mod.refinedstorage_quartz_arsenal	key.keyboard.unknown	unbound	-			Open Wireless Crafting Grid	refinedstorage-quartz-arsenal
+key.reliable_remover.emi_delete	category.reliable_remover	key.keyboard.delete		-			EMI Delete	reliable_remover
+key.reliable_remover.jei_delete	category.reliable_remover	key.keyboard.delete		-			JEI Delete	reliable_remover
+key.scrollabletooltips.scroll	key.categories.scrollabletooltips	key.keyboard.left.control		-			Hold to Scroll Tooltips	scrollabletooltips
+key.simplyswords.mainhand_ability	key.categories.simplyswords	key.keyboard.unknown	unbound	-			Use Mainhand Weapon Ability	simplyswords
+key.simplyswords.offhand_ability	key.categories.simplyswords	key.keyboard.unknown	unbound	-			Use Offhand Weapon Ability	simplyswords
+key.simplytooltips.capture_gif	simplytooltips.key.category	key.keyboard.h		io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	-	io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	Capture Tooltip GIF	SimplyTooltips
+key.simplytooltips.cycle_tab	simplytooltips.key.category	key.keyboard.g		top.theillusivec4.curios.client.gui.CuriosScreen	-	top.theillusivec4.curios.client.gui.CuriosScreen	Cycle Tooltip Tab	SimplyTooltips
+key.sophisticatedbackpacks.open_backpack	key.category.sophisticatedbackpacks.main	key.keyboard.b		dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	-	dev.tysontheember.embersatlas.client.marker.MarkerEditScreen	Open Backpack	sophisticatedbackpacks
+key.sophisticatedbackpacks.inventory_interaction	key.category.sophisticatedbackpacks.main	key.keyboard.c		-			Run Inventory Interaction Upgrades	sophisticatedbackpacks
+key.sophisticatedbackpacks.tool_swap	key.category.sophisticatedbackpacks.main	key.keyboard.unknown	unbound	-			Swap tool based on current block/entity	sophisticatedbackpacks
+key.sophisticatedbackpacks.toggle_upgrade_1	key.category.sophisticatedbackpacks.main	key.keyboard.z	modifier	-			Switch Upgrade in the 1st Slot On/Off	sophisticatedbackpacks
+key.sophisticatedbackpacks.toggle_upgrade_2	key.category.sophisticatedbackpacks.main	key.keyboard.x	modifier	-			Switch Upgrade in the 2nd Slot On/Off	sophisticatedbackpacks
+key.sophisticatedbackpacks.toggle_upgrade_3	key.category.sophisticatedbackpacks.main	key.keyboard.unknown	unbound	-			Switch Upgrade in the 3rd Slot On/Off	sophisticatedbackpacks
+key.sophisticatedbackpacks.toggle_upgrade_4	key.category.sophisticatedbackpacks.main	key.keyboard.unknown	unbound	-			Switch Upgrade in the 4th Slot On/Off	sophisticatedbackpacks
+key.sophisticatedbackpacks.toggle_upgrade_5	key.category.sophisticatedbackpacks.main	key.keyboard.unknown	unbound	-			Switch Upgrade in the 5th Slot On/Off	sophisticatedbackpacks
+key.sophisticatedcore.sort	key.category.sophisticatedcore.main	key.mouse.middle	mouse	-			Sort Storage/Backpack	sophisticatedcore
+key.sophisticatedcore.transfer_to_inventory	key.category.sophisticatedcore.main	key.keyboard.right.bracket		-			Transfer to Inventory	sophisticatedcore
+key.sophisticatedcore.transfer_to_storage	key.category.sophisticatedcore.main	key.keyboard.left.bracket		-			Transfer to Storage	sophisticatedcore
+railways.keyinfo.bogey_menu	Steam 'n' Rails	key.keyboard.left.alt		-			Open Bogey Menu	railways
+railways.keyinfo.cycle_menu	Steam 'n' Rails	key.keyboard.left.alt		-			Open Cycle Menu	railways
+key.structurecredits.deactivate_key	category.structurecredits.keys	key.keyboard.unknown	unbound	-			Deactivate Structure Message	structurecredits
+key.structurecredits.dont_show_key	category.structurecredits.keys	key.keyboard.unknown	unbound	-			Never Show This Structure Again	structurecredits
+key.structurecredits.show_again_key	category.structurecredits.keys	key.keyboard.unknown	unbound	-			Show Structure Message Again	structurecredits
+supplementaries.keybind.quiver	supplementaries.gui.controls	key.keyboard.v		-			Quiver	supplementaries
+key.talkbox.advance	key.categories.talkbox	key.keyboard.enter		-			Advance Dialogue	talkbox
+key.talkbox.backlog	key.categories.talkbox	key.keyboard.h		io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	-	io.wispforest.accessories.client.gui.ScreenVariantSelectionScreen	Dialogue Backlog	talkbox
+key.talkbox.edit	key.categories.talkbox	key.keyboard.unknown	unbound	-			Edit This Line	talkbox
+key.talkbox.journal	key.categories.talkbox	key.keyboard.j		com.craisinlord.talkbox.client.screen.JournalScreen	com.craisinlord.talkbox.client.screen.JournalScreen	-	Open Journal	talkbox
+key.talkbox.settings	key.categories.talkbox	key.keyboard.unknown	unbound	-			Open Talkbox Settings	talkbox
+key.talkbox.skip	key.categories.talkbox	key.keyboard.backspace		-			Skip Cutscene (hold)	talkbox
