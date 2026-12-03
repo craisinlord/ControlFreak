@@ -90,7 +90,6 @@ final class KeyboardPage implements Page {
         }
 
         y += (int) Math.round(u) + 4;
-        // no modifier row when the loader cant bind combos (fabric)
         String modLabel = I18n.get("control_freak.kb.modifier");
         int mods = Keys.loader.modifiers() ? MOD_CODES.length : 0;
         x = ax;
@@ -215,7 +214,6 @@ final class KeyboardPage implements Page {
         g.fill(x0, y0, x0 + w, y0 + h, fill);
         Ui.border(g, x0, y0, w, h, outline);
 
-        // typing keys print what the chosen layout says, the rest use the game's name
         String label = plain.type() != Combo.KEY || printed(plain.code()) ? fallback : Keys.keyOnly(plain);
         String glyph = plain.type() == Combo.KEY ? ARROWS.get(plain.code()) : null;
         if (glyph != null) {
@@ -235,7 +233,6 @@ final class KeyboardPage implements Page {
         }
         float tx = x0 + (w - textW * scale) / 2f + 0.5f;
         if (list != null && list.size() > 1 && u >= 12) {
-            // keep the letter clear of the small count in the corner
             float countW = font.width(String.valueOf(list.size())) * 0.5f + 1.5f;
             tx = Math.max(x0 + 1.5f, Math.min(tx, x0 + w - countW - textW * scale - 0.5f));
         }

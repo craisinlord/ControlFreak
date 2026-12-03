@@ -28,7 +28,6 @@ final class Mc {
     }
 
     static Screen parent(Screen s) {
-        // lastScreen is opened up by the loader's AT / access widener
         return ((OptionsSubScreen) s).lastScreen;
     }
 

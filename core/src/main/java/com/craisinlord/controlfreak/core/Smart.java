@@ -58,7 +58,6 @@ public final class Smart {
     public static final Set<String> VANILLA_SPARE = Set.of("key.saveToolbarActivator", "key.loadToolbarActivator", "key.socialInteractions", "key.smoothCamera", "key.spectatorOutlines");
     private static final Set<Integer> MODIFIER_KEYS = Set.of(340, 341, 342, 343, 344, 345, 346, 347);
     private static final Set<Integer> AWKWARD_KEYS = Set.of(280, 281, 282, 283, 284, 348);
-    // keys that read as a pair, so next and previous stay side by side
     private static final int[][] PAIR_KEYS = {{265, 264}, {266, 267}, {268, 269}, {260, 261}, {333, 334}};
     private static final String[][] PAIR_WORDS = {{"next", "previous"}, {"next", "prev"}, {"up", "down"}, {"raise", "lower"}, {"in", "out"}, {"increase", "decrease"},
             {"forward", "backward"}, {"forwards", "backwards"}, {"left", "right"}, {"plus", "minus"}, {"higher", "lower"}};
@@ -72,7 +71,6 @@ public final class Smart {
         return k == 'Z' || k == 'R' || (k >= 290 && k <= 301) || k == 32 || k == 258 || k == 257 || k == 256;
     }
 
-    // keys beside this one on the board, plus the stacked pairs (arrows, page up and down, side buttons)
     public static List<Combo> partners(Combo c, Layout layout) {
         List<Combo> out = new ArrayList<>();
         if (c.type() == Combo.MOUSE && (c.code() == 3 || c.code() == 4)) {
@@ -109,7 +107,6 @@ public final class Smart {
         return out;
     }
 
-    // "Next Slot" and "Previous Slot" of one mod: same name but for one opposite word
     static String pairStem(Bind b, int[] side) {
         String[] words = b.name.toLowerCase(Locale.ROOT).split("[^a-z0-9]+");
         for (int i = 0; i < words.length; i++) {
@@ -155,7 +152,6 @@ public final class Smart {
         return (bind.id.substring(bind.id.lastIndexOf('.') + 1) + " " + bind.name).toLowerCase(Locale.ROOT);
     }
 
-    // name + context never change, safe to memo per bind
     private static final Map<Bind, Situation> SITUATIONS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Bind, Optional<String>> GEAR = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Bind, Integer> INITIALS = Collections.synchronizedMap(new WeakHashMap<>());
@@ -1054,7 +1050,6 @@ public final class Smart {
         Set<Combo> seen = new HashSet<>();
         for (Layout.Cap cap : layout.caps) {
             Combo c = cap.combo();
-            // iso enter is two caps. jis extras are scancodes and some flip the ime, never planned onto
             if (c.isNone() || c.type() == Combo.SCAN || !seen.add(c)) {
                 continue;
             }

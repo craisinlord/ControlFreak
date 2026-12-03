@@ -24,12 +24,10 @@ public interface Loader {
         return true;
     }
 
-    // more than one modifier on a key at once
     default boolean multiMods() {
         return false;
     }
 
-    // another mod's own settings screen, null if the loader cant find one
     default Screen configScreen(String modId, Screen parent) throws Exception {
         return null;
     }

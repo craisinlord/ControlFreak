@@ -13,7 +13,6 @@ import net.minecraft.world.level.LevelSettings;
 import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
-// the bits that moved around between 1.20.1 and 1.21.1
 final class Mc {
     static final SystemToast.SystemToastIds TOAST = SystemToast.SystemToastIds.PERIODIC_NOTIFICATION;
 
@@ -29,7 +28,6 @@ final class Mc {
     }
 
     static Screen parent(Screen s) {
-        // lastScreen is opened up by the loader's AT / access widener
         return ((OptionsSubScreen) s).lastScreen;
     }
 

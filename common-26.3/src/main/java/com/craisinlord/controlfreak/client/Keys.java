@@ -71,7 +71,6 @@ public final class Keys {
             return new Combo(Combo.MOUSE, button(v), mod);
         }
         int glfw = TO_GLFW.get(v);
-        // keys glfw never had keep their scancode
         return glfw == -1 ? new Combo(Combo.SCAN, v, mod) : new Combo(Combo.KEY, glfw, mod);
     }
 
@@ -109,7 +108,6 @@ public final class Keys {
         return ((bits & InputConstants.MOD_CONTROL) != 0 ? Combo.CTRL : 0) | ((bits & InputConstants.MOD_SHIFT) != 0 ? Combo.SHIFT : 0) | ((bits & InputConstants.MOD_ALT) != 0 ? Combo.ALT : 0);
     }
 
-    // what this loader can bind: nothing, one modifier, or any mix
     public static int fit(int mod) {
         return !loader.modifiers() ? Combo.NO_MOD : loader.multiMods() ? mod : Combo.first(mod);
     }
@@ -127,7 +125,6 @@ public final class Keys {
         if (c == null || c.isNone()) {
             return I18n.get("control_freak.key.none");
         }
-        // innermost first so it reads Ctrl + Shift + Alt + key
         String out = keyOnly(c);
         if ((c.mod() & Combo.ALT) != 0) {
             out = I18n.get("control_freak.mod.alt", out);
@@ -145,7 +142,6 @@ public final class Keys {
         if (c == null || c.isNone()) {
             return "";
         }
-        // the game often has no name for scancode keys, the board does
         if (c.type() == Combo.SCAN && State.I != null) {
             Layout.Cap cap = State.I.layout().find(c);
             if (cap != null && !cap.label().isEmpty()) {
@@ -190,7 +186,6 @@ public final class Keys {
 
     public static boolean overlap(KeyMapping a, KeyMapping b) {
         if (a.getCategory() == KeyMapping.Category.DEBUG && b.getCategory() == KeyMapping.Category.DEBUG) {
-            // overlay + modifier share F3, crash is a 10s hold sharing C with copy location
             return f3(a) && f3(b) && !a.getName().equals("key.debug.crash") && !b.getName().equals("key.debug.crash");
         }
         return !f3(a) && !f3(b) && loader.overlap(a, b);

@@ -8,13 +8,10 @@ import java.util.Map;
 public final class Layout {
     public enum Zone { LEFT, RIGHT, FUNCTION, NAV, NUMPAD, MOUSE }
 
-    // physical shape + printed labels. glfw codes are physical so binds dont change, only what the caps say
     public enum Kind { ANSI, ISO, AZERTY, QWERTZ, JIS }
 
-    // glfw has no codes for the jis extras so they bind by scancode, and those differ per os (sdl is the same everywhere but mac)
     public enum Scan { NONE, WINDOWS, LINUX, MAC, SDL, SDL_MAC }
 
-    // glfw codes per physical row, named after the us key in that spot
     private static final int[] NUM = {96, 49, 50, 51, 52, 53, 54, 55, 56, 57, 48, 45, 61};
     private static final int[] TOP = {81, 87, 69, 82, 84, 89, 85, 73, 79, 80, 91, 93};
     private static final int[] HOME = {65, 83, 68, 70, 71, 72, 74, 75, 76, 59, 39};
@@ -28,7 +25,6 @@ public final class Layout {
             Kind.AZERTY, rows("² & é \" ' ( - è _ ç à ) =", "A Z E R T Y U I O P ^ $", "Q S D F G H J K L M ù", "W X C V B N , ; : !", "* <"),
             Kind.QWERTZ, rows("^ 1 2 3 4 5 6 7 8 9 0 ß ´", "Q W E R T Z U I O P Ü +", "A S D F G H J K L Ö Ä", "Y X C V B N M , . -", "# <"),
             Kind.JIS, rows("Han 1 2 3 4 5 6 7 8 9 0 - ^", "Q W E R T Y U I O P @ [", "A S D F G H J K L ; :", "Z X C V B N M , . /", "] <"));
-    // yen, ro, muhenkan, henkan, kana. mac boards have eisu + kana either side of space and no third key
     private static final Map<Scan, int[]> JIS_SCANS = Map.of(
             Scan.WINDOWS, new int[] {0x7D, 0x73, 0x7B, 0x79, 0x70},
             Scan.LINUX, new int[] {132, 97, 102, 100, 101},
@@ -190,7 +186,6 @@ public final class Layout {
         }
     }
 
-    // jis extras in board order. no scancode for this os means drawn but not clickable
     private void extra(String label, double w) {
         int code = this.jisScans[this.jisNext++];
         this.caps.add(new Cap(code < 0 ? Combo.NONE : new Combo(Combo.SCAN, code, Combo.NO_MOD), label, this.cursor, this.row, w, Zone.LEFT, 0));
@@ -246,7 +241,6 @@ public final class Layout {
         }
     }
 
-    // laptops and small boards: same keys, no number pad, so nothing gets planned onto it
     public Layout withoutNumpad() {
         Layout l = new Layout();
         for (Cap cap : this.caps) {

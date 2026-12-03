@@ -142,7 +142,6 @@ class CoreTest {
     void layoutsKeepPhysicalCodes() {
         for (Layout.Kind kind : Layout.Kind.values()) {
             Layout l = Layout.of(kind);
-            // typing rows all 15 wide
             for (double y : new double[] {1.25, 2.25, 3.25, 4.25}) {
                 double w = l.caps.stream().filter(c -> c.y() == y && c.zone() != Layout.Zone.NAV && c.zone() != Layout.Zone.NUMPAD && c.x() < 15).mapToDouble(Layout.Cap::w).sum();
                 assertEquals(15, w, 0.001, kind + " row " + y);

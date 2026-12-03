@@ -10,7 +10,6 @@ public record Combo(int type, int code, int mod) {
     public static final int SHIFT = 1;
     public static final int CTRL = 2;
     public static final int ALT = 4;
-    // also the order single() keeps
     public static final int[] MODS = {CTRL, SHIFT, ALT};
     public static final Combo NONE = new Combo(NONE_TYPE, -1, NO_MOD);
 

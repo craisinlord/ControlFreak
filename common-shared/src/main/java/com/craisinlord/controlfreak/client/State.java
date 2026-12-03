@@ -334,7 +334,6 @@ public final class State {
         return r != null ? r : I18n.get(Keys.catKey(cat));
     }
 
-    // what smart keys may never move. pinned counts, the player picked that spot
     public boolean locked(Bind b) {
         return b.category.equals("key.categories.movement") || b.id.equals("key.attack") || b.id.equals("key.use") || b.id.equals("key.inventory") || b.id.equals("key.chat")
                 || b.id.startsWith("key.hotbar.") || b.id.startsWith("key.debug.") || (Keys.VANILLA.contains(b.id) && !Smart.VANILLA_SPARE.contains(b.id)) || this.userSet.contains(b.id)

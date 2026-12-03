@@ -60,7 +60,6 @@ final class SmartPage implements Page {
         this.plan = Smart.plan(this.state.binds(), mode, this.state::overlap, this.state.fineAll(), this.state::locked, this.s.layout, rules);
         this.plannedOn = this.snapshot();
         this.reasons.clear();
-        // "Ability 1" from three hero mods reads the same, those rows also show the mod
         java.util.Map<String, Integer> names = new java.util.HashMap<>();
         for (Bind b : this.state.binds()) {
             names.merge(b.name, 1, Integer::sum);
@@ -248,7 +247,6 @@ final class SmartPage implements Page {
         g.disableScissor();
     }
 
-    // what a share or a move means, so the player can trust the list before Apply
     void tooltip(GuiGraphics g, int mouseX, int mouseY) {
         if (this.plan == null || this.hoverRow == -2) {
             return;

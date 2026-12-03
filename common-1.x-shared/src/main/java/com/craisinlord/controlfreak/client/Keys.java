@@ -61,7 +61,6 @@ public final class Keys {
         return k.getCategory();
     }
 
-    // 1.x category ids are already lang keys
     static String catKey(String cat) {
         return cat;
     }
@@ -70,7 +69,6 @@ public final class Keys {
         return ((bits & GLFW.GLFW_MOD_CONTROL) != 0 ? Combo.CTRL : 0) | ((bits & GLFW.GLFW_MOD_SHIFT) != 0 ? Combo.SHIFT : 0) | ((bits & GLFW.GLFW_MOD_ALT) != 0 ? Combo.ALT : 0);
     }
 
-    // what this loader can bind: nothing, one modifier, or any mix
     public static int fit(int mod) {
         return !loader.modifiers() ? Combo.NO_MOD : loader.multiMods() ? mod : Combo.first(mod);
     }
@@ -88,7 +86,6 @@ public final class Keys {
         if (c == null || c.isNone()) {
             return I18n.get("control_freak.key.none");
         }
-        // innermost first so it reads Ctrl + Shift + Alt + key
         String out = keyOnly(c);
         if ((c.mod() & Combo.ALT) != 0) {
             out = I18n.get("control_freak.mod.alt", out);
@@ -106,7 +103,6 @@ public final class Keys {
         if (c == null || c.isNone()) {
             return "";
         }
-        // the game often has no name for scancode keys, the board does
         if (c.type() == Combo.SCAN && State.I != null) {
             Layout.Cap cap = State.I.layout().find(c);
             if (cap != null && !cap.label().isEmpty()) {

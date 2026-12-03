@@ -3,7 +3,6 @@ package com.craisinlord.controlfreak.client;
 import net.minecraft.client.gui.screens.Screen;
 
 // controlify keeps controller binds itself and has no stable api for them, so we only open its screen.
-// the loader's mod config hook first (fabric only has one with mod menu), then its own screens by name: v4, v3, v2
 final class ControllerLink {
     static final String ID = "controlify";
     private static final String[] SCREENS = {"dev.isxander.controlify.impl.gui.screen.ControlifySettingsScreen", "dev.isxander.controlify.gui.screen.ControlifySettingsScreen",

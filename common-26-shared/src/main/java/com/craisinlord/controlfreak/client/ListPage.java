@@ -186,7 +186,6 @@ final class ListPage implements Page {
         if (key.isNone()) {
             return UNBOUND;
         }
-        // keys with a single bind all share one "once" group
         return this.s.byCombo.get(key).size() > 1 ? "k:" + key.save() : ONCE;
     }
 

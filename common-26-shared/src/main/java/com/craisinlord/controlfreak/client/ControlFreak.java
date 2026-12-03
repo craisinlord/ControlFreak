@@ -49,7 +49,6 @@ public final class ControlFreak {
 
     public static Screen opening(Screen screen) {
         if (screen instanceof KeyBindsScreen && !State.I.handBack) {
-            // lastScreen is opened up by the loader's AT / access widener
             return new ControlFreakScreen(((OptionsSubScreen) screen).lastScreen);
         }
         return screen;
