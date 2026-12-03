@@ -1,0 +1,46 @@
+plugins {
+    id 'net.neoforged.moddev.legacyforge'
+}
+
+base {
+    archivesName = "${mod_id}-forge-1.20.1"
+}
+version = "${mod_version}+1.20.1"
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+def commons = commonDirs('1.20.1')
+
+sourceSets {
+    main {
+        java {
+            srcDir project(':core').file('src/main/java')
+            commons.each { srcDir new File(it, 'src/main/java') }
+        }
+        resources { commons.each { srcDir new File(it, 'src/main/resources') } }
+    }
+}
+
+legacyForge {
+    version = forge_version_1_20_1
+    mods {
+        create(mod_id) { sourceSet sourceSets.main }
+    }
+    runs {
+        client {
+            client()
+            gameDirectory = file(findProperty('gameDir') ?: 'run')
+            systemProperty 'control_freak.smoke', (findProperty('smoke') ?: '').toString()
+            jvmArgument "-Xmx${findProperty('heap') ?: '2G'}"
+            programArguments.addAll '--width', '1280', '--height', '720'
+        }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var props = [version: project.version, mod_id: mod_id, mod_name: mod_name, mod_description: mod_description, mod_authors: mod_authors, mod_license: mod_license]
+    inputs.properties props
+    filesMatching('META-INF/mods.toml') { expand props }
+}
