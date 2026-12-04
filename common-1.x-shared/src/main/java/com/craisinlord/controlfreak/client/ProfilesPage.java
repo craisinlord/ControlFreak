@@ -14,18 +14,41 @@ final class ProfilesPage implements Page {
     private final State state = State.I;
     String picked;
     boolean renaming;
+    final PersonalView personal;
 
     ProfilesPage(ControlFreakScreen screen) {
         this.s = screen;
+        this.personal = new PersonalView(screen);
+    }
+
+    @Override
+    public void opened() {
+        this.state.readPersonal();
+    }
+
+    @Override
+    public void scroll(double amount) {
+        if (this.personal.active()) {
+            this.personal.scroll(amount);
+        }
     }
 
     @Override
     public void details(GuiGraphics g, int x, int y, int w, int maxY) {
-        this.s.para(g, I18n.get("control_freak.profiles.details"), x, y, w, Ui.MUTED, maxY);
+        if (this.personal.active()) {
+            this.s.para(g, I18n.get("control_freak.personal.details"), x, y, w, Ui.MUTED, maxY);
+            return;
+        }
+        y = this.s.para(g, I18n.get("control_freak.profiles.details"), x, y, w, Ui.MUTED, maxY) + 6;
+        this.s.para(g, I18n.get("control_freak.personal.help"), x, y, w, Ui.MUTED, maxY);
     }
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY) {
+        if (this.personal.active()) {
+            this.personal.render(g, mouseX, mouseY);
+            return;
+        }
         Font font = this.s.font();
         int x = this.s.mx + 6;
         int w = this.s.mw - 12;
@@ -42,7 +65,61 @@ final class ProfilesPage implements Page {
             y += ROW_H + 1;
         }
         y += 4;
-        this.renderButtons(g, x, y, w, mouseX, mouseY);
+        y = this.renderButtons(g, x, y, w, mouseX, mouseY);
+        this.renderPersonal(g, x, y, w, mouseX, mouseY);
+    }
+
+    private void renderPersonal(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
+        Font font = this.s.font();
+        int bottom = this.s.bottom;
+        g.fill(this.s.mx + 3, y, this.s.mx + this.s.mw - 3, y + 1, Ui.LINE);
+        y += 5;
+        g.drawString(font, I18n.get("control_freak.personal.title"), x, y, Ui.WHITE);
+        y += 12;
+        String info;
+        if (!this.state.personalExists) {
+            info = I18n.get("control_freak.personal.none");
+        } else {
+            info = I18n.get("control_freak.personal.info", this.state.personal.keys.size(), this.state.personalHere());
+            if (!this.state.pack.personalDefaults) {
+                info += " " + I18n.get("control_freak.personal.pack_off");
+            }
+        }
+        y = this.s.para(g, info, x, y, w, Ui.TEXT, bottom) + 4;
+        boolean exists = this.state.personalExists;
+        String[] labels = {I18n.get("control_freak.personal.apply"), I18n.get("control_freak.personal.save"), I18n.get("control_freak.personal.open"),
+                I18n.get(this.state.personal.autoApply ? "control_freak.personal.auto_on" : "control_freak.personal.auto_off")};
+        boolean[] on = {exists && this.state.personalHere() > 0, true, exists, exists};
+        Runnable[] runs = {() -> this.personal.open(PersonalView.Mode.APPLY), () -> this.personal.open(PersonalView.Mode.SAVE), this::openFolder, this::toggleAuto};
+        String[] ids = {"personal:apply", "personal:save", "personal:open", "personal:auto"};
+        int bx = x;
+        for (int i = 0; i < labels.length; i++) {
+            if (bx > x && bx + font.width(labels[i]) + 12 > x + w) {
+                bx = x;
+                y += 19;
+            }
+            bx = this.s.flat(g, ids[i], labels[i], bx, y, 16, mouseX, mouseY, on[i], runs[i]);
+        }
+        y += 20;
+        String path = I18n.get("control_freak.personal.path", State.personalPath().toString());
+        this.s.para(g, path, x, y, w, Ui.DIM, bottom);
+    }
+
+    private void openFolder() {
+        try {
+            Mc.openFolder(State.personalPath().getParent());
+        } catch (RuntimeException e) {
+            ControlFreak.LOG.warn("Could not open {}: {}", State.personalPath().getParent(), e.toString());
+        }
+    }
+
+    private void toggleAuto() {
+        boolean on = !this.state.personal.autoApply;
+        if (this.state.setPersonalAuto(on)) {
+            this.s.status = I18n.get(on ? "control_freak.status.personal_auto_on" : "control_freak.status.personal_auto_off");
+        } else {
+            this.s.status = I18n.get("control_freak.status.personal_failed");
+        }
     }
 
     private void renderRow(GuiGraphics g, Profiles.Profile p, int x, int y, int w, int mouseX, int mouseY) {
@@ -69,7 +146,7 @@ final class ProfilesPage implements Page {
         this.s.hit("prof:" + p.name, x - 2, y, w + 2, ROW_H, b -> this.picked = p.name);
     }
 
-    private void renderButtons(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
+    private int renderButtons(GuiGraphics g, int x, int y, int w, int mouseX, int mouseY) {
         Font font = this.s.font();
         Profiles.Profile pick = this.state.profiles.find(this.picked);
         boolean isDefault = Profiles.DEFAULT.equals(this.picked);
@@ -93,7 +170,9 @@ final class ProfilesPage implements Page {
             box.setPosition(nx, y);
             box.setWidth(nw);
             this.s.flat(g, "prof:save", I18n.get("control_freak.profiles.save"), nx + nw + 4, y, 14, mouseX, mouseY, true, this::finishRename);
+            y += 20;
         }
+        return y;
     }
 
     private void create() {

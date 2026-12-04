@@ -633,6 +633,10 @@ final class ListPage implements Page {
             this.state.save();
             this.s.rebuild();
         }));
+        Combo mine = this.state.personalKey(b);
+        if (mine != null) {
+            entries.add(this.setEntry(I18n.get("control_freak.menu.reset_personal", Keys.label(mine)), b, mine, !b.current.equals(mine)));
+        }
         Combo pack = this.state.packKey(b);
         entries.add(this.setEntry(I18n.get("control_freak.menu.reset_pack", Keys.label(pack)), b, pack, !b.current.equals(pack)));
         entries.add(this.setEntry(I18n.get("control_freak.menu.reset_mod", Keys.label(b.modDefault)), b, b.modDefault, !b.current.equals(b.modDefault)));

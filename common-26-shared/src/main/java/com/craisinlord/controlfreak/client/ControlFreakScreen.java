@@ -404,6 +404,7 @@ public final class ControlFreakScreen extends Screen {
         } else if (row.tab() != null) {
             this.show(row.tab());
             this.profilesPage.cancelRename();
+            this.profilesPage.personal.close();
         } else if (row.id().equals("controller")) {
             this.openController();
         } else {
@@ -449,6 +450,7 @@ public final class ControlFreakScreen extends Screen {
         int n = this.state.undo();
         this.status = n > 0 ? I18n.get("control_freak.status.undone", n) : "";
         this.smartPage.clear();
+        this.profilesPage.personal.close();
         this.rebuild();
     }
 

@@ -1,5 +1,7 @@
 package com.craisinlord.controlfreak.client;
 
+import net.minecraft.util.Util;
+import java.nio.file.Path;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
@@ -67,5 +69,9 @@ final class Mc {
 
     static void flatWorld(String name, LevelSettings settings, WorldOptions options) {
         mc().createWorldOpenFlows().createFreshLevel(name, settings, options, WorldPresets::createFlatWorldDimensions, new TitleScreen());
+    }
+
+    static void openFolder(Path path) {
+        Util.getPlatform().openPath(path);
     }
 }

@@ -5,6 +5,7 @@ import com.craisinlord.controlfreak.core.Clashes;
 import com.craisinlord.controlfreak.core.Combo;
 import com.craisinlord.controlfreak.core.Layout;
 import com.craisinlord.controlfreak.core.PackRules;
+import com.craisinlord.controlfreak.core.Personal;
 import com.craisinlord.controlfreak.core.Profiles;
 import com.craisinlord.controlfreak.core.Smart;
 import com.craisinlord.controlfreak.core.Undo;
@@ -30,6 +31,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.stream.Stream;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -50,6 +52,8 @@ public final class State {
         public final List<String> fine = new ArrayList<>();
         public final Map<String, Smart.Kind> kinds = new LinkedHashMap<>();
         public final List<Map<String, List<String>>> shares = new ArrayList<>();
+        // false: players' personal defaults are not put on by themselves in this pack
+        public boolean personalDefaults = true;
         public boolean exists;
 
         public List<List<List<String>>> shareGroups() {
@@ -70,6 +74,11 @@ public final class State {
     public final Set<String> fresh = new LinkedHashSet<>();
     public final Set<String> openGroups = new LinkedHashSet<>();
     public final Map<String, Combo> appliedPack = new LinkedHashMap<>();
+    public final Map<String, Combo> appliedPersonal = new LinkedHashMap<>();
+    public Personal.Data personal = new Personal.Data();
+    public boolean personalExists;
+    // this instance follows the personal file; off for instances made before the file existed
+    public boolean personalLinked;
     public final Undo undo = new Undo();
     public Pack pack = new Pack();
     public String groupBy = "CATEGORY";
@@ -127,6 +136,7 @@ public final class State {
         Path player = dir().resolve("player.json");
         boolean first = !Files.exists(player);
         this.readPack();
+        this.readPersonal();
         if (!first) {
             try {
                 this.readPlayer(JsonParser.parseString(Files.readString(player, StandardCharsets.UTF_8)).getAsJsonObject());
@@ -154,13 +164,82 @@ public final class State {
                     this.profiles.current().pinned.add(id);
                 }
             }
+            this.personalLinked = this.personalExists && this.personal.autoApply && this.pack.personalDefaults;
+            if (this.personalLinked) {
+                this.personalExtras();
+            }
         }
         List<String> changed = this.applyPack();
         if (!changed.isEmpty()) {
             ControlFreak.LOG.info("Pack defaults set {} keys", changed.size());
         }
+        List<String> mine = this.applyPersonalAuto();
         this.commit();
+        if (!mine.isEmpty()) {
+            this.personalToast(mine);
+        }
         this.spotNew();
+    }
+
+    // pins, hidden, fine and screen settings from the personal file, only into a brand new instance
+    private void personalExtras() {
+        Personal.Data d = this.personal;
+        Profiles.Profile cur = this.profiles.current();
+        for (String id : d.pinned) {
+            if (!cur.pinned.contains(id)) {
+                cur.pinned.add(id);
+            }
+        }
+        cur.hidden.addAll(d.hidden);
+        cur.hiddenCats.addAll(d.hiddenCats);
+        this.fine.addAll(d.fine);
+        if (d.layout != null) {
+            this.layoutName = d.layout;
+            this.layoutCache = null;
+        }
+        if (d.numpad != null) {
+            this.numpad = d.numpad;
+            this.layoutCache = null;
+        }
+        if (d.groupBy != null) {
+            this.groupBy = d.groupBy;
+        }
+    }
+
+    List<String> applyPersonalAuto() {
+        if (!this.personalExists || !this.personal.autoApply || !this.pack.personalDefaults || !this.personalLinked) {
+            return List.of();
+        }
+        List<String> changed = Personal.auto(this.personal, this.appliedPersonal, this.baseAccess(), id -> {
+            Combo c = this.pack.keys.get(id);
+            if (c != null) {
+                return c;
+            }
+            KeyMapping k = this.maps.get(id);
+            return k == null ? Combo.NONE : Keys.modDefault(k);
+        }, State::fit);
+        // the player's own keys, Smart Keys works around them
+        this.userSet.addAll(changed);
+        if (!changed.isEmpty()) {
+            ControlFreak.LOG.info("Personal defaults set {} keys", changed.size());
+        }
+        return changed;
+    }
+
+    private void personalToast(List<String> changed) {
+        int clash = 0;
+        for (Bind b : this.clashes().keySet()) {
+            if (changed.contains(b.id)) {
+                clash++;
+            }
+        }
+        Component body = clash > 0 ? Component.translatable("control_freak.toast.personal.clash", clash) : Component.translatable("control_freak.toast.personal.open");
+        Mc.toast(Component.translatable("control_freak.toast.personal", changed.size()), body);
+    }
+
+    // a combo key from another loader becomes the plain key where combos don't work
+    static Combo fit(Combo c) {
+        return c.withMod(Keys.fit(c.mod()));
     }
 
     void spotNew() {
@@ -239,7 +318,14 @@ public final class State {
 
     // profile active? pack edits go to base (Default), not the live keys
     private List<String> applyPack() {
-        Profiles.Access base = new Profiles.Access() {
+        return PackRules.apply(this.pack.keys, this.appliedPack, this.baseAccess(), id -> {
+            KeyMapping k = this.maps.get(id);
+            return k == null ? Combo.NONE : Keys.modDefault(k);
+        });
+    }
+
+    private Profiles.Access baseAccess() {
+        return new Profiles.Access() {
             @Override
             public Combo get(String id) {
                 return State.this.profiles.base.containsKey(id) ? State.this.profiles.base.get(id) : State.this.live.get(id);
@@ -254,10 +340,6 @@ public final class State {
                 }
             }
         };
-        return PackRules.apply(this.pack.keys, this.appliedPack, base, id -> {
-            KeyMapping k = this.maps.get(id);
-            return k == null ? Combo.NONE : Keys.modDefault(k);
-        });
     }
 
     public void commit() {
@@ -459,6 +541,7 @@ public final class State {
         p.fine.addAll(this.pack.fine);
         p.kinds.putAll(this.pack.kinds);
         p.shares.addAll(this.pack.shares);
+        p.personalDefaults = this.pack.personalDefaults;
         p.exists = true;
         this.pack = p;
         this.appliedPack.clear();
@@ -484,6 +567,9 @@ public final class State {
             shares.add(go);
         }
         o.add("shares", shares);
+        if (!p.personalDefaults) {
+            o.addProperty("personalDefaults", false);
+        }
         write(dir().resolve("pack.json"), o);
         this.save();
     }
@@ -544,6 +630,157 @@ public final class State {
         }
     }
 
+    public static Path personalPath() {
+        return Personal.folder(System::getenv, System::getProperty).resolve(Personal.FILE);
+    }
+
+    public void readPersonal() {
+        Personal.Data d = readPersonalFile();
+        this.personalExists = d != null;
+        this.personal = d == null ? new Personal.Data() : d;
+    }
+
+    // null when missing or unreadable; never throws, the folder may be locked down or sandboxed
+    private static Personal.Data readPersonalFile() {
+        Path path = personalPath();
+        try {
+            if (!Files.exists(path)) {
+                return null;
+            }
+            return personalFromJson(JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject());
+        } catch (IOException | RuntimeException e) {
+            ControlFreak.LOG.warn("Could not read personal defaults {}: {}", path, e.toString());
+            return null;
+        }
+    }
+
+    private static Personal.Data personalFromJson(JsonObject o) {
+        Personal.Data d = new Personal.Data();
+        d.autoApply = !o.has("autoApply") || o.get("autoApply").getAsBoolean();
+        if (o.has("keys")) {
+            o.getAsJsonObject("keys").entrySet().forEach(e -> d.keys.put(e.getKey(), Combo.load(e.getValue().getAsString())));
+        }
+        strings(o, "pinned", d.pinned);
+        strings(o, "hidden", d.hidden);
+        strings(o, "hiddenCategories", d.hiddenCats);
+        strings(o, "fine", d.fine);
+        d.layout = o.has("layout") ? o.get("layout").getAsString() : null;
+        d.numpad = o.has("numpad") ? o.get("numpad").getAsBoolean() : null;
+        d.groupBy = o.has("groupBy") ? o.get("groupBy").getAsString() : null;
+        return d;
+    }
+
+    private static JsonObject personalJson(Personal.Data d) {
+        JsonObject o = new JsonObject();
+        o.addProperty("format", 1);
+        o.addProperty("autoApply", d.autoApply);
+        o.add("keys", keysJson(d.keys));
+        o.add("pinned", array(d.pinned));
+        o.add("hidden", array(d.hidden));
+        o.add("hiddenCategories", array(d.hiddenCats));
+        o.add("fine", array(d.fine));
+        if (d.layout != null) {
+            o.addProperty("layout", d.layout);
+        }
+        if (d.numpad != null) {
+            o.addProperty("numpad", d.numpad);
+        }
+        if (d.groupBy != null) {
+            o.addProperty("groupBy", d.groupBy);
+        }
+        return o;
+    }
+
+    // re-read right before writing so two instances saving at once both land
+    private boolean writePersonal(Consumer<Personal.Data> change) {
+        Path path = personalPath();
+        Personal.Data d;
+        if (Files.exists(path)) {
+            d = readPersonalFile();
+            if (d == null) {
+                // never overwrite a file we couldn't read
+                return false;
+            }
+        } else {
+            d = new Personal.Data();
+        }
+        change.accept(d);
+        if (!write(path, personalJson(d))) {
+            return false;
+        }
+        this.personal = d;
+        this.personalExists = true;
+        return true;
+    }
+
+    public List<Personal.Line> personalSaveLines() {
+        return Personal.saveLines(this.personal, this.binds(), this.userSet, this::packKey);
+    }
+
+    public List<Personal.Line> personalApplyLines() {
+        return Personal.applyLines(this.personal, this.binds(), this.userSet, State::fit);
+    }
+
+    public Combo personalKey(Bind b) {
+        Combo c = this.personal.keys.get(b.id);
+        return c == null ? null : fit(c);
+    }
+
+    public int personalHere() {
+        int n = 0;
+        for (String id : this.personal.keys.keySet()) {
+            if (this.maps.containsKey(id)) {
+                n++;
+            }
+        }
+        return n;
+    }
+
+    public boolean savePersonal(Collection<Personal.Line> picked) {
+        Profiles.Profile cur = this.profiles.current();
+        Set<String> cats = new HashSet<>();
+        this.binds().forEach(b -> cats.add(b.category));
+        boolean ok = this.writePersonal(d -> {
+            Personal.merge(d, picked);
+            Personal.mergeScoped(d.pinned, cur.pinned, this.maps::containsKey);
+            Personal.mergeScoped(d.hidden, cur.hidden, this.maps::containsKey);
+            Personal.mergeScoped(d.hiddenCats, cur.hiddenCats, cats::contains);
+            Personal.mergeScoped(d.fine, this.fine, pair -> {
+                String[] ids = pair.split("\\|");
+                return ids.length == 2 && this.maps.containsKey(ids[0]) && this.maps.containsKey(ids[1]);
+            });
+            d.layout = this.layoutName;
+            d.numpad = this.numpad;
+            d.groupBy = this.groupBy;
+        });
+        if (ok) {
+            for (Personal.Line l : picked) {
+                if (l.status() != Personal.Status.REMOVE) {
+                    this.appliedPersonal.put(l.bind().id, l.to());
+                }
+            }
+            this.personalLinked = true;
+            this.save();
+        }
+        return ok;
+    }
+
+    public int applyPersonal(Collection<Personal.Line> picked) {
+        List<KeyEdit> sets = new ArrayList<>();
+        for (Personal.Line l : picked) {
+            sets.add(new KeyEdit(l.bind().id, l.to()));
+            this.appliedPersonal.put(l.bind().id, l.to());
+        }
+        this.personalLinked = true;
+        int n = this.setMany(sets, true);
+        this.save();
+        return n;
+    }
+
+    public boolean setPersonalAuto(boolean on) {
+        return this.writePersonal(d -> d.autoApply = on);
+    }
+
     private void readPack() {
         Pack p = new Pack();
         Path path = dir().resolve("pack.json");
@@ -560,6 +797,7 @@ public final class State {
                 strings(o, "startHiddenCategories", p.startHiddenCats);
                 strings(o, "startPinned", p.startPinned);
                 strings(o, "fine", p.fine);
+                p.personalDefaults = !o.has("personalDefaults") || o.get("personalDefaults").getAsBoolean();
                 if (o.has("rename")) {
                     o.getAsJsonObject("rename").entrySet().forEach(e -> p.rename.put(e.getKey(), e.getValue().getAsString()));
                 }
@@ -607,6 +845,8 @@ public final class State {
         this.fresh.clear();
         this.openGroups.clear();
         this.appliedPack.clear();
+        this.appliedPersonal.clear();
+        this.personalLinked = false;
     }
 
     private void readPlayer(JsonObject o) {
@@ -640,6 +880,10 @@ public final class State {
         if (o.has("appliedPack")) {
             o.getAsJsonObject("appliedPack").entrySet().forEach(e -> this.appliedPack.put(e.getKey(), Combo.load(e.getValue().getAsString())));
         }
+        if (o.has("appliedPersonal")) {
+            o.getAsJsonObject("appliedPersonal").entrySet().forEach(e -> this.appliedPersonal.put(e.getKey(), Combo.load(e.getValue().getAsString())));
+        }
+        this.personalLinked = o.has("personalLinked") && o.get("personalLinked").getAsBoolean();
         if (o.has("groupBy")) {
             this.groupBy = o.get("groupBy").getAsString();
         }
@@ -684,6 +928,8 @@ public final class State {
         o.add("new", array(this.fresh));
         o.add("open", array(this.openGroups));
         o.add("appliedPack", keysJson(this.appliedPack));
+        o.add("appliedPersonal", keysJson(this.appliedPersonal));
+        o.addProperty("personalLinked", this.personalLinked);
         o.addProperty("groupBy", this.groupBy);
         o.addProperty("layout", this.layoutName);
         o.addProperty("numpad", this.numpad);
@@ -711,14 +957,16 @@ public final class State {
         }
     }
 
-    private static void write(Path path, JsonObject o) {
+    private static boolean write(Path path, JsonObject o) {
         try {
             Files.createDirectories(path.getParent());
             Path tmp = path.resolveSibling(path.getFileName() + ".tmp");
             Files.writeString(tmp, GSON.toJson(o), StandardCharsets.UTF_8);
             Files.move(tmp, path, StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (IOException e) {
+            return true;
+        } catch (IOException | RuntimeException e) {
             ControlFreak.LOG.warn("Could not write {}: {}", path, e.toString());
+            return false;
         }
     }
 }
