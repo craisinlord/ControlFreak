@@ -31,7 +31,7 @@ import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 
 public final class ControlFreakScreen extends BaseScreen {
-    enum Tab { LIST, KEYBOARD, SMART, PROFILES, PACK }
+    enum Tab { LIST, KEYBOARD, SMART, WHEELS, TAP_HOLD, PROFILES, PACK }
 
     record Hit(String id, int x, int y, int w, int h, IntConsumer click) {
     }
@@ -42,6 +42,8 @@ public final class ControlFreakScreen extends BaseScreen {
     static final SideRow GAP = new SideRow("", "", "", 0, null, null);
     static final int SIDE_ROW = 12;
     static final int SIDE_GAP = 7;
+    int sideRow = SIDE_ROW;
+    int sideGap = SIDE_GAP;
 
     final Screen parent;
     final State state = State.I;
@@ -51,11 +53,14 @@ public final class ControlFreakScreen extends BaseScreen {
     final SmartPage smartPage;
     final ProfilesPage profilesPage;
     final PackPage packPage;
+    final WheelsPage wheelsPage;
+    final TapHoldPage tapHoldPage;
     Tab tab = Tab.LIST;
     Page page;
 
     EditBox search;
     EditBox nameBox;
+    EditBox wheelBox;
     Button undoButton;
     Button resetButton;
     Button doneButton;
@@ -76,6 +81,8 @@ public final class ControlFreakScreen extends BaseScreen {
     double sideScroll;
 
     Map<Bind, List<Bind>> clashes = Map.of();
+    Map<Bind, List<Bind>> soft = Map.of();
+    Clashes.Found found = Clashes.Found.NONE;
     final Map<Combo, List<Bind>> byCombo = new HashMap<>();
     final Set<Bind> hidden = new HashSet<>();
     final Set<Bind> changed = new HashSet<>();
@@ -106,6 +113,8 @@ public final class ControlFreakScreen extends BaseScreen {
         this.smartPage = new SmartPage(this);
         this.profilesPage = new ProfilesPage(this);
         this.packPage = new PackPage(this);
+        this.wheelsPage = new WheelsPage(this);
+        this.tapHoldPage = new TapHoldPage(this);
         this.page = this.listPage;
     }
 
@@ -144,6 +153,17 @@ public final class ControlFreakScreen extends BaseScreen {
         this.nameBox.setMaxLength(32);
         this.nameBox.visible = this.profilesPage.renaming;
         this.addRenderableWidget(this.nameBox);
+        this.wheelBox = new EditBox(this.font, 0, 0, 100, 14, Component.translatable("control_freak.wheels.name"));
+        this.wheelBox.setMaxLength(48);
+        this.wheelBox.visible = this.wheelsPage.typing != WheelsPage.Typing.NONE || this.tapHoldPage.typing != TapHoldPage.Typing.NONE;
+        this.wheelBox.setResponder(v -> {
+            if (this.tab == Tab.TAP_HOLD) {
+                this.tapHoldPage.typed(v);
+            } else {
+                this.wheelsPage.typed(v);
+            }
+        });
+        this.addRenderableWidget(this.wheelBox);
         int by = this.height - 22;
         int doneW = Mth.clamp(this.width / 8, 50, 80);
         int resetW = Mth.clamp(this.width / 7, 64, 90);
@@ -169,6 +189,7 @@ public final class ControlFreakScreen extends BaseScreen {
             this.state.seenNew();
         }
         this.state.save();
+        this.state.flush();
         this.minecraft.setScreen(this.parent);
     }
 
@@ -183,11 +204,19 @@ public final class ControlFreakScreen extends BaseScreen {
     }
 
     void show(Tab tab) {
+        if (this.tab == Tab.WHEELS && tab != Tab.WHEELS) {
+            this.wheelsPage.stopTyping();
+        }
+        if (this.tab == Tab.TAP_HOLD && tab != Tab.TAP_HOLD) {
+            this.tapHoldPage.stopTyping();
+        }
         this.tab = tab;
         this.page = switch (tab) {
             case LIST -> this.listPage;
             case KEYBOARD -> this.keyboardPage;
             case SMART -> this.smartPage;
+            case WHEELS -> this.wheelsPage;
+            case TAP_HOLD -> this.tapHoldPage;
             case PROFILES -> this.profilesPage;
             case PACK -> this.packPage;
         };
@@ -196,7 +225,9 @@ public final class ControlFreakScreen extends BaseScreen {
 
     void rebuild() {
         this.state.refresh();
-        this.clashes = this.state.clashes();
+        this.found = this.state.found();
+        this.clashes = this.found.hard();
+        this.soft = this.found.soft();
         this.countBinds();
         this.smartPage.dropIfStale();
         this.listPage.rebuild();
@@ -222,9 +253,9 @@ public final class ControlFreakScreen extends BaseScreen {
                 continue;
             }
             this.countAll++;
-            if (b.current.isNone()) {
+            if (b.current.isNone() && !this.state.managed(b)) {
                 this.countUnbound++;
-            } else {
+            } else if (!b.current.isNone() || this.state.managed(b)) {
                 this.countBound++;
             }
         }
@@ -266,15 +297,30 @@ public final class ControlFreakScreen extends BaseScreen {
         this.sideRows.add(GAP);
         this.tabRow(Tab.KEYBOARD, "control_freak.page.keyboard", "");
         this.tabRow(Tab.SMART, "control_freak.page.smart", "");
+        this.tabRow(Tab.WHEELS, "control_freak.page.wheels", String.valueOf(this.state.wheels.list.size()));
+        this.tabRow(Tab.TAP_HOLD, "control_freak.page.taphold", String.valueOf(this.state.tapHolds.list.size()));
         this.tabRow(Tab.PROFILES, "control_freak.page.profiles", String.valueOf(this.state.profiles.list.size()));
         this.tabRow(Tab.PACK, "control_freak.page.pack", "");
         if (ControllerLink.present()) {
             this.sideRows.add(GAP);
             this.sideRows.add(new SideRow("controller", I18n.get("control_freak.side.controller"), "", 0, null, null));
         }
-        this.sideH = 0;
-        for (SideRow row : this.sideRows) {
-            this.sideH += row == GAP ? SIDE_GAP : SIDE_ROW;
+        this.fitSide();
+    }
+
+    private void fitSide() {
+        int avail = this.bottom - this.top - 21 - 4;
+        int[][] sizes = {{SIDE_ROW, SIDE_GAP}, {11, 5}, {10, 4}};
+        for (int[] size : sizes) {
+            this.sideRow = size[0];
+            this.sideGap = size[1];
+            this.sideH = 0;
+            for (SideRow row : this.sideRows) {
+                this.sideH += row == GAP ? this.sideGap : this.sideRow;
+            }
+            if (this.sideH <= avail) {
+                return;
+            }
         }
     }
 
@@ -336,18 +382,19 @@ public final class ControlFreakScreen extends BaseScreen {
         this.renderLookup(g, mouseX, mouseY);
         int areaTop = this.top + 21;
         g.fill(this.sx + 3, areaTop - 2, this.sx + this.sw - 3, areaTop - 1, Ui.LINE);
+        this.fitSide();
         int max = Math.max(0, this.sideH - (this.bottom - areaTop - 2));
         this.sideScroll = Mth.clamp(this.sideScroll, 0, max);
         g.enableScissor(this.sx, areaTop, this.sx + this.sw, this.bottom);
         int y = areaTop + 2 - (int) this.sideScroll;
         for (SideRow row : this.sideRows) {
             if (row == GAP) {
-                g.fill(this.sx + 6, y + 3, this.sx + this.sw - 6, y + 4, Ui.LINE);
-                y += SIDE_GAP;
+                g.fill(this.sx + 6, y + (this.sideGap / 2), this.sx + this.sw - 6, y + (this.sideGap / 2 + 1), Ui.LINE);
+                y += this.sideGap;
                 continue;
             }
             this.renderSideRow(g, row, y, areaTop, mouseX, mouseY);
-            y += SIDE_ROW;
+            y += this.sideRow;
         }
         g.disableScissor();
         if (max > 0) {
@@ -372,12 +419,12 @@ public final class ControlFreakScreen extends BaseScreen {
 
     private void renderSideRow(GuiGraphics g, SideRow row, int y, int areaTop, int mouseX, int mouseY) {
         boolean selected = row.tab() == this.tab && (row.view() == null || row.view() == this.listPage.view);
-        boolean hover = Ui.in(mouseX, mouseY, this.sx + 2, y, this.sw - 4, SIDE_ROW) && mouseY >= areaTop && mouseY < this.bottom;
+        boolean hover = Ui.in(mouseX, mouseY, this.sx + 2, y, this.sw - 4, this.sideRow) && mouseY >= areaTop && mouseY < this.bottom;
         if (selected) {
-            g.fill(this.sx + 2, y, this.sx + this.sw - 2, y + SIDE_ROW, Ui.SELECTED);
-            g.fill(this.sx + 2, y, this.sx + 4, y + SIDE_ROW, Ui.ACCENT);
+            g.fill(this.sx + 2, y, this.sx + this.sw - 2, y + this.sideRow, Ui.SELECTED);
+            g.fill(this.sx + 2, y, this.sx + 4, y + this.sideRow, Ui.ACCENT);
         } else if (hover) {
-            g.fill(this.sx + 2, y, this.sx + this.sw - 2, y + SIDE_ROW, Ui.HOVER);
+            g.fill(this.sx + 2, y, this.sx + this.sw - 2, y + this.sideRow, Ui.HOVER);
         }
         String count = row.count();
         int countW = count.isEmpty() ? 0 : this.font.width(count) + 4;
@@ -389,7 +436,7 @@ public final class ControlFreakScreen extends BaseScreen {
         if (!count.isEmpty()) {
             g.drawString(this.font, count, this.sx + this.sw - 6 - this.font.width(count), y + 2, row.countColor());
         }
-        this.hitClipped("side:" + row.id(), this.sx + 2, y, this.sw - 4, SIDE_ROW, areaTop, this.bottom, b -> this.sideClick(row, y));
+        this.hitClipped("side:" + row.id(), this.sx + 2, y, this.sw - 4, this.sideRow, areaTop, this.bottom, b -> this.sideClick(row, y));
     }
 
     private void sideClick(SideRow row, int y) {
@@ -404,7 +451,7 @@ public final class ControlFreakScreen extends BaseScreen {
         } else if (row.id().equals("controller")) {
             this.openController();
         } else {
-            this.profileMenu(y + SIDE_ROW);
+            this.profileMenu(y + this.sideRow);
         }
     }
 
@@ -422,6 +469,10 @@ public final class ControlFreakScreen extends BaseScreen {
 
     void popup(String title, List<Popup.Entry> entries, int x, int y) {
         this.popup = new Popup(this.font, title, entries, x, y, this.width, this.height);
+    }
+
+    void help(String title, String body) {
+        this.popup = Popup.help(this.font, title, body, I18n.get("gui.done"), this.width, this.height);
     }
 
     void confirm(String question, Runnable yes) {
@@ -585,6 +636,12 @@ public final class ControlFreakScreen extends BaseScreen {
         if (this.profilesPage.renaming && this.nameBox.isFocused()) {
             return this.profilesPage.renameKey(key);
         }
+        if (this.tab == Tab.WHEELS && this.wheelsPage.typing != WheelsPage.Typing.NONE && this.wheelBox.isFocused()) {
+            return this.wheelsPage.boxKey(key);
+        }
+        if (this.tab == Tab.TAP_HOLD && this.tapHoldPage.typing != TapHoldPage.Typing.NONE && this.wheelBox.isFocused()) {
+            return this.tapHoldPage.boxKey(key);
+        }
         if (key == GLFW.GLFW_KEY_Z && Ui.ctrlDown() && !this.search.isFocused()) {
             this.undo();
             return true;
@@ -617,7 +674,6 @@ public final class ControlFreakScreen extends BaseScreen {
     }
 
     private boolean onKeyUp(int key, int scan) {
-        // mod key alone binds on release
         if (this.capturing() && this.pendingMod == key) {
             this.deliver(Keys.combo(InputConstants.getKey(key, scan)));
             return true;

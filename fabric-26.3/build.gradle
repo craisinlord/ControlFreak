@@ -5,7 +5,6 @@ plugins {
 base {
     archivesName = "${mod_id}-fabric-26.3"
 }
-version = "${mod_version}+26.3"
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }

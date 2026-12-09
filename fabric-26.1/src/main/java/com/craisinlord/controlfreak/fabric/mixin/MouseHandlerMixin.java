@@ -1,10 +1,12 @@
 package com.craisinlord.controlfreak.fabric.mixin;
 
 import com.craisinlord.controlfreak.client.ControlFreak;
+import com.craisinlord.controlfreak.client.Keys;
+import com.craisinlord.controlfreak.client.WheelRun;
 import com.craisinlord.controlfreak.core.Combo;
+import org.lwjgl.glfw.GLFW;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.input.MouseButtonInfo;
-import org.lwjgl.glfw.GLFW;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -16,6 +18,27 @@ abstract class MouseHandlerMixin {
     private void control_freak$button(long handle, MouseButtonInfo info, int action, CallbackInfo ci) {
         if (action == GLFW.GLFW_PRESS) {
             ControlFreak.input(Combo.mouse(info.button()), info.modifiers());
+        } else if (action == GLFW.GLFW_RELEASE) {
+            ControlFreak.release(Combo.mouse(info.button()));
         }
+    }
+
+    @Inject(method = "onButton", at = @At("HEAD"), cancellable = true)
+    private void control_freak$wheelClick(long handle, MouseButtonInfo info, int action, CallbackInfo ci) {
+        if (action == GLFW.GLFW_PRESS && WheelRun.click(info.button())) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "onScroll", at = @At("HEAD"), cancellable = true)
+    private void control_freak$wheelScroll(long handle, double x, double y, CallbackInfo ci) {
+        if (WheelRun.scroll(y)) {
+            ci.cancel();
+        }
+    }
+
+    @Inject(method = "handleAccumulatedMovement", at = @At("HEAD"))
+    private void control_freak$wheelMove(CallbackInfo ci) {
+        WheelRun.takeMouse();
     }
 }

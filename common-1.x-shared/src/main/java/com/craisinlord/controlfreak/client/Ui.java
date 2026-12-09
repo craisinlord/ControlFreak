@@ -13,6 +13,7 @@ final class Ui {
     static final int ACCENT = 0xFF8CCFFF;
     static final int RED = 0xFFFF5555;
     static final int YELLOW = 0xFFFFFF55;
+    static final int AMBER = 0xFFE0A040;
     static final int GREEN = 0xFF55FF55;
 
     static final int PANEL = 0x8C000000;
@@ -35,6 +36,7 @@ final class Ui {
     static final int OUTLINE_HOVER = 0xA0FFFFFF;
     static final int OUTLINE_BRIGHT = 0xC0FFFFFF;
     static final int OUTLINE_CLASH = 0xC0FF5555;
+    static final int OUTLINE_SOFT_CLASH = 0x90E0A040;
 
     static final int THUMB = 0x90FFFFFF;
     static final int BUTTON = 0x28FFFFFF;
@@ -97,7 +99,6 @@ final class Ui {
         g.pose().popPose();
     }
 
-    // flush first or buffered widgets end up over the popup
     static void overlay(GuiGraphics g, Runnable draw) {
         g.flush();
         g.pose().pushPose();

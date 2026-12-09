@@ -14,7 +14,6 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 import org.lwjgl.glfw.GLFW;
 
-// 26.3 moved screens onto Gui and input onto sdl, this keeps 26-shared the same for both
 final class Mc {
     static final SystemToast.SystemToastId TOAST = new SystemToast.SystemToastId();
 
@@ -49,7 +48,6 @@ final class Mc {
         return mc().getToastManager().getToast(SystemToast.class, TOAST) != null;
     }
 
-    // dev test run only from here
 
     static KeyEvent keyEvent(int code, int mods) {
         return new KeyEvent(code, GLFW.glfwGetKeyScancode(code), mods);
@@ -73,5 +71,21 @@ final class Mc {
 
     static void openFolder(Path path) {
         Util.getPlatform().openPath(path);
+    }
+
+    static net.minecraft.world.item.ItemStack item(String id) {
+        net.minecraft.resources.Identifier rl = id == null || id.isBlank() ? null : net.minecraft.resources.Identifier.tryParse(id);
+        if (rl == null) {
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        }
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(rl).map(net.minecraft.world.item.ItemStack::new).orElse(net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    static String itemId(net.minecraft.world.item.ItemStack stack) {
+        return stack.isEmpty() ? "" : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+    }
+
+    static java.util.List<String> itemIds() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream().map(Object::toString).filter(id -> !id.equals("minecraft:air")).sorted().toList();
     }
 }

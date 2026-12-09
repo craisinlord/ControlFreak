@@ -8,7 +8,6 @@ displayName="${mod_name}"
 authors="${mod_authors}"
 description='''${mod_description}'''
 logoFile="control_freak_icon.png"
-logoBlur=false
 displayTest="IGNORE_ALL_VERSION"
 [[dependencies.${mod_id}]]
 modId="forge"

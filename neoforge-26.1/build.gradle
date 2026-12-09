@@ -5,7 +5,6 @@ plugins {
 base {
     archivesName = "${mod_id}-neoforge-26.1.2"
 }
-version = "${mod_version}+26.1.2"
 
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(25) }

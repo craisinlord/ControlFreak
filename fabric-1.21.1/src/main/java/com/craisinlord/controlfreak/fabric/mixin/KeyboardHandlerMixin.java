@@ -17,6 +17,8 @@ abstract class KeyboardHandlerMixin {
     private void control_freak$key(long window, int key, int scan, int action, int mods, CallbackInfo ci) {
         if (action == GLFW.GLFW_PRESS && window == Minecraft.getInstance().getWindow().getWindow()) {
             ControlFreak.input(Keys.combo(InputConstants.getKey(key, scan)), mods);
+        } else if (action == GLFW.GLFW_RELEASE && window == Minecraft.getInstance().getWindow().getWindow()) {
+            ControlFreak.release(Keys.combo(InputConstants.getKey(key, scan)));
         }
     }
 }

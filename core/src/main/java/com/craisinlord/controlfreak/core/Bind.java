@@ -13,6 +13,7 @@ public final class Bind {
     public Combo current;
     public String keyLabel = "";
     public String keyOnlyLabel = "";
+    public Places.Guess guess;
 
     public Bind(String id, String name, String category, String modName, Place place, String placeLabel, Combo modDefault, Combo current) {
         this.id = id;

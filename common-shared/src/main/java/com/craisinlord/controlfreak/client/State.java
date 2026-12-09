@@ -6,9 +6,12 @@ import com.craisinlord.controlfreak.core.Combo;
 import com.craisinlord.controlfreak.core.Layout;
 import com.craisinlord.controlfreak.core.PackRules;
 import com.craisinlord.controlfreak.core.Personal;
+import com.craisinlord.controlfreak.core.Places;
 import com.craisinlord.controlfreak.core.Profiles;
 import com.craisinlord.controlfreak.core.Smart;
+import com.craisinlord.controlfreak.core.TapHolds;
 import com.craisinlord.controlfreak.core.Undo;
+import com.craisinlord.controlfreak.core.Wheels;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonArray;
@@ -52,8 +55,10 @@ public final class State {
         public final List<String> fine = new ArrayList<>();
         public final Map<String, Smart.Kind> kinds = new LinkedHashMap<>();
         public final List<Map<String, List<String>>> shares = new ArrayList<>();
-        // false: players' personal defaults are not put on by themselves in this pack
+        public final Map<String, Bind.Place> places = new LinkedHashMap<>();
         public boolean personalDefaults = true;
+        public final List<Wheels.Wheel> wheels = new ArrayList<>();
+        public final List<TapHolds.Key> tapHolds = new ArrayList<>();
         public boolean exists;
 
         public List<List<List<String>>> shareGroups() {
@@ -67,9 +72,14 @@ public final class State {
     }
 
     public final Profiles profiles = new Profiles();
+    public final Wheels wheels = new Wheels();
+    public final TapHolds tapHolds = new TapHolds();
+    public int holdMs = TapHolds.DEFAULT_MS;
+    public boolean holdRing = true;
+    private boolean bindModesMigrated;
     public final Set<String> fine = new LinkedHashSet<>();
+    public final Set<String> real = new LinkedHashSet<>();
     public final Set<String> userSet = new LinkedHashSet<>();
-    // every bind id we have seen, and the ones that showed up since the player last looked
     public final Set<String> known = new LinkedHashSet<>();
     public final Set<String> fresh = new LinkedHashSet<>();
     public final Set<String> openGroups = new LinkedHashSet<>();
@@ -77,7 +87,6 @@ public final class State {
     public final Map<String, Combo> appliedPersonal = new LinkedHashMap<>();
     public Personal.Data personal = new Personal.Data();
     public boolean personalExists;
-    // this instance follows the personal file; off for instances made before the file existed
     public boolean personalLinked;
     public final Undo undo = new Undo();
     public Pack pack = new Pack();
@@ -85,13 +94,12 @@ public final class State {
     public String layoutName = "auto";
     public boolean numpad = true;
     private Layout layoutCache;
-    // player asked for the vanilla screen back
     public boolean handBack;
     public boolean loaded;
     private final Map<String, KeyMapping> maps = new LinkedHashMap<>();
     private final List<Bind> binds = new ArrayList<>();
     private final Map<String, Bind> byId = new LinkedHashMap<>();
-    private Map<Bind, List<Bind>> clashCache;
+    private Clashes.Found clashCache;
     private int dirtyTicks = -1;
 
     public final Profiles.Access live = new Profiles.Access() {
@@ -141,7 +149,6 @@ public final class State {
             try {
                 this.readPlayer(JsonParser.parseString(Files.readString(player, StandardCharsets.UTF_8)).getAsJsonObject());
             } catch (IOException | RuntimeException e) {
-                // keep the broken file, dont overwrite it on next save
                 ControlFreak.LOG.warn("Could not read {}, starting fresh: {}", player, e.toString());
                 try {
                     Files.copy(player, player.resolveSibling("player.json.broken"), StandardCopyOption.REPLACE_EXISTING);
@@ -164,10 +171,16 @@ public final class State {
                     this.profiles.current().pinned.add(id);
                 }
             }
+            this.wheels.merge(this.pack.wheels);
+            this.tapHolds.merge(this.pack.tapHolds);
             this.personalLinked = this.personalExists && this.personal.autoApply && this.pack.personalDefaults;
             if (this.personalLinked) {
                 this.personalExtras();
             }
+        }
+        if (!this.bindModesMigrated) {
+            this.bindModesMigrated = true;
+            this.migrateTapHolds();
         }
         List<String> changed = this.applyPack();
         if (!changed.isEmpty()) {
@@ -181,7 +194,29 @@ public final class State {
         this.spotNew();
     }
 
-    // pins, hidden, fine and screen settings from the personal file, only into a brand new instance
+    private void migrateTapHolds() {
+        for (TapHolds.Key key : this.tapHolds.list) {
+            Combo trigger = Keys.current(ControlFreak.TAP_HOLD[key.slot - 1]);
+            if (trigger.isNone()) {
+                continue;
+            }
+            List<String> managed = new ArrayList<>(key.tap);
+            managed.addAll(key.hold);
+            for (String id : managed) {
+                if (this.maps.containsKey(id)) {
+                    for (Profiles.Profile profile : this.profiles.list) {
+                        profile.keys.remove(id);
+                    }
+                    this.profiles.base.remove(id);
+                    this.userSet.add(id);
+                    this.live.set(id, Combo.NONE);
+                }
+            }
+        }
+        this.commit();
+        this.flush();
+    }
+
     private void personalExtras() {
         Personal.Data d = this.personal;
         Profiles.Profile cur = this.profiles.current();
@@ -204,6 +239,15 @@ public final class State {
         if (d.groupBy != null) {
             this.groupBy = d.groupBy;
         }
+        if (d.wheels != null) {
+            this.wheels.merge(d.wheels);
+        }
+        if (d.tapHolds != null) {
+            this.tapHolds.merge(d.tapHolds);
+        }
+        if (d.holdMs != null) {
+            this.holdMs = d.holdMs;
+        }
     }
 
     List<String> applyPersonalAuto() {
@@ -218,7 +262,6 @@ public final class State {
             KeyMapping k = this.maps.get(id);
             return k == null ? Combo.NONE : Keys.modDefault(k);
         }, State::fit);
-        // the player's own keys, Smart Keys works around them
         this.userSet.addAll(changed);
         if (!changed.isEmpty()) {
             ControlFreak.LOG.info("Personal defaults set {} keys", changed.size());
@@ -237,13 +280,11 @@ public final class State {
         Mc.toast(Component.translatable("control_freak.toast.personal", changed.size()), body);
     }
 
-    // a combo key from another loader becomes the plain key where combos don't work
     static Combo fit(Combo c) {
         return c.withMod(Keys.fit(c.mod()));
     }
 
     void spotNew() {
-        // no list yet = first launch or older player.json, nothing counts as new
         boolean had = !this.known.isEmpty();
         List<String> added = new ArrayList<>();
         for (String id : this.maps.keySet()) {
@@ -278,7 +319,6 @@ public final class State {
         return detectLayout();
     }
 
-    // the game names keys with the os layout, so Q reading "A" means azerty
     public static Layout.Kind detectLayout() {
         if (Keys.keyOnly(Combo.key('Q')).equalsIgnoreCase("a")) {
             return Layout.Kind.AZERTY;
@@ -316,7 +356,6 @@ public final class State {
         }
     }
 
-    // profile active? pack edits go to base (Default), not the live keys
     private List<String> applyPack() {
         return PackRules.apply(this.pack.keys, this.appliedPack, this.baseAccess(), id -> {
             KeyMapping k = this.maps.get(id);
@@ -350,7 +389,6 @@ public final class State {
     }
 
     void tick() {
-        // batch player.json writes, a drag or bulk edit can call save() a lot
         if (this.dirtyTicks >= 0 && ++this.dirtyTicks > 20) {
             this.flush();
         }
@@ -363,7 +401,11 @@ public final class State {
             this.index();
             this.clashCache = null;
             for (KeyMapping k : this.maps.values()) {
-                Bind b = new Bind(k.getName(), Keys.name(k), Keys.category(k), Keys.modName(k), Keys.place(k), Keys.placeLabel(k), Keys.modDefault(k), Keys.current(k));
+                String name = this.wheelBindName(k.getName());
+                if (name == null) {
+                    continue;
+                }
+                Bind b = new Bind(k.getName(), name.isEmpty() ? Keys.name(k) : name,Keys.category(k), Keys.modName(k), Keys.place(k), Keys.placeLabel(k), Keys.modDefault(k), Keys.current(k));
                 this.binds.add(b);
                 this.byId.put(b.id, b);
             }
@@ -376,14 +418,159 @@ public final class State {
         return this.byId.get(id);
     }
 
+    private String wheelBindName(String id) {
+        int th = TapHolds.slotOf(id);
+        if (th > 0) {
+            TapHolds.Key k = this.tapHolds.find(th);
+            return k == null ? null : I18n.get("control_freak.taphold.bind", k.name);
+        }
+        int slot = Wheels.slotOf(id);
+        if (slot < 0) {
+            return "";
+        }
+        Wheels.Wheel w = this.wheels.find(slot);
+        if (w == null) {
+            return null;
+        }
+        if (Wheels.isFire(id)) {
+            return w.fire == Wheels.Fire.PRIME ? I18n.get("control_freak.wheel.bind.fire", w.name) : null;
+        }
+        return I18n.get("control_freak.wheel.bind.open", w.name);
+    }
+
+    public void wheelsChanged() {
+        this.binds.clear();
+        this.byId.clear();
+        this.clashCache = null;
+        this.save();
+    }
+
+    public Wheels.Wheel newWheel(String name) {
+        Wheels.Wheel w = this.wheels.create(name);
+        if (w != null) {
+            this.wheelsChanged();
+        }
+        return w;
+    }
+
+    public Wheels.Wheel copyWheel(Wheels.Wheel from) {
+        Wheels.Wheel w = this.wheels.duplicate(from);
+        if (w != null) {
+            this.wheelsChanged();
+        }
+        return w;
+    }
+
+    public void deleteWheel(int slot) {
+        this.clearWheelKey(Wheels.openId(slot));
+        this.clearWheelKey(Wheels.fireId(slot));
+        this.wheels.delete(slot);
+        this.wheelsChanged();
+        this.commit();
+    }
+
+    public TapHolds.Key newTapHold(String name) {
+        TapHolds.Key k = this.tapHolds.create(name);
+        if (k != null) {
+            this.wheelsChanged();
+        }
+        return k;
+    }
+
+    public void deleteTapHold(int slot) {
+        this.clearWheelKey(TapHolds.id(slot));
+        this.tapHolds.delete(slot);
+        this.wheelsChanged();
+        this.commit();
+    }
+
+    public void setWheelFire(Wheels.Wheel w, Wheels.Fire fire) {
+        w.fire = fire;
+        if (fire == Wheels.Fire.NOW) {
+            this.clearWheelKey(Wheels.fireId(w.slot));
+        }
+        this.wheelsChanged();
+        this.commit();
+    }
+
+    private void clearWheelKey(String id) {
+        for (Profiles.Profile p : this.profiles.list) {
+            p.keys.remove(id);
+        }
+        this.profiles.base.remove(id);
+        this.userSet.remove(id);
+        this.live.set(id, Combo.NONE);
+    }
+
     public void refresh() {
+        boolean repairedBehaviour = false;
         for (Bind b : this.binds()) {
             KeyMapping k = this.maps.get(b.id);
             b.current = Keys.current(k);
-            b.keyLabel = Keys.label(b.current);
+            b.held = false;
+            b.behaviour = this.profiles.current().behaviours.getOrDefault(b.id, Bind.Behaviour.NORMAL);
+            b.locationLabel = "";
+            for (Wheels.Wheel wheel : this.wheels.list) {
+                boolean found = wheel.pages.stream().flatMap(List::stream).anyMatch(n -> n.binds.contains(b.id));
+                if (found) {
+                    b.locationLabel = I18n.get("control_freak.location.wheel", wheel.name);
+                    break;
+                }
+            }
+            for (TapHolds.Key key : this.tapHolds.list) {
+                if (key.hold.contains(b.id)) {
+                    b.held = true;
+                    b.locationLabel = I18n.get("control_freak.location.hold", Keys.label(Keys.current(ControlFreak.TAP_HOLD[key.slot - 1])));
+                    break;
+                }
+                if (key.tap.contains(b.id)) {
+                    b.locationLabel = I18n.get("control_freak.location.tap", Keys.label(Keys.current(ControlFreak.TAP_HOLD[key.slot - 1])));
+                    break;
+                }
+            }
+            if (b.behaviour == Bind.Behaviour.PRESS_RELEASE && !b.held) {
+                this.profiles.current().behaviours.remove(b.id);
+                b.behaviour = Bind.Behaviour.NORMAL;
+                repairedBehaviour = true;
+            }
+            b.keyLabel = b.locationLabel.isEmpty() ? Keys.label(b.current) : b.locationLabel;
+            if (b.held) {
+                TapHolds.Key holdingKey = this.tapHolds.list.stream().filter(key -> key.hold.contains(b.id)).findFirst().orElse(null);
+                if (holdingKey != null) {
+                    b.keyLabel = I18n.get("control_freak.location.tap_key", Keys.label(Keys.current(ControlFreak.TAP_HOLD[holdingKey.slot - 1])));
+                }
+            }
             b.keyOnlyLabel = Keys.keyOnly(b.current);
         }
+        if (repairedBehaviour) {
+            this.save();
+        }
         this.clashCache = null;
+    }
+
+    public boolean managed(Bind bind) {
+        return bind.held || this.tapHolds.list.stream().anyMatch(k -> k.tap.contains(bind.id)) || this.wheels.list.stream().flatMap(w -> w.pages.stream()).flatMap(List::stream).anyMatch(n -> n.binds.contains(bind.id));
+    }
+
+    public void setBehaviour(String id, Bind.Behaviour behaviour) {
+        if ((id.equals("key.attack") || id.equals("key.use")) && behaviour == Bind.Behaviour.TOGGLE) {
+            return;
+        }
+        Bind bind = this.bind(id);
+        if (behaviour == Bind.Behaviour.PRESS_RELEASE && (bind == null || !bind.held)) {
+            return;
+        }
+        Profiles.Profile profile = this.profiles.current();
+        if (behaviour != Bind.Behaviour.TOGGLE && profile.behaviours.get(id) == Bind.Behaviour.TOGGLE) {
+            BehaviourRun.clear(id);
+        }
+        if (behaviour == Bind.Behaviour.NORMAL) {
+            profile.behaviours.remove(id);
+        } else {
+            profile.behaviours.put(id, behaviour);
+        }
+        this.save();
+        this.refresh();
     }
 
     public boolean overlap(Bind a, Bind b) {
@@ -400,10 +587,25 @@ public final class State {
     }
 
     public Map<Bind, List<Bind>> clashes() {
+        return this.found().hard();
+    }
+
+    public Map<Bind, List<Bind>> softClashes() {
+        return this.found().soft();
+    }
+
+    public Clashes.Found found() {
         if (this.clashCache == null) {
-            this.clashCache = Clashes.find(this.binds(), this::overlap, this.fineAll());
+            List<Bind> all = this.binds();
+            Places.apply(all, this.pack.places);
+            this.clashCache = Clashes.sort(all, this::overlap, this.fineAll(), Smart.softener(all, this::locked, this.rules()));
         }
         return this.clashCache;
+    }
+
+    public Smart.Rules rules() {
+        Places.apply(this.binds(), this.pack.places);
+        return new Smart.Rules(this.pack.kinds, this.pack.shareGroups(), Keys.loader.modifiers(), Keys.loader.allFire(), Set.copyOf(this.real));
     }
 
     public Combo packKey(Bind b) {
@@ -419,7 +621,7 @@ public final class State {
     public boolean locked(Bind b) {
         return b.category.equals("key.categories.movement") || b.id.equals("key.attack") || b.id.equals("key.use") || b.id.equals("key.inventory") || b.id.equals("key.chat")
                 || b.id.startsWith("key.hotbar.") || b.id.startsWith("key.debug.") || (Keys.VANILLA.contains(b.id) && !Smart.VANILLA_SPARE.contains(b.id)) || this.userSet.contains(b.id)
-                || this.profiles.current().pinned.contains(b.id);
+                || this.profiles.current().pinned.contains(b.id) || this.managed(b);
     }
 
     public boolean isHidden(Bind b) {
@@ -450,6 +652,9 @@ public final class State {
                 continue;
             }
             changes.add(new Undo.Change(s.id(), before, s.combo(), this.profiles.active()));
+            if (s.combo().isNone()) {
+                BehaviourRun.clear(s.id());
+            }
             this.profiles.edit(s.id(), s.combo(), this.live);
             if (byHand) {
                 this.userSet.add(s.id());
@@ -470,6 +675,9 @@ public final class State {
             if (c.id().startsWith(FINE)) {
                 this.fine.remove(c.id().substring(FINE.length()));
             } else if (c.profile().equals(this.profiles.active())) {
+                if (c.before().isNone()) {
+                    BehaviourRun.clear(c.id());
+                }
                 this.profiles.edit(c.id(), c.before(), this.live);
             } else {
                 Profiles.Profile p = this.profiles.find(c.profile());
@@ -500,6 +708,7 @@ public final class State {
         if (name.equals(this.profiles.active()) || this.profiles.find(name) == null) {
             return;
         }
+        BehaviourRun.reset();
         this.profiles.switchTo(name, this.live);
         this.commit();
         if (toast) {
@@ -541,6 +750,7 @@ public final class State {
         p.fine.addAll(this.pack.fine);
         p.kinds.putAll(this.pack.kinds);
         p.shares.addAll(this.pack.shares);
+        p.places.putAll(this.pack.places);
         p.personalDefaults = this.pack.personalDefaults;
         p.exists = true;
         this.pack = p;
@@ -567,8 +777,21 @@ public final class State {
             shares.add(go);
         }
         o.add("shares", shares);
+        if (!p.places.isEmpty()) {
+            JsonObject places = new JsonObject();
+            p.places.forEach((k, v) -> places.addProperty(k, v == Bind.Place.GUI ? "MENU" : "WORLD"));
+            o.add("places", places);
+        }
         if (!p.personalDefaults) {
             o.addProperty("personalDefaults", false);
+        }
+        p.wheels.addAll(this.wheels.copyAll());
+        if (!p.wheels.isEmpty()) {
+            o.add("wheels", wheelsJson(p.wheels));
+        }
+        p.tapHolds.addAll(this.tapHolds.copyAll());
+        if (!p.tapHolds.isEmpty()) {
+            o.add("tapHolds", tapHoldsJson(p.tapHolds));
         }
         write(dir().resolve("pack.json"), o);
         this.save();
@@ -587,6 +810,10 @@ public final class State {
         o.add("hidden", array(cur.hidden));
         o.add("hiddenCategories", array(cur.hiddenCats));
         o.add("pinned", array(cur.pinned));
+        o.add("wheels", wheelsJson(this.wheels.list));
+        o.add("tapHolds", tapHoldsJson(this.tapHolds.list));
+        o.addProperty("holdMs", this.holdMs);
+        o.addProperty("holdRing", this.holdRing);
         String stamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss"));
         Path path = dir().resolve("exports").resolve("setup-" + stamp + ".json");
         write(path, o);
@@ -622,6 +849,21 @@ public final class State {
             strings(o, "hidden", p.hidden);
             strings(o, "hiddenCategories", p.hiddenCats);
             strings(o, "pinned", p.pinned);
+            if (o.has("wheels")) {
+                this.wheels.list.clear();
+                wheelsFrom(o.getAsJsonArray("wheels")).forEach(this.wheels::add);
+            }
+            if (o.has("tapHolds")) {
+                this.tapHolds.list.clear();
+                tapHoldsFrom(o.getAsJsonArray("tapHolds")).forEach(this.tapHolds::add);
+            }
+            if (o.has("holdMs")) {
+                this.holdMs = Math.max(100, Math.min(2000, o.get("holdMs").getAsInt()));
+            }
+            if (o.has("holdRing")) {
+                this.holdRing = o.get("holdRing").getAsBoolean();
+            }
+            this.wheelsChanged();
             this.save();
             return p.name;
         } catch (IOException | RuntimeException e) {
@@ -640,7 +882,6 @@ public final class State {
         this.personal = d == null ? new Personal.Data() : d;
     }
 
-    // null when missing or unreadable; never throws, the folder may be locked down or sandboxed
     private static Personal.Data readPersonalFile() {
         Path path = personalPath();
         try {
@@ -667,6 +908,9 @@ public final class State {
         d.layout = o.has("layout") ? o.get("layout").getAsString() : null;
         d.numpad = o.has("numpad") ? o.get("numpad").getAsBoolean() : null;
         d.groupBy = o.has("groupBy") ? o.get("groupBy").getAsString() : null;
+        d.wheels = o.has("wheels") ? wheelsFrom(o.getAsJsonArray("wheels")) : null;
+        d.tapHolds = o.has("tapHolds") ? tapHoldsFrom(o.getAsJsonArray("tapHolds")) : null;
+        d.holdMs = o.has("holdMs") ? o.get("holdMs").getAsInt() : null;
         return d;
     }
 
@@ -688,17 +932,24 @@ public final class State {
         if (d.groupBy != null) {
             o.addProperty("groupBy", d.groupBy);
         }
+        if (d.wheels != null) {
+            o.add("wheels", wheelsJson(d.wheels));
+        }
+        if (d.tapHolds != null) {
+            o.add("tapHolds", tapHoldsJson(d.tapHolds));
+        }
+        if (d.holdMs != null) {
+            o.addProperty("holdMs", d.holdMs);
+        }
         return o;
     }
 
-    // re-read right before writing so two instances saving at once both land
     private boolean writePersonal(Consumer<Personal.Data> change) {
         Path path = personalPath();
         Personal.Data d;
         if (Files.exists(path)) {
             d = readPersonalFile();
             if (d == null) {
-                // never overwrite a file we couldn't read
                 return false;
             }
         } else {
@@ -752,6 +1003,9 @@ public final class State {
             d.layout = this.layoutName;
             d.numpad = this.numpad;
             d.groupBy = this.groupBy;
+            d.wheels = this.wheels.copyAll();
+            d.tapHolds = this.tapHolds.copyAll();
+            d.holdMs = this.holdMs;
         });
         if (ok) {
             for (Personal.Line l : picked) {
@@ -826,6 +1080,20 @@ public final class State {
                         }
                     }
                 }
+                if (o.has("places")) {
+                    for (Map.Entry<String, JsonElement> e : o.getAsJsonObject("places").entrySet()) {
+                        Bind.Place place = Places.parse(e.getValue().getAsString());
+                        if (place != null) {
+                            p.places.put(e.getKey(), place);
+                        }
+                    }
+                }
+                if (o.has("wheels")) {
+                    p.wheels.addAll(wheelsFrom(o.getAsJsonArray("wheels")));
+                }
+                if (o.has("tapHolds")) {
+                    p.tapHolds.addAll(tapHoldsFrom(o.getAsJsonArray("tapHolds")));
+                }
                 p.exists = true;
             } catch (IOException | RuntimeException e) {
                 ControlFreak.LOG.warn("Could not read {}: {}", path, e.toString());
@@ -840,6 +1108,7 @@ public final class State {
         this.profiles.base.clear();
         this.profiles.setActiveRaw(Profiles.DEFAULT);
         this.fine.clear();
+        this.real.clear();
         this.userSet.clear();
         this.known.clear();
         this.fresh.clear();
@@ -847,6 +1116,11 @@ public final class State {
         this.appliedPack.clear();
         this.appliedPersonal.clear();
         this.personalLinked = false;
+        this.wheels.list.clear();
+        this.tapHolds.list.clear();
+        this.holdMs = TapHolds.DEFAULT_MS;
+        this.holdRing = true;
+        this.bindModesMigrated = false;
     }
 
     private void readPlayer(JsonObject o) {
@@ -857,6 +1131,14 @@ public final class State {
                 Profiles.Profile p = new Profiles.Profile(po.get("name").getAsString());
                 if (po.has("keys")) {
                     po.getAsJsonObject("keys").entrySet().forEach(e -> p.keys.put(e.getKey(), Combo.load(e.getValue().getAsString())));
+                }
+                if (po.has("behaviours")) {
+                    po.getAsJsonObject("behaviours").entrySet().forEach(e -> {
+                        try {
+                            p.behaviours.put(e.getKey(), Bind.Behaviour.valueOf(e.getValue().getAsString()));
+                        } catch (IllegalArgumentException ignored) {
+                        }
+                    });
                 }
                 strings(po, "hidden", p.hidden);
                 strings(po, "hiddenCategories", p.hiddenCats);
@@ -873,6 +1155,7 @@ public final class State {
         }
         this.profiles.setActiveRaw(o.has("active") ? o.get("active").getAsString() : Profiles.DEFAULT);
         strings(o, "fine", this.fine);
+        strings(o, "real", this.real);
         strings(o, "userSet", this.userSet);
         strings(o, "known", this.known);
         strings(o, "new", this.fresh);
@@ -884,6 +1167,7 @@ public final class State {
             o.getAsJsonObject("appliedPersonal").entrySet().forEach(e -> this.appliedPersonal.put(e.getKey(), Combo.load(e.getValue().getAsString())));
         }
         this.personalLinked = o.has("personalLinked") && o.get("personalLinked").getAsBoolean();
+        this.bindModesMigrated = o.has("bindModesMigrated") && o.get("bindModesMigrated").getAsBoolean();
         if (o.has("groupBy")) {
             this.groupBy = o.get("groupBy").getAsString();
         }
@@ -891,7 +1175,17 @@ public final class State {
             this.layoutName = o.get("layout").getAsString();
         }
         this.numpad = !o.has("numpad") || o.get("numpad").getAsBoolean();
+        this.holdRing = !o.has("holdRing") || o.get("holdRing").getAsBoolean();
         this.handBack = o.has("handBack") && o.get("handBack").getAsBoolean();
+        this.wheels.list.clear();
+        if (o.has("wheels")) {
+            wheelsFrom(o.getAsJsonArray("wheels")).forEach(this.wheels::add);
+        }
+        this.tapHolds.list.clear();
+        if (o.has("tapHolds")) {
+            tapHoldsFrom(o.getAsJsonArray("tapHolds")).forEach(this.tapHolds::add);
+        }
+        this.holdMs = o.has("holdMs") ? o.get("holdMs").getAsInt() : TapHolds.DEFAULT_MS;
     }
 
     public void save() {
@@ -914,6 +1208,9 @@ public final class State {
             JsonObject po = new JsonObject();
             po.addProperty("name", p.name);
             po.add("keys", keysJson(p.keys));
+            JsonObject behaviours = new JsonObject();
+            p.behaviours.forEach((id, value) -> behaviours.addProperty(id, value.name()));
+            po.add("behaviours", behaviours);
             po.add("hidden", array(p.hidden));
             po.add("hiddenCategories", array(p.hiddenCats));
             po.add("pinned", array(p.pinned));
@@ -923,6 +1220,7 @@ public final class State {
         o.add("profiles", list);
         o.add("base", keysJson(this.profiles.base));
         o.add("fine", array(this.fine));
+        o.add("real", array(this.real));
         o.add("userSet", array(this.userSet));
         o.add("known", array(this.known));
         o.add("new", array(this.fresh));
@@ -934,7 +1232,115 @@ public final class State {
         o.addProperty("layout", this.layoutName);
         o.addProperty("numpad", this.numpad);
         o.addProperty("handBack", this.handBack);
+        o.add("wheels", wheelsJson(this.wheels.list));
+        o.add("tapHolds", tapHoldsJson(this.tapHolds.list));
+        o.addProperty("holdMs", this.holdMs);
+        o.addProperty("holdRing", this.holdRing);
+        o.addProperty("bindModesMigrated", this.bindModesMigrated);
         write(dir().resolve("player.json"), o);
+    }
+
+    static JsonArray wheelsJson(List<Wheels.Wheel> list) {
+        JsonArray out = new JsonArray();
+        for (Wheels.Wheel w : list) {
+            JsonObject wo = new JsonObject();
+            wo.addProperty("slot", w.slot);
+            wo.addProperty("name", w.name);
+            wo.addProperty("pick", w.pick.name());
+            wo.addProperty("fire", w.fire.name());
+            JsonArray pages = new JsonArray();
+            for (List<Wheels.Notch> page : w.pages) {
+                JsonArray pa = new JsonArray();
+                for (Wheels.Notch n : page) {
+                    JsonObject no = new JsonObject();
+                    no.addProperty("name", n.name);
+                    if (!n.icon.isEmpty()) {
+                        no.addProperty("icon", n.icon);
+                    }
+                    no.add("binds", array(n.binds));
+                    pa.add(no);
+                }
+                pages.add(pa);
+            }
+            wo.add("pages", pages);
+            out.add(wo);
+        }
+        return out;
+    }
+
+    static JsonArray tapHoldsJson(List<TapHolds.Key> list) {
+        JsonArray out = new JsonArray();
+        for (TapHolds.Key k : list) {
+            JsonObject ko = new JsonObject();
+            ko.addProperty("slot", k.slot);
+            ko.addProperty("name", k.name);
+            ko.add("tap", array(k.tap));
+            ko.add("hold", array(k.hold));
+            if (k.holdMs > 0) {
+                ko.addProperty("holdMs", k.holdMs);
+            }
+            out.add(ko);
+        }
+        return out;
+    }
+
+    static List<TapHolds.Key> tapHoldsFrom(JsonArray a) {
+        List<TapHolds.Key> out = new ArrayList<>();
+        Set<Integer> slots = new HashSet<>();
+        for (JsonElement e : a) {
+            try {
+                JsonObject ko = e.getAsJsonObject();
+                int slot = ko.get("slot").getAsInt();
+                if (slot < 1 || slot > TapHolds.SLOTS || !slots.add(slot)) {
+                    continue;
+                }
+                TapHolds.Key k = new TapHolds.Key(slot, ko.has("name") ? ko.get("name").getAsString() : "Tap/hold " + slot);
+                strings(ko, "tap", k.tap);
+                strings(ko, "hold", k.hold);
+                k.holdMs = ko.has("holdMs") ? ko.get("holdMs").getAsInt() : 0;
+                k.fix();
+                out.add(k);
+            } catch (RuntimeException ex) {
+                ControlFreak.LOG.warn("Skipped a broken tap/hold key: {}", ex.toString());
+            }
+        }
+        return out;
+    }
+
+    static List<Wheels.Wheel> wheelsFrom(JsonArray a) {
+        List<Wheels.Wheel> out = new ArrayList<>();
+        Set<Integer> slots = new HashSet<>();
+        for (JsonElement e : a) {
+            try {
+                JsonObject wo = e.getAsJsonObject();
+                int slot = wo.get("slot").getAsInt();
+                if (slot < 1 || slot > Wheels.SLOTS || !slots.add(slot)) {
+                    continue;
+                }
+                Wheels.Wheel w = new Wheels.Wheel(slot, wo.has("name") ? wo.get("name").getAsString() : "Wheel " + slot);
+                w.pick = wo.has("pick") && wo.get("pick").getAsString().equals("CLICK") ? Wheels.Pick.CLICK : Wheels.Pick.HOLD;
+                w.fire = wo.has("fire") && wo.get("fire").getAsString().equals("PRIME") ? Wheels.Fire.PRIME : Wheels.Fire.NOW;
+                if (wo.has("pages")) {
+                    for (JsonElement pe : wo.getAsJsonArray("pages")) {
+                        List<Wheels.Notch> page = new ArrayList<>();
+                        for (JsonElement ne : pe.getAsJsonArray()) {
+                            JsonObject no = ne.getAsJsonObject();
+                            Wheels.Notch n = new Wheels.Notch();
+                            n.name = no.has("name") ? no.get("name").getAsString() : "";
+                            n.icon = no.has("icon") ? no.get("icon").getAsString() : "";
+                            strings(no, "binds", n.binds);
+                            page.add(n);
+                        }
+                        w.pages.add(page);
+                    }
+                }
+                w.fix();
+                out.add(w);
+            } catch (RuntimeException ex) {
+                ControlFreak.LOG.warn("Skipped a broken wheel: {}", ex.toString());
+            }
+        }
+        return out;
     }
 
     private static JsonObject keysJson(Map<String, Combo> keys) {

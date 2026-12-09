@@ -21,6 +21,10 @@ final class Mc {
     private Mc() {
     }
 
+    static Screen screen() {
+        return Minecraft.getInstance().screen;
+    }
+
     static boolean keyBinds(Screen s) {
         return s instanceof KeyBindsScreen;
     }
@@ -52,5 +56,21 @@ final class Mc {
 
     static void openFolder(Path path) {
         Util.getPlatform().openPath(path);
+    }
+
+    static net.minecraft.world.item.ItemStack item(String id) {
+        net.minecraft.resources.ResourceLocation rl = id == null || id.isBlank() ? null : net.minecraft.resources.ResourceLocation.tryParse(id);
+        if (rl == null) {
+            return net.minecraft.world.item.ItemStack.EMPTY;
+        }
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(rl).map(net.minecraft.world.item.ItemStack::new).orElse(net.minecraft.world.item.ItemStack.EMPTY);
+    }
+
+    static String itemId(net.minecraft.world.item.ItemStack stack) {
+        return stack.isEmpty() ? "" : net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+    }
+
+    static java.util.List<String> itemIds() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.keySet().stream().map(Object::toString).filter(id -> !id.equals("minecraft:air")).sorted().toList();
     }
 }

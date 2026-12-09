@@ -28,6 +28,11 @@ final class SmartPage implements Page {
     int seenListTop;
     int seenX;
     boolean seenShareRow;
+    private int modeY;
+    private int fixX;
+    private int fixW;
+    private int fullX;
+    private int fullW;
     private String summary;
     private String scoreLine;
     final Set<Bind> ticked = new LinkedHashSet<>();
@@ -56,7 +61,7 @@ final class SmartPage implements Page {
 
     void makePlan(Smart.Mode mode) {
         this.state.refresh();
-        Smart.Rules rules = new Smart.Rules(this.state.pack.kinds, this.state.pack.shareGroups(), Keys.loader.modifiers(), Keys.loader.allFire());
+        Smart.Rules rules = this.state.rules();
         this.plan = Smart.plan(this.state.binds(), mode, this.state::overlap, this.state.fineAll(), this.state::locked, this.s.layout, rules);
         this.plannedOn = this.snapshot();
         this.reasons.clear();
@@ -97,7 +102,6 @@ final class SmartPage implements Page {
         this.ticked.clear();
     }
 
-    // the plan was made against old keys, applying it would undo the player's edits
     void dropIfStale() {
         if (this.plan != null && !this.snapshot().equals(this.plannedOn)) {
             this.clear();
@@ -128,8 +132,6 @@ final class SmartPage implements Page {
 
     @Override
     public void details(GuiGraphics g, int x, int y, int w, int maxY) {
-        y = this.s.para(g, I18n.get("control_freak.smart.never"), x, y, w, Ui.MUTED, maxY) + 6;
-        y = this.s.para(g, I18n.get("control_freak.smart.rules"), x, y, w, Ui.MUTED, maxY) + 6;
         if (this.plan != null) {
             Smart.Score score = this.plan.score();
             y = this.s.pair(g, I18n.get("control_freak.smart.n_plain"), String.valueOf(score.plain()), x, y, w, Ui.WHITE);
@@ -148,13 +150,21 @@ final class SmartPage implements Page {
         int bottom = this.s.bottom;
         g.drawString(font, I18n.get("control_freak.page.smart"), x, y, Ui.WHITE);
         y += 12;
-        y = this.s.para(g, I18n.get("control_freak.smart.help"), x, y, w, Ui.MUTED, bottom) + 4;
+        this.modeY = y;
+        this.fixX = x;
+        this.fixW = font.width(I18n.get("control_freak.smart.fix")) + 12;
         int bx = this.s.flat(g, "smart:fix", I18n.get("control_freak.smart.fix"), x, y, 16, mouseX, mouseY, true, () -> this.makePlan(Smart.Mode.FIX));
-        this.s.flat(g, "smart:full", I18n.get("control_freak.smart.full"), bx, y, 16, mouseX, mouseY, true, () -> this.makePlan(Smart.Mode.FULL));
+        this.fullX = bx;
+        this.fullW = font.width(I18n.get("control_freak.smart.full")) + 12;
+        bx = this.s.flat(g, "smart:full", I18n.get("control_freak.smart.full"), bx, y, 16, mouseX, mouseY, true, () -> this.makePlan(Smart.Mode.FULL));
+        int helpW = font.width(I18n.get("control_freak.smart.help_button")) + 12;
+        if (bx + helpW > x + w) {
+            y += 19;
+            bx = x;
+        }
+        this.s.flat(g, "smart:help", I18n.get("control_freak.smart.help_button"), bx, y, 16, mouseX, mouseY, true, () -> this.s.help(I18n.get("control_freak.smart.help_title"), I18n.get("control_freak.smart.help_body")));
         y += 20;
         if (this.plan == null) {
-            y = this.s.para(g, I18n.get("control_freak.smart.fix_desc"), x, y, w, Ui.DIM, bottom) + 2;
-            this.s.para(g, I18n.get("control_freak.smart.full_desc"), x, y, w, Ui.DIM, bottom);
             return;
         }
         y = this.s.para(g, this.summary, x, y, w, Ui.WHITE, bottom) + 1;
@@ -248,6 +258,14 @@ final class SmartPage implements Page {
     }
 
     void tooltip(GuiGraphics g, int mouseX, int mouseY) {
+        if (Ui.in(mouseX, mouseY, this.fixX, this.modeY, this.fixW, 16)) {
+            g.renderComponentTooltip(this.s.font(), List.of(net.minecraft.network.chat.Component.translatable("control_freak.smart.tip.fix")), mouseX, mouseY);
+            return;
+        }
+        if (Ui.in(mouseX, mouseY, this.fullX, this.modeY, this.fullW, 16)) {
+            g.renderComponentTooltip(this.s.font(), List.of(net.minecraft.network.chat.Component.translatable("control_freak.smart.tip.full")), mouseX, mouseY);
+            return;
+        }
         if (this.plan == null || this.hoverRow == -2) {
             return;
         }

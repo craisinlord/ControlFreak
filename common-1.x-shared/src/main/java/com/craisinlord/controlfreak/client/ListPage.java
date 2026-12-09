@@ -5,6 +5,8 @@ import com.craisinlord.controlfreak.core.Bind;
 import com.craisinlord.controlfreak.core.Clashes;
 import com.craisinlord.controlfreak.core.Combo;
 import com.craisinlord.controlfreak.core.Profiles;
+import com.craisinlord.controlfreak.core.TapHolds;
+import com.craisinlord.controlfreak.core.Wheels;
 import com.craisinlord.controlfreak.core.Query;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -55,11 +57,13 @@ final class ListPage implements Page {
     static final String PINNED = "pinned";
     static final String UNBOUND = "k:";
     static final String ONCE = "k:once";
+    static final String SOFT = "soft";
 
     private final ControlFreakScreen s;
     private final State state = State.I;
     View view = View.ALL;
     boolean sawNew;
+    boolean showSoft;
     Group group = Group.CATEGORY;
     String query = "";
     private Query filter = Query.parse("");
@@ -167,8 +171,8 @@ final class ListPage implements Page {
             case ALL -> !hidden;
             case NEW -> this.state.fresh.contains(b.id);
             case PINNED -> profile.pinned.contains(b.id);
-            case CLASHES -> this.s.clashes.containsKey(b);
-            case UNBOUND -> b.current.isNone() && !hidden;
+            case CLASHES -> this.s.clashes.containsKey(b) || (this.showSoft && this.s.soft.containsKey(b));
+            case UNBOUND -> b.current.isNone() && !this.state.managed(b) && !hidden;
             case CHANGED -> this.s.changed.contains(b);
             case HIDDEN -> hidden;
         };
@@ -177,7 +181,7 @@ final class ListPage implements Page {
     private String groupKey(Bind b) {
         return switch (this.group) {
             case MOD -> "m:" + b.modName;
-            case KEY -> this.keyGroup(b.current);
+            case KEY -> this.state.managed(b) ? "v:" + b.keyLabel : this.keyGroup(b.current);
             case CATEGORY -> "c:" + b.category;
         };
     }
@@ -202,6 +206,9 @@ final class ListPage implements Page {
         if (key.equals(ONCE)) {
             return I18n.get("control_freak.group.once");
         }
+        if (key.startsWith("v:")) {
+            return b.keyLabel;
+        }
         return I18n.get("control_freak.group.shared", b.keyLabel);
     }
 
@@ -225,6 +232,18 @@ final class ListPage implements Page {
                     y = this.place(new Item(Item.ROW, key, b.name, b, b.category), y, ROW_H);
                 }
             }
+        }
+        int softOnly = 0;
+        if (this.view == View.CLASHES) {
+            for (Bind b : this.s.soft.keySet()) {
+                if (!this.s.clashes.containsKey(b)) {
+                    softOnly++;
+                }
+            }
+        }
+        if (softOnly > 0) {
+            Item toggle = new Item(Item.FOOTER, SOFT, I18n.get(this.showSoft ? "control_freak.soft.hide" : "control_freak.soft.show", softOnly), null, null);
+            y = this.place(toggle, y + 4, HEAD_H);
         }
         String groupName = I18n.get("control_freak.group." + this.group.name().toLowerCase());
         Item foot = new Item(Item.FOOTER, "", I18n.get("control_freak.group_by", groupName), null, null);
@@ -277,7 +296,6 @@ final class ListPage implements Page {
                 }
             }
         }
-        // rows under the sticky header are clipped, text batching would draw them over it
         int top = sticky != null ? Math.max(ly, sy + HEAD_H) : ly;
         g.enableScissor(lx, top, lx + lw, ly + listH);
         for (Item item : this.items) {
@@ -292,9 +310,9 @@ final class ListPage implements Page {
             this.drawItem(g, sticky, rx, sy, rw, mouseX, mouseY, ly, ly + listH);
             g.fill(lx, sy + HEAD_H, lx + lw, sy + HEAD_H + 1, Ui.LINE);
         }
-        if (this.items.size() == 1) {
+        if (this.items.stream().allMatch(i -> i.kind == Item.FOOTER)) {
             String empty = I18n.get(this.query.isEmpty() ? "control_freak.list.empty" : "control_freak.list.no_match");
-            g.drawCenteredString(font, empty, lx + lw / 2, ly + 30, Ui.MUTED);
+            g.drawCenteredString(font, empty, lx + lw / 2, ly + this.items.get(this.items.size() - 1).y + HEAD_H + 10, Ui.MUTED);
         }
         g.disableScissor();
         if (bar) {
@@ -377,6 +395,7 @@ final class ListPage implements Page {
             g.fill(rx + 6, y + 8, rx + 9, y + 11, Ui.ACCENT);
         }
         boolean clash = this.s.clashes.containsKey(b);
+        boolean soft = !clash && this.view == View.CLASHES && this.s.soft.containsKey(b);
         g.drawString(font, Ui.trim(font, b.name, bx - (rx + 14) - 4), rx + 14, y + 5, Ui.WHITE);
         this.s.hitClipped("row:" + b.id, rx, y, rw, ROW_H, clipTop, clipBottom, k -> {
             if (k == 1) {
@@ -397,6 +416,8 @@ final class ListPage implements Page {
         int outline = Ui.OUTLINE;
         if (clash) {
             outline = Ui.OUTLINE_CLASH;
+        } else if (soft) {
+            outline = Ui.OUTLINE_SOFT_CLASH;
         } else if (keyHover) {
             outline = Ui.OUTLINE_HOVER;
         }
@@ -407,12 +428,18 @@ final class ListPage implements Page {
         if (listen) {
             label = "> " + (this.s.pendingMod >= 0 ? this.s.heldLabel() : b.keyLabel) + " <";
             color = Ui.YELLOW;
+        } else if (this.state.managed(b)) {
+            label = b.keyLabel;
+            color = Ui.ACCENT;
         } else if (b.current.isNone()) {
             label = I18n.get("control_freak.key.none");
             color = clash ? Ui.RED : Ui.DIM;
         } else {
             label = b.keyLabel;
-            color = clash ? Ui.RED : Ui.WHITE;
+            color = clash ? Ui.RED : soft ? Ui.AMBER : Ui.WHITE;
+        }
+        if (b.behaviour != Bind.Behaviour.NORMAL) {
+            label += " · " + I18n.get("control_freak.behaviour.tag." + b.behaviour.name().toLowerCase(java.util.Locale.ROOT));
         }
         String t = Ui.trim(font, label, keyW - 6);
         g.drawString(font, t, bx + (keyW - font.width(t)) / 2, y + 5, color);
@@ -440,6 +467,13 @@ final class ListPage implements Page {
         int w = font.width(item.label) + 10;
         boolean hover = inArea && Ui.in(mouseX, mouseY, rx, y, w, HEAD_H);
         g.drawString(font, item.label, rx + 4, y + 4, hover ? Ui.WHITE : Ui.MUTED);
+        if (item.group.equals(SOFT)) {
+            this.s.hitClipped("soft", rx, y, w, HEAD_H, clipTop, clipBottom, k -> {
+                this.showSoft = !this.showSoft;
+                this.rebuild();
+            });
+            return;
+        }
         this.s.hitClipped("groupby", rx, y, w, HEAD_H, clipTop, clipBottom, k -> {
             List<Popup.Entry> entries = new ArrayList<>();
             for (Group gr : Group.values()) {
@@ -458,8 +492,9 @@ final class ListPage implements Page {
         }
         Font font = this.s.font();
         List<Bind> with = this.s.clashes.get(b);
+        List<Bind> softWith = this.s.soft.get(b);
         boolean cut = font.width(b.name) > nameRight - (this.s.mx + 14) - 4;
-        if (with == null && !cut) {
+        if (with == null && softWith == null && !cut) {
             return;
         }
         List<Component> lines = new ArrayList<>();
@@ -468,6 +503,11 @@ final class ListPage implements Page {
         if (with != null) {
             for (Bind o : with) {
                 lines.add(Component.translatable("control_freak.details.clash_with", o.name).withStyle(ChatFormatting.RED));
+            }
+        }
+        if (softWith != null) {
+            for (Bind o : softWith) {
+                lines.add(Component.literal(this.softLine(b, o)).withStyle(ChatFormatting.GOLD));
             }
         }
         g.renderComponentTooltip(font, lines, mouseX, mouseY);
@@ -490,9 +530,27 @@ final class ListPage implements Page {
         y = this.s.para(g, b.modName, x, y, w, Ui.MUTED, maxY) + 6;
         List<Bind> with = this.s.clashes.get(b);
         y = this.s.pair(g, I18n.get("control_freak.details.key"), b.keyLabel, x, y, w, with != null ? Ui.RED : Ui.WHITE);
+        int behaviourY = y;
+        y = this.s.pair(g, I18n.get("control_freak.details.behaviour"), I18n.get("control_freak.behaviour." + b.behaviour.name().toLowerCase(java.util.Locale.ROOT)), x, y, w, Ui.WHITE);
+        int behaviourClickY = behaviourY;
+        this.s.hit("details:behaviour", x, behaviourClickY, w, 12, button -> this.behaviourMenu(b, x + 8, behaviourClickY));
+        int firesY = y;
+        y = this.s.pair(g, I18n.get("control_freak.details.fires_on"), I18n.get(b.held ? "control_freak.fires.hold" : "control_freak.fires.press"), x, y, w, Ui.WHITE);
+        this.s.hit("details:fires", x, firesY, w, 12, button -> {
+            if (b.held) {
+                this.firePress(b);
+            } else if (!this.state.managed(b) && !b.current.isNone()) {
+                this.fireHold(b);
+            }
+        });
         y = this.s.pair(g, I18n.get("control_freak.details.pack"), this.packLabel, x, y, w, Ui.WHITE);
         y = this.s.pair(g, I18n.get("control_freak.details.mod"), this.modLabel, x, y, w, Ui.WHITE);
-        y = this.s.para(g, I18n.get("control_freak.details.works", b.placeLabel), x, y, w, Ui.MUTED, maxY) + 6;
+        String works = I18n.get("control_freak.details.works", b.placeLabel);
+        if (b.guess != null) {
+            String where = I18n.get("control_freak.place." + b.guess.place().name().toLowerCase(java.util.Locale.ROOT));
+            works = I18n.get("control_freak.details.works_guess", where, I18n.get("control_freak.guess." + b.guess.from().name().toLowerCase(java.util.Locale.ROOT)));
+        }
+        y = this.s.para(g, works, x, y, w, Ui.MUTED, maxY) + 6;
         if (this.state.profiles.onlyHere(b.id)) {
             y = this.s.para(g, I18n.get("control_freak.details.only_here", this.state.profiles.active()), x, y, w, Ui.ACCENT, maxY) + 4;
         }
@@ -505,8 +563,10 @@ final class ListPage implements Page {
             }
             alone = false;
             boolean real = with != null && with.contains(o);
-            String line = real ? o.name : o.name + " " + I18n.get("control_freak.details.no_clash");
-            y = this.s.para(g, line, x + 4, y, w - 4, real ? Ui.RED : Ui.MUTED, maxY);
+            List<Bind> softWith = this.s.soft.get(b);
+            boolean soft = !real && softWith != null && softWith.contains(o);
+            String line = real ? o.name : soft ? this.softLine(b, o) : o.name + " " + I18n.get("control_freak.details.no_clash");
+            y = this.s.para(g, line, x + 4, y, w - 4, real ? Ui.RED : soft ? Ui.AMBER : Ui.MUTED, maxY);
         }
         if (alone) {
             y = this.s.para(g, I18n.get("control_freak.details.nothing"), x + 4, y, w - 4, Ui.DIM, maxY);
@@ -641,10 +701,42 @@ final class ListPage implements Page {
         entries.add(this.setEntry(I18n.get("control_freak.menu.reset_pack", Keys.label(pack)), b, pack, !b.current.equals(pack)));
         entries.add(this.setEntry(I18n.get("control_freak.menu.reset_mod", Keys.label(b.modDefault)), b, b.modDefault, !b.current.equals(b.modDefault)));
         entries.add(this.setEntry(I18n.get("control_freak.menu.unbind"), b, Combo.NONE, !b.current.isNone()));
+        entries.add(Popup.Entry.of(I18n.get("control_freak.menu.behaviour"), () -> this.behaviourMenu(b, x, y)));
+        if (!this.state.managed(b) && !b.current.isNone()) {
+            entries.add(new Popup.Entry(I18n.get("control_freak.menu.fire_hold"), () -> this.fireHold(b), this.state.tapHolds.freeSlot() > 0, Ui.ACCENT));
+        } else if (b.held) {
+            entries.add(Popup.Entry.of(I18n.get("control_freak.menu.fire_press"), () -> this.firePress(b)));
+        }
+        if (!this.state.managed(b)) {
+            List<Popup.Entry> wheelEntries = new ArrayList<>();
+            for (Wheels.Wheel wheel : this.state.wheels.list) {
+                Wheels.Notch target = wheel.pages.stream().flatMap(List::stream).filter(Wheels.Notch::isEmpty).findFirst().orElse(null);
+                wheelEntries.add(new Popup.Entry(wheel.name, () -> this.addToWheel(b, target), target != null, Ui.WHITE));
+            }
+            wheelEntries.add(new Popup.Entry(I18n.get("control_freak.wheels.new"), () -> this.addToNewWheel(b), this.state.wheels.freeSlot() > 0, Ui.ACCENT));
+            entries.add(Popup.Entry.of(I18n.get("control_freak.menu.add_wheel"), () -> this.s.popup(I18n.get("control_freak.menu.add_wheel"), wheelEntries, x, y)));
+        }
         List<Bind> with = this.s.clashes.get(b);
         if (with != null) {
             for (Bind o : with) {
                 entries.add(new Popup.Entry(I18n.get("control_freak.menu.fine", o.name), () -> this.setFine(Clashes.pair(b.id, o.id), true), true, Ui.YELLOW));
+            }
+        }
+        List<Bind> softWith = this.s.soft.get(b);
+        if (softWith != null) {
+            for (Bind o : softWith) {
+                entries.add(new Popup.Entry(I18n.get("control_freak.menu.real", o.name), () -> this.setReal(Clashes.pair(b.id, o.id), true), true, Ui.RED));
+                entries.add(new Popup.Entry(I18n.get("control_freak.menu.fine", o.name), () -> this.setFine(Clashes.pair(b.id, o.id), true), true, Ui.YELLOW));
+            }
+        }
+        for (String pair : new ArrayList<>(this.state.real)) {
+            String[] ids = pair.split("\\|");
+            if (ids.length != 2 || !(ids[0].equals(b.id) || ids[1].equals(b.id))) {
+                continue;
+            }
+            Bind o = this.state.bind(ids[0].equals(b.id) ? ids[1] : ids[0]);
+            if (o != null) {
+                entries.add(Popup.Entry.of(I18n.get("control_freak.menu.not_real", o.name), () -> this.setReal(pair, false)));
             }
         }
         for (String pair : new ArrayList<>(this.state.fine)) {
@@ -664,11 +756,117 @@ final class ListPage implements Page {
         this.s.popup(b.name, entries, x, y);
     }
 
+    private void behaviourMenu(Bind bind, int x, int y) {
+        List<Popup.Entry> entries = new ArrayList<>();
+        for (Bind.Behaviour behaviour : Bind.Behaviour.values()) {
+            if (behaviour == Bind.Behaviour.TOGGLE && (bind.id.equals("key.attack") || bind.id.equals("key.use"))) {
+                continue;
+            }
+            if (behaviour == Bind.Behaviour.PRESS_RELEASE && !bind.held) {
+                continue;
+            }
+            entries.add(new Popup.Entry(I18n.get("control_freak.behaviour." + behaviour.name().toLowerCase(java.util.Locale.ROOT)), () -> {
+                this.state.setBehaviour(bind.id, behaviour);
+                this.s.rebuild();
+            }, true, bind.behaviour == behaviour ? Ui.ACCENT : Ui.WHITE));
+        }
+        this.s.popup(I18n.get("control_freak.menu.behaviour"), entries, x, y);
+    }
+
+    private void addToWheel(Bind bind, Wheels.Notch notch) {
+        if (notch == null) {
+            return;
+        }
+        this.removeManaged(bind.id);
+        notch.binds.add(bind.id);
+        this.state.setKey(bind.id, Combo.NONE);
+        this.state.save();
+        this.state.refresh();
+        this.s.rebuild();
+    }
+
+    private void addToNewWheel(Bind bind) {
+        Wheels.Wheel wheel = this.state.newWheel(I18n.get("control_freak.wheels.default_name"));
+        if (wheel != null) {
+            this.addToWheel(bind, wheel.page(0).get(0));
+        }
+    }
+
+    private void removeManaged(String id) {
+        this.state.wheels.list.forEach(w -> w.pages.forEach(p -> p.forEach(n -> n.binds.remove(id))));
+        this.state.tapHolds.list.forEach(k -> {
+            k.tap.remove(id);
+            k.hold.remove(id);
+        });
+    }
+
+    private void fireHold(Bind bind) {
+        if (bind.current.isNone()) {
+            return;
+        }
+        TapHolds.Key key = this.state.tapHolds.list.stream().filter(k -> Keys.current(ControlFreak.TAP_HOLD[k.slot - 1]).equals(bind.current)).findFirst().orElse(null);
+        if (key == null) {
+            key = this.state.newTapHold(I18n.get("control_freak.taphold.default_name"));
+            if (key == null) {
+                return;
+            }
+            this.state.setKey(TapHolds.id(key.slot), bind.current);
+        }
+        Combo trigger = bind.current;
+        for (Bind other : this.state.binds()) {
+            if (other != bind && other.current.equals(trigger) && !other.current.isNone() && !this.state.managed(other)) {
+                key.tap.add(other.id);
+                this.state.setKey(other.id, Combo.NONE);
+            }
+        }
+        this.removeManaged(bind.id);
+        key.hold.add(bind.id);
+        this.state.setKey(bind.id, Combo.NONE);
+        this.state.save();
+        this.s.rebuild();
+    }
+
+    private void firePress(Bind bind) {
+        TapHolds.Key key = this.state.tapHolds.list.stream().filter(k -> k.hold.contains(bind.id)).findFirst().orElse(null);
+        if (key == null) {
+            return;
+        }
+        Combo combo = Keys.current(ControlFreak.TAP_HOLD[key.slot - 1]);
+        this.state.setBehaviour(bind.id, Bind.Behaviour.NORMAL);
+        key.hold.remove(bind.id);
+        key.tap.remove(bind.id);
+        for (String id : List.copyOf(key.tap)) {
+            this.state.setKey(id, combo);
+            key.tap.remove(id);
+        }
+        this.state.setKey(bind.id, combo);
+        if (key.isEmpty()) {
+            this.state.deleteTapHold(key.slot);
+        }
+        this.s.rebuild();
+    }
+
     private Popup.Entry setEntry(String label, Bind b, Combo to, boolean enabled) {
         return new Popup.Entry(label, () -> {
             this.state.setKey(b.id, to);
             this.s.rebuild();
         }, enabled, Ui.WHITE);
+    }
+
+    private String softLine(Bind b, Bind o) {
+        Clashes.Why why = this.s.found.why(b, o);
+        String reason = why == null ? "" : I18n.get("control_freak.soft." + why.name().toLowerCase(java.util.Locale.ROOT));
+        return I18n.get("control_freak.details.soft_with", o.name, reason);
+    }
+
+    private void setReal(String pair, boolean real) {
+        if (real) {
+            this.state.real.add(pair);
+        } else {
+            this.state.real.remove(pair);
+        }
+        this.state.save();
+        this.s.rebuild();
     }
 
     private void setFine(String pair, boolean fine) {

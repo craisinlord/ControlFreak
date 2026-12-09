@@ -52,7 +52,6 @@ public final class Smart {
 
     public static final Set<Combo> RESERVED = Set.of(Combo.key(256), Combo.key(290), Combo.key(291), Combo.key(292), Combo.key(300), Combo.mouse(0), Combo.mouse(1), Combo.mouse(2));
     public static final int COMBO_BUDGET = 6;
-    // minecraft's own keys a mount or vehicle also listens to
     private static final Set<String> VANILLA_CORE = Set.of("key.attack", "key.use", "key.forward", "key.left", "key.back", "key.right", "key.jump", "key.sneak", "key.sprint", "key.drop",
             "key.inventory", "key.chat", "key.playerlist", "key.pickItem", "key.command", "key.swapOffhand", "key.togglePerspective", "key.screenshot", "key.fullscreen");
     public static final Set<String> VANILLA_SPARE = Set.of("key.saveToolbarActivator", "key.loadToolbarActivator", "key.socialInteractions", "key.smoothCamera", "key.spectatorOutlines");
@@ -62,7 +61,6 @@ public final class Smart {
     private static final String[][] PAIR_WORDS = {{"next", "previous"}, {"next", "prev"}, {"up", "down"}, {"raise", "lower"}, {"in", "out"}, {"increase", "decrease"},
             {"forward", "backward"}, {"forwards", "backwards"}, {"left", "right"}, {"plus", "minus"}, {"higher", "lower"}};
 
-    // alt+z, alt+r and alt+f1..f12 open the nvidia and amd overlays or start recording, alt+f4 closes the game
     public static boolean driverKey(Combo c) {
         if (c.type() != Combo.KEY || (c.mod() & Combo.ALT) == 0) {
             return false;
@@ -132,7 +130,6 @@ public final class Smart {
     private static final Pattern IN_SCREEN = Pattern.compile("hovered|tooltip|recipe|search|ingredient|bookmark|crafting grid|transfer to|storage|cheat|\\bjei\\b|\\bemi\\b|compare");
     private static final Pattern OWN_SCREEN = Pattern.compile("quest map|selected quest|preview|\\bpage\\b");
     private static final Pattern RIDING = Pattern.compile("dragon|broom|\\bmount|dismount|vehicle|riding|\\bboat|\\btrain\\b|aircraft|glider|steer|at the helm|\\bpilot|throttle|\\bhorse\\b");
-    // only does something while that mod's item is in hand, so two mods never fire together
     private static final Pattern HELD_ITEM = Pattern.compile("\\bguns?\\b|\\breload\\b|\\bammo\\b|attachment|fire ?mode|gauntlet|gadget|\\bwand\\b|\\bstaff\\b");
     private static final Pattern POWER = Pattern.compile("abilit|power|skill|spell");
     private static final Pattern ARMOR = Pattern.compile("\\b(helmet|helm|chestplate|leggings|boots)\\b.*abilit|abilit.*\\b(helmet|helm|chestplate|leggings|boots)\\b");
@@ -202,7 +199,6 @@ public final class Smart {
         if (text.contains("modifier")) {
             return Kind.OTHER;
         }
-        // order matters, "open spell book" is a menu not an ability
         if (MENU_FIRST.matcher(text).find()) {
             return Kind.MENU;
         }
@@ -222,45 +218,135 @@ public final class Smart {
     }
 
     public static boolean share(Bind a, Bind b) {
+        return shareWhy(a, b) != null;
+    }
+
+    public static Clashes.Why shareWhy(Bind a, Bind b) {
         Situation sa = situation(a);
         Situation sb = situation(b);
         boolean otherMod = !a.modName.equals(b.modName);
         if (sa == Situation.OWN_SCREEN || sb == Situation.OWN_SCREEN) {
-            return sa != sb || otherMod;
+            return sa != sb || otherMod ? Clashes.Why.OWN_SCREEN : null;
         }
         if (sa == sb) {
             if (sa == Situation.RIDING || sa == Situation.TALK) {
-                // you ride one mod's mount at a time
-                return otherMod;
+                return otherMod ? (sa == Situation.RIDING ? Clashes.Why.MOUNTS : Clashes.Why.TALK) : null;
             }
             String slot = gear(a);
             String other = gear(b);
             if (sa != Situation.NORMAL || !otherMod) {
-                return false;
+                return null;
             }
-            // two mods' "Zoom" or "Toggle HUD" on one key do the same thing together
             if (classify(a) == Kind.TOGGLE && classify(b) == Kind.TOGGLE && plainName(a).equals(plainName(b))) {
-                return true;
+                return Clashes.Why.SAME_TOGGLE;
             }
             if (slot != null && slot.equals(other)) {
-                return true;
+                return Clashes.Why.SAME_SLOT;
             }
-            // two binds that each need their own mod's item, suit or power: hand-made pack layouts share these on purpose
             boolean ca = slot != null || held(a);
             boolean cb = other != null || held(b);
-            return ca && cb && !(isHand(slot) && other != null && !isHand(other)) && !(isHand(other) && slot != null && !isHand(slot));
+            boolean ok = ca && cb && !(isHand(slot) && other != null && !isHand(other)) && !(isHand(other) && slot != null && !isHand(slot));
+            return ok ? Clashes.Why.OWN_ITEM : null;
         }
         if (sa == Situation.SCREEN || sb == Situation.SCREEN) {
-            return true;
+            return Clashes.Why.MENU;
         }
-        // a riding key on a world ability is what hand-made pack layouts do too. never on a menu
         if (sa == Situation.RIDING && sb == Situation.NORMAL) {
-            return otherMod && classify(b) != Kind.MENU && !core(b);
+            return otherMod && classify(b) != Kind.MENU && !core(b) ? Clashes.Why.RIDING : null;
         }
         if (sb == Situation.RIDING && sa == Situation.NORMAL) {
-            return otherMod && classify(a) != Kind.MENU && !core(a);
+            return otherMod && classify(a) != Kind.MENU && !core(a) ? Clashes.Why.RIDING : null;
         }
-        return sa != Situation.NORMAL && sb != Situation.NORMAL;
+        if (sa != Situation.NORMAL && sb != Situation.NORMAL) {
+            return sa == Situation.RIDING || sb == Situation.RIDING ? Clashes.Why.RIDING : Clashes.Why.TALK;
+        }
+        return null;
+    }
+
+    public static Clashes.Soft softener(Collection<Bind> binds, Predicate<Bind> locked, Rules rules) {
+        Map<Bind, List<int[]>> sides = sides(binds, rules.shares());
+        Set<Combo> anchors = anchors(binds, locked);
+        return (a, b) -> {
+            if (rules.real().contains(Clashes.pair(a.id, b.id))) {
+                return null;
+            }
+            if (copies(a, locked, anchors) || copies(b, locked, anchors)) {
+                return Clashes.Why.COPIES;
+            }
+            if (packShare(sides, a, b)) {
+                return Clashes.Why.PACK;
+            }
+            Clashes.Why w = rules.allFire() ? shareWhy(a, b) : null;
+            if (w != null) {
+                return w;
+            }
+            if (Places.apart(a, b)) {
+                return Clashes.Why.GUESSED;
+            }
+            return sameModDefaults(a, b) ? Clashes.Why.SAME_MOD : null;
+        };
+    }
+
+    private static Map<Bind, List<int[]>> sides(Collection<Bind> binds, List<List<List<String>>> shareGroups) {
+        Map<Bind, List<int[]>> out = new HashMap<>();
+        for (int g = 0; g < shareGroups.size(); g++) {
+            List<List<String>> group = shareGroups.get(g);
+            for (int side = 0; side < group.size(); side++) {
+                for (Bind b : binds) {
+                    if (inSide(b, group.get(side))) {
+                        out.computeIfAbsent(b, k -> new ArrayList<>()).add(new int[] {g, side});
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    private static boolean packShare(Map<Bind, List<int[]>> sides, Bind a, Bind b) {
+        List<int[]> x = sides.get(a);
+        List<int[]> y = sides.get(b);
+        if (x == null || y == null) {
+            return false;
+        }
+        for (int[] p : x) {
+            for (int[] q : y) {
+                if (p[0] == q[0] && p[1] != q[1]) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static Set<Combo> anchors(Collection<Bind> binds, Predicate<Bind> locked) {
+        Set<Combo> anchors = new HashSet<>();
+        for (Bind b : binds) {
+            if (locked.test(b) && b.category.equals("key.categories.movement") && !b.current.isNone()) {
+                anchors.add(b.current);
+            }
+        }
+        return anchors;
+    }
+
+    private static boolean copies(Bind b, Predicate<Bind> locked, Set<Combo> anchors) {
+        return !locked.test(b) && !b.current.isNone() && b.current.equals(b.modDefault) && (modifierKey(b.current) || anchors.contains(b.current) || RESERVED.contains(b.current));
+    }
+
+    private static final Pattern GUI_GUESS = Pattern.compile("\\bsort\\b|scroll (up|down|left|right)|\\(world ?map\\)|hovered");
+
+    static Bind.Place nameGuess(Bind b) {
+        String t = (b.name + " " + b.id).toLowerCase(Locale.ROOT);
+        if (RARE.matcher(t).find()) {
+            return null;
+        }
+        if (!MENU_FIRST.matcher(t).find() && (IN_SCREEN.matcher(t).find() || GUI_GUESS.matcher(t).find())) {
+            return Bind.Place.GUI;
+        }
+        Kind k = classify(b);
+        if (situation(b) == Situation.RIDING || k == Kind.ABILITY || k == Kind.MENU || k == Kind.TOGGLE) {
+            return Bind.Place.GAME;
+        }
+        return null;
     }
 
     private static String plainName(Bind b) {
@@ -271,7 +357,6 @@ public final class Smart {
         return VANILLA_CORE.contains(b.id) || b.id.startsWith("key.hotbar.") || b.category.equals("key.categories.movement");
     }
 
-    // a weapon in hand and armor on your body happen together all the time, those never share
     private static boolean isHand(String slot) {
         return "mainhand".equals(slot) || "offhand".equals(slot);
     }
@@ -291,7 +376,6 @@ public final class Smart {
 
     private static String findGear(Bind b) {
         String text = b.name.toLowerCase(Locale.ROOT) + " " + b.id.toLowerCase(Locale.ROOT);
-        // "Ability 3" of two hero mods: you have one power set at a time, so slot 3 lines up
         Matcher n = NUMBER.matcher(b.name.trim());
         if (n.matches() && !b.modDefault.isNone() && POWER.matcher(n.group(1).toLowerCase(Locale.ROOT)).find()) {
             return "power " + Integer.parseInt(n.group(2));
@@ -356,6 +440,7 @@ public final class Smart {
         final Map<Bind, Bind> mate = new HashMap<>();
         boolean modifiers = true;
         boolean allFire = true;
+        Set<String> real = Set.of();
 
         Ctx(Mode mode, Clashes.Overlap overlap, Set<String> fine, Layout layout) {
             this.mode = mode;
@@ -369,11 +454,17 @@ public final class Smart {
         }
 
         boolean sharedOk(Bind a, Bind b) {
+            if (this.real.contains(Clashes.pair(a.id, b.id))) {
+                return false;
+            }
             return this.mirror.contains(a) || this.mirror.contains(b) || this.canShare(a, b) || sameModDefaults(a, b);
         }
 
         boolean canShare(Bind a, Bind b) {
-            return (this.allFire && share(a, b)) || this.packShare(a, b);
+            if (this.real.contains(Clashes.pair(a.id, b.id))) {
+                return false;
+            }
+            return (this.allFire && share(a, b)) || this.packShare(a, b) || Places.apart(a, b);
         }
 
         boolean packShare(Bind a, Bind b) {
@@ -420,10 +511,12 @@ public final class Smart {
         }
     }
 
-    // modifiers=false on fabric, no combos at all then.
-    // allFire=false on fabric too: vanilla keeps one bind per key, so a guessed share would leave one bind dead
-    public record Rules(Map<String, Kind> kinds, List<List<List<String>>> shares, boolean modifiers, boolean allFire) {
+    public record Rules(Map<String, Kind> kinds, List<List<List<String>>> shares, boolean modifiers, boolean allFire, Set<String> real) {
         public static final Rules DEFAULT = new Rules(Map.of(), List.of(), true, true);
+
+        public Rules(Map<String, Kind> kinds, List<List<List<String>>> shares, boolean modifiers, boolean allFire) {
+            this(kinds, shares, modifiers, allFire, Set.of());
+        }
 
         public Rules(Map<String, Kind> kinds, List<List<List<String>>> shares, boolean modifiers) {
             this(kinds, shares, modifiers, true);
@@ -435,7 +528,6 @@ public final class Smart {
     }
 
     public static Plan plan(List<Bind> binds, Mode mode, Clashes.Overlap overlap, Set<String> fine, Predicate<Bind> locked, Layout layout, Rules rules) {
-        // solving moves b.current around, always put the real keys back
         Map<Bind, Combo> real = new HashMap<>();
         binds.forEach(b -> real.put(b, b.current));
         try {
@@ -444,8 +536,6 @@ public final class Smart {
             if (mode != Mode.FULL || first.moves().isEmpty()) {
                 return first;
             }
-            // full layout is greedy in places, so plan again on its own result until it settles.
-            // pressing it twice then changes nothing
             Map<Bind, Move> last = new LinkedHashMap<>();
             first.moves().forEach(m -> last.put(m.bind(), m));
             List<Share> shares = new ArrayList<>(first.shares());
@@ -476,7 +566,7 @@ public final class Smart {
             }
             Set<String> after = new HashSet<>(fine);
             after.addAll(kept.keySet());
-            int clashesAfter = Clashes.find(binds, overlap, after).size();
+            int clashesAfter = count(binds, overlap, after, locked, rules);
             Set<Bind> sharing = new HashSet<>();
             for (Share sh : kept.values()) {
                 for (Bind x : new Bind[] {sh.a(), sh.b()}) {
@@ -490,6 +580,10 @@ public final class Smart {
         } finally {
             real.forEach((b, c) -> b.current = c);
         }
+    }
+
+    private static int count(List<Bind> binds, Clashes.Overlap overlap, Set<String> fine, Predicate<Bind> locked, Rules rules) {
+        return Clashes.sort(binds, overlap, fine, softener(binds, locked, rules)).hard().size();
     }
 
     private static Score score(List<Move> moves, int shared) {
@@ -515,6 +609,7 @@ public final class Smart {
         Ctx ctx = new Ctx(mode, overlap, fine, layout);
         ctx.modifiers = rules.modifiers();
         ctx.allFire = rules.allFire();
+        ctx.real = rules.real();
         for (int g = 0; g < shareGroups.size(); g++) {
             List<List<String>> group = shareGroups.get(g);
             for (int side = 0; side < group.size(); side++) {
@@ -549,7 +644,6 @@ public final class Smart {
         for (Bind b : binds) {
             perMod.merge(b.modName, 1, Integer::sum);
         }
-        // imp: how close to the hand it should sit. need: how bad it is to leave it unbound
         for (Bind b : binds) {
             double i = ctx.kinds.get(b).weight;
             double need = Math.max(i, 0.35);
@@ -584,7 +678,7 @@ public final class Smart {
             ctx.imp.put(b, i);
             ctx.need.put(b, need);
         }
-        int before = Clashes.find(binds, overlap, fine).size();
+        int before = count(binds, overlap, fine, locked, rules);
         Set<Bind> real = new HashSet<>();
         Map<Combo, List<Bind>> byKey = new HashMap<>();
         for (Bind b : binds) {
@@ -638,7 +732,6 @@ public final class Smart {
         }
         findMates(binds, new HashSet<>(solve), ctx);
         Map<Bind, Combo> result = solveAll(solve, ctx, layout);
-        // too many alt combos? keep the most important ones, ban the rest and solve again
         for (int round = 0; round < 12; round++) {
             List<Bind> combos = new ArrayList<>();
             for (Bind b : solve) {
@@ -651,7 +744,6 @@ public final class Smart {
                 break;
             }
             combos.sort(Comparator.comparingDouble((Bind b) -> -ctx.imp.get(b)).thenComparing(b -> b.id));
-            // a pair keeps its combos together or not at all, a half kept pair is never stable
             Map<Bind, Bind> twins = twins(solve);
             Set<Bind> keep = new HashSet<>();
             for (Bind b : combos) {
@@ -714,7 +806,7 @@ public final class Smart {
                 }
             }
         }
-        int clashesAfter = Clashes.find(binds, overlap, after).size();
+        int clashesAfter = count(binds, overlap, after, locked, rules);
         Map<Bind, Bind> twins = twins(binds);
         for (Map.Entry<Bind, Combo> e : old.entrySet()) {
             Bind b = e.getKey();
@@ -802,7 +894,6 @@ public final class Smart {
                     break;
                 }
             }
-            // a numbered slot the mod put on a key is a real key (hero packs: Ability 1 to 5 on R G V C X)
             for (Bind b : fam) {
                 if (b.modDefault.isNone()) {
                     ctx.family.put(b, cycler);
@@ -888,7 +979,6 @@ public final class Smart {
                 Combo to = result.get(lead);
                 Combo p = to == null || to.isNone() ? null : bestPartner(follower, to, ctx, slots);
                 if (p == null && to != null && !to.isNone()) {
-                    // the solve gave the key beside it away, look for two free keys side by side
                     ctx.taken.getOrDefault(to, new ArrayList<>()).remove(lead);
                     Combo bestLead = to;
                     double bestCost = NO;
@@ -931,7 +1021,6 @@ public final class Smart {
             riders.forEach((lead, list) -> {
                 Combo to = result.get(lead);
                 for (Bind b : list) {
-                    // a rider can still clash with something else of its own mod on that key
                     if (to.isNone() || ctx.blocked(b, to) || ctx.family.containsKey(b) || badness(b, ctx, to, layout) >= NO) {
                         stray.add(b);
                         continue;
@@ -976,7 +1065,6 @@ public final class Smart {
         return best;
     }
 
-    // next and previous of one mod move as one: the follower takes the key beside the leader's
     private static void pairUp(List<Bind> group, Ctx ctx) {
         ctx.pairLead.clear();
         Map<String, Bind[]> stems = new LinkedHashMap<>();
@@ -1020,7 +1108,6 @@ public final class Smart {
         return out;
     }
 
-    // the other half of a pair that is not moving, so the one that moves lands beside it
     private static void findMates(List<Bind> binds, Set<Bind> moving, Ctx ctx) {
         Map<String, Bind[]> stems = new HashMap<>();
         for (Bind b : binds) {
@@ -1089,7 +1176,6 @@ public final class Smart {
         }
         for (Map.Entry<Combo, List<Bind>> e : on.entrySet()) {
             List<Bind> group = e.getValue();
-            // who keeps the key: its own claim plus half of everyone who could stay beside it
             Map<Bind, Double> weight = new HashMap<>();
             for (Bind b : group) {
                 double w = claim(b, ctx);
@@ -1145,11 +1231,9 @@ public final class Smart {
                 }
                 double c = imp * bad;
                 Bind follower = ctx.pairLead.get(b);
-                // only when moving: a pair the last run could not keep together stays put
                 if (follower != null && !slot.equals(b.current) && bestPartner(follower, slot, ctx, slotSet) == null) {
                     c += 3 + 6 * Math.max(imp, ctx.imp.get(follower));
                 }
-                // next on the forward side button, previous on the back one
                 if (follower != null && slot.equals(Combo.mouse(3))) {
                     c += 1;
                 }
@@ -1176,7 +1260,6 @@ public final class Smart {
                 }
                 cost[i][j] = c;
             }
-            // one private "leave it unbound" column per bind
             for (int j = m; j < m + n; j++) {
                 double need = ctx.need.get(b);
                 double free = b.current.isNone() ? need * 12 : need * 25 + move + (b.modDefault.isNone() ? 0 : 2);
