@@ -38,7 +38,9 @@ public final class TapHoldRun {
                 continue;
             }
             if (holding[slot]) {
-                if (down && !pressed) {
+                // Fire once per press: while the key stays down after a hold, ignore the
+                // clicks that OS key-repeat adds, so the hold never starts over.
+                if (down) {
                     continue;
                 }
                 holding[slot] = false;
@@ -70,7 +72,7 @@ public final class TapHoldRun {
 
     private static void fire(TapHolds.Key k, int slot, boolean hold, KeyMapping heldBy) {
         lastFired = slot * 2 + (hold ? 1 : 0);
-        WheelRun.press(k.side(hold), heldBy);
+        WheelRun.pressOnce(k.side(hold), heldBy);
     }
 
     static boolean waiting(int slot) {

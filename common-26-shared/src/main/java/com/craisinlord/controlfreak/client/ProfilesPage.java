@@ -196,7 +196,7 @@ final class ProfilesPage implements Page {
             return;
         }
         this.renaming = true;
-        this.s.nameBox.visible = true;
+        Mc.visible(this.s.nameBox, true);
         this.s.nameBox.setValue(this.picked);
         this.s.setFocused(this.s.nameBox);
         this.s.nameBox.setFocused(true);
@@ -216,7 +216,7 @@ final class ProfilesPage implements Page {
 
     void cancelRename() {
         this.renaming = false;
-        this.s.nameBox.visible = false;
+        Mc.visible(this.s.nameBox, false);
     }
 
     boolean renameKey(int key) {

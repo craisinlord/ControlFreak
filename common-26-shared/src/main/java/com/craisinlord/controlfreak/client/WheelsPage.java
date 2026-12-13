@@ -11,7 +11,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 final class WheelsPage implements Page {
@@ -84,7 +83,7 @@ final class WheelsPage implements Page {
             this.notch = -1;
         }
         if (w != null) {
-            this.page = Mth.clamp(this.page, 0, w.pages.size() - 1);
+            this.page = Math.clamp(this.page, 0, w.pages.size() - 1);
             if (this.notch >= w.page(this.page).size()) {
                 this.notch = -1;
             }
@@ -127,7 +126,7 @@ final class WheelsPage implements Page {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
         if (this.typing == Typing.NONE) {
-            this.s.wheelBox.visible = false;
+            Mc.visible(this.s.wheelBox, false);
         }
         Wheels.Wheel w = this.wheel();
         if (this.pickingIcon && this.notch(w) != null) {
@@ -474,7 +473,7 @@ final class WheelsPage implements Page {
         EditBox box = this.s.wheelBox;
         box.setPosition(x, y);
         box.setWidth(right - x - dw - 4);
-        box.visible = true;
+        Mc.visible(box, true);
         this.chip(g, "wpick:done", done, right - dw, y - 1, dw, mouseX, mouseY, false, true, this::closePicker);
         y += 18;
         int top = y;
@@ -486,7 +485,7 @@ final class WheelsPage implements Page {
             }
         }
         int max = Math.max(0, this.pickRows.size() * ROW - (bottom - top));
-        this.pickScroll = Mth.clamp(this.pickScroll, 0, max);
+        this.pickScroll = Math.clamp(this.pickScroll, 0, max);
         g.enableScissor(this.s.mx, top, this.s.mx + this.s.mw, bottom);
         int ry = top - (int) this.pickScroll;
         for (Bind b : this.pickRows) {
@@ -526,7 +525,7 @@ final class WheelsPage implements Page {
         EditBox box = this.s.wheelBox;
         box.setPosition(x, y);
         box.setWidth(right - x - dw - 4);
-        box.visible = true;
+        Mc.visible(box, true);
         this.chip(g, "wicon:done", done, right - dw, y - 1, dw, mouseX, mouseY, false, true, this::closePicker);
         y += 18;
         int top = y;
@@ -534,7 +533,7 @@ final class WheelsPage implements Page {
         List<String> rows = this.iconIds.stream().filter(id -> id.contains(this.iconFilter)).toList();
         int rowHeight = 20;
         int max = Math.max(0, rows.size() * rowHeight - (bottom - top));
-        this.pickScroll = Mth.clamp(this.pickScroll, 0, max);
+        this.pickScroll = Math.clamp(this.pickScroll, 0, max);
         g.enableScissor(this.s.mx, top, this.s.mx + this.s.mw, bottom);
         int ry = top - (int) this.pickScroll;
         for (String id : rows) {
@@ -583,7 +582,7 @@ final class WheelsPage implements Page {
         EditBox box = this.s.wheelBox;
         box.setPosition(nx, y + 1);
         box.setWidth(nw);
-        box.visible = true;
+        Mc.visible(box, true);
         this.chip(g, "wheels:save", save, nx + nw + 4, y, sw, mouseX, mouseY, false, true, this::finishTyping);
         return y + BTN + 4;
     }
@@ -668,7 +667,7 @@ final class WheelsPage implements Page {
     void startTyping(Typing t, String value) {
         this.typing = t;
         EditBox box = this.s.wheelBox;
-        box.visible = true;
+        Mc.visible(box, true);
         box.setValue(value);
         this.filter = Query.parse("");
         this.s.setFocused(box);
@@ -679,7 +678,7 @@ final class WheelsPage implements Page {
         this.typing = Typing.NONE;
         EditBox box = this.s.wheelBox;
         if (box != null) {
-            box.visible = false;
+            Mc.visible(box, false);
             box.setFocused(false);
         }
     }

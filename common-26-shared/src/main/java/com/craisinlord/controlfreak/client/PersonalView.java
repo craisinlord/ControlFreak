@@ -9,7 +9,6 @@ import java.util.Set;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.util.Mth;
 
 // the save and apply previews for personal defaults, shown in place of the profile list
 final class PersonalView {
@@ -105,7 +104,7 @@ final class PersonalView {
         Font font = this.s.font();
         int listBottom = this.s.bottom - 2;
         int max = Math.max(0, this.lines.size() * Ui.ROW - (listBottom - listTop));
-        this.scroll = Mth.clamp(this.scroll, 0, max);
+        this.scroll = Math.clamp(this.scroll, 0, max);
         g.enableScissor(this.s.mx, listTop, this.s.mx + this.s.mw, listBottom);
         int y = listTop - (int) this.scroll;
         for (Personal.Line l : this.lines) {

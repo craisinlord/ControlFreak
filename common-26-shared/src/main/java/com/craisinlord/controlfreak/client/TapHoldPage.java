@@ -12,7 +12,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.util.Mth;
 
 final class TapHoldPage implements Page {
     enum Typing { NONE, NAME, SEARCH }
@@ -100,7 +99,7 @@ final class TapHoldPage implements Page {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
         if (this.typing == Typing.NONE) {
-            this.s.wheelBox.visible = false;
+            Mc.visible(this.s.wheelBox, false);
         }
         TapHolds.Key k = this.key();
         if (this.picking && k != null) {
@@ -247,7 +246,7 @@ final class TapHoldPage implements Page {
         EditBox box = this.s.wheelBox;
         box.setPosition(x, y);
         box.setWidth(right - x - dw - 4);
-        box.visible = true;
+        Mc.visible(box, true);
         this.chip(g, "thpick:done", done, right - dw, y - 1, dw, mouseX, mouseY, false, true, this::closePicker);
         y += 18;
         int top = y;
@@ -259,7 +258,7 @@ final class TapHoldPage implements Page {
             }
         }
         int max = Math.max(0, this.pickRows.size() * ROW - (bottom - top));
-        this.pickScroll = Mth.clamp(this.pickScroll, 0, max);
+        this.pickScroll = Math.clamp(this.pickScroll, 0, max);
         g.enableScissor(this.s.mx, top, this.s.mx + this.s.mw, bottom);
         int ry = top - (int) this.pickScroll;
         for (Bind b : this.pickRows) {
@@ -301,7 +300,7 @@ final class TapHoldPage implements Page {
         EditBox box = this.s.wheelBox;
         box.setPosition(nx, y + 1);
         box.setWidth(nw);
-        box.visible = true;
+        Mc.visible(box, true);
         this.chip(g, "th:save", save, nx + nw + 4, y, sw, mouseX, mouseY, false, true, this::finishTyping);
         return y + BTN + 4;
     }
@@ -357,7 +356,7 @@ final class TapHoldPage implements Page {
     void startTyping(Typing t, String value) {
         this.typing = t;
         EditBox box = this.s.wheelBox;
-        box.visible = true;
+        Mc.visible(box, true);
         box.setValue(value);
         this.filter = Query.parse("");
         this.s.setFocused(box);
@@ -368,7 +367,7 @@ final class TapHoldPage implements Page {
         this.typing = Typing.NONE;
         EditBox box = this.s.wheelBox;
         if (box != null) {
-            box.visible = false;
+            Mc.visible(box, false);
             box.setFocused(false);
         }
     }

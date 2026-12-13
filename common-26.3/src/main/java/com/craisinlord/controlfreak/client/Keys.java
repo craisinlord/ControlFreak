@@ -20,7 +20,8 @@ public final class Keys {
     static final Set<String> VANILLA = Set.of("key.attack", "key.use", "key.forward", "key.left", "key.back", "key.right", "key.jump", "key.sneak", "key.sprint", "key.drop",
             "key.inventory", "key.chat", "key.playerlist", "key.pickItem", "key.command", "key.socialInteractions", "key.screenshot", "key.togglePerspective", "key.smoothCamera",
             "key.fullscreen", "key.spectatorOutlines", "key.swapOffhand", "key.saveToolbarActivator", "key.loadToolbarActivator", "key.advancements",
-            "key.quickActions", "key.toggleGui", "key.toggleSpectatorShaderEffects", "key.spectatorHotbar");
+            "key.quickActions", "key.toggleGui", "key.toggleSpectatorShaderEffects", "key.spectatorHotbar",
+            "key.friends");
     // combos, layouts and saved files speak glfw codes, 26.3 runs on sdl scancodes. pairs matched by key name
     private static final Int2IntMap TO_SDL = new Int2IntOpenHashMap();
     private static final Int2IntMap TO_GLFW = new Int2IntOpenHashMap();

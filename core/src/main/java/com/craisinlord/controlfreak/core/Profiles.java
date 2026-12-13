@@ -20,6 +20,7 @@ public final class Profiles {
     public static final class Profile {
         public String name;
         public final Map<String, Combo> keys = new LinkedHashMap<>();
+        public final Map<String, Bind.Behaviour> behaviours = new LinkedHashMap<>();
         public final Set<String> hidden = new HashSet<>();
         public final Set<String> hiddenCats = new HashSet<>();
         public final List<String> pinned = new ArrayList<>();
@@ -104,6 +105,7 @@ public final class Profiles {
         if (!from.name.equals(DEFAULT)) {
             p.keys.putAll(from.keys);
         }
+        p.behaviours.putAll(from.behaviours);
         p.hidden.addAll(from.hidden);
         p.hiddenCats.addAll(from.hiddenCats);
         p.pinned.addAll(from.pinned);

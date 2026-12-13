@@ -27,6 +27,9 @@ public final class Personal {
         public String layout;
         public Boolean numpad;
         public String groupBy;
+        public List<Wheels.Wheel> wheels;
+        public List<TapHolds.Key> tapHolds;
+        public Integer holdMs;
     }
 
     public enum Status { NEW, CHANGED, REMOVE }

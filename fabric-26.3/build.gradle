@@ -40,11 +40,9 @@ dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version_26_3}"
     implementation "net.fabricmc:fabric-loader:${fabric_loader_version_26_3}"
     implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_26_3}"
-    // optional: real modifier keys. -Pamecs puts it in the dev run
+    // required: real modifier keys, so amecs is always in the dev run
     compileOnly "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc26.3.0:1.0.3"
-    if (findProperty('amecs')) {
-        localRuntime "maven.modrinth:amecs:1.6.6+mc26.3"
-    }
+    localRuntime "maven.modrinth:amecs:1.6.7+mc26.3"
     // -Pcontrolify puts controlify (3.x) + yacl in the dev run, only to test the controller link
     if (findProperty('controlify')) {
         localRuntime "maven.modrinth:controlify:fo76vL20"

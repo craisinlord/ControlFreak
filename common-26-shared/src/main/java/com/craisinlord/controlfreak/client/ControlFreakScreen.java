@@ -25,14 +25,12 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.input.MouseButtonInfo;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
-import net.minecraft.util.Mth;
 
-public final class ControlFreakScreen extends Screen {
+public final class ControlFreakScreen extends ControlFreakScreenBase {
+    long renderedFrames;
     enum Tab { LIST, KEYBOARD, SMART, WHEELS, TAP_HOLD, PROFILES, PACK }
 
     record Hit(String id, int x, int y, int w, int h, IntConsumer click) {
@@ -127,9 +125,9 @@ public final class ControlFreakScreen extends Screen {
     private void computeLayout() {
         this.top = 18;
         this.bottom = this.height - 26;
-        this.sw = Mth.clamp((int) (this.width * 0.22), 96, 130);
+        this.sw = Math.clamp((int) (this.width * 0.22), 96, 130);
         this.details = this.width >= 560;
-        this.dw = this.details ? Mth.clamp((int) (this.width * 0.24), 110, 150) : 0;
+        this.dw = this.details ? Math.clamp((int) (this.width * 0.24), 110, 150) : 0;
         this.sx = 4;
         this.mx = this.sx + this.sw + 4;
         this.dx = this.width - 4 - this.dw;
@@ -153,11 +151,11 @@ public final class ControlFreakScreen extends Screen {
         this.addRenderableWidget(this.search);
         this.nameBox = new EditBox(this.font, 0, 0, 100, 14, Component.translatable("control_freak.profiles.name"));
         this.nameBox.setMaxLength(32);
-        this.nameBox.visible = this.profilesPage.renaming;
+        Mc.visible(this.nameBox, this.profilesPage.renaming);
         this.addRenderableWidget(this.nameBox);
         this.wheelBox = new EditBox(this.font, 0, 0, 100, 14, Component.translatable("control_freak.wheels.name"));
         this.wheelBox.setMaxLength(48);
-        this.wheelBox.visible = this.wheelsPage.typing != WheelsPage.Typing.NONE || this.tapHoldPage.typing != TapHoldPage.Typing.NONE;
+        Mc.visible(this.wheelBox, this.wheelsPage.typing != WheelsPage.Typing.NONE || this.tapHoldPage.typing != TapHoldPage.Typing.NONE);
         this.wheelBox.setResponder(v -> {
             if (this.tab == Tab.TAP_HOLD) {
                 this.tapHoldPage.typed(v);
@@ -167,9 +165,9 @@ public final class ControlFreakScreen extends Screen {
         });
         this.addRenderableWidget(this.wheelBox);
         int by = this.height - 22;
-        int doneW = Mth.clamp(this.width / 8, 50, 80);
-        int resetW = Mth.clamp(this.width / 7, 64, 90);
-        int undoW = Mth.clamp(this.width / 9, 44, 70);
+        int doneW = Math.clamp(this.width / 8, 50, 80);
+        int resetW = Math.clamp(this.width / 7, 64, 90);
+        int undoW = Math.clamp(this.width / 9, 44, 70);
         int x = this.width - 4 - doneW;
         this.doneButton = this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), b -> this.onClose()).bounds(x, by, doneW, 20).build());
         x -= resetW + 4;
@@ -341,7 +339,7 @@ public final class ControlFreakScreen extends Screen {
         int hoverX = this.popup != null ? -1 : mouseX;
         int hoverY = this.popup != null ? -1 : mouseY;
         if (this.capturing()) {
-            String hint = I18n.get(this.lookup ? "control_freak.hint.lookup" : "control_freak.hint.listen");
+            String hint = I18n.get(this.lookup ? "control_freak.hint.lookup" : !Keys.loader.modifiers() ? "control_freak.hint.listen.no_modifiers" : "control_freak.hint.listen");
             g.centeredText(this.font, Ui.trim(this.font, hint, this.width - 8), this.width / 2, 5, Ui.YELLOW);
         } else {
             g.centeredText(this.font, this.title, this.width / 2, 5, Ui.WHITE);
@@ -359,6 +357,7 @@ public final class ControlFreakScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partial) {
         super.extractRenderState(g, mouseX, mouseY, partial);
+        this.renderedFrames++;
         if (this.popup != null) {
             Ui.overlay(g, () -> this.popup.render(g, this.font, mouseX, mouseY));
         } else if (!this.details && this.tab == Tab.LIST) {
@@ -387,7 +386,7 @@ public final class ControlFreakScreen extends Screen {
         g.fill(this.sx + 3, areaTop - 2, this.sx + this.sw - 3, areaTop - 1, Ui.LINE);
         this.fitSide();
         int max = Math.max(0, this.sideH - (this.bottom - areaTop - 2));
-        this.sideScroll = Mth.clamp(this.sideScroll, 0, max);
+        this.sideScroll = Math.clamp(this.sideScroll, 0, max);
         g.enableScissor(this.sx, areaTop, this.sx + this.sw, this.bottom);
         int y = areaTop + 2 - (int) this.sideScroll;
         for (SideRow row : this.sideRows) {
@@ -479,7 +478,11 @@ public final class ControlFreakScreen extends Screen {
     }
 
     void confirm(String question, Runnable yes) {
-        List<Popup.Entry> entries = List.of(new Popup.Entry(I18n.get("control_freak.confirm.yes"), yes, true, Ui.RED), Popup.Entry.of(I18n.get("gui.cancel"), () -> {
+        this.confirm(question, I18n.get("control_freak.confirm.yes"), yes);
+    }
+
+    private void confirm(String question, String action, Runnable yes) {
+        List<Popup.Entry> entries = List.of(new Popup.Entry(action, yes, true, Ui.RED), Popup.Entry.of(I18n.get("gui.cancel"), () -> {
         }));
         this.popup = Popup.centered(this.font, question, entries, this.width, this.height);
     }
@@ -488,7 +491,16 @@ public final class ControlFreakScreen extends Screen {
         List<Popup.Entry> entries = new ArrayList<>();
         entries.add(Popup.Entry.of(I18n.get("control_freak.reset.pack"), () -> this.confirm(I18n.get("control_freak.confirm.reset_pack"), () -> this.resetAll(true))));
         entries.add(Popup.Entry.of(I18n.get("control_freak.reset.mod"), () -> this.confirm(I18n.get("control_freak.confirm.reset_mod"), () -> this.resetAll(false))));
-        this.popup(null, entries, x, y - 2 * Popup.ROW - 8);
+        List<State.KeyEdit> moddedKeys = this.state.moddedKeyUnbinds();
+        entries.add(new Popup.Entry(I18n.get("control_freak.reset.unbind_modded"), () -> {
+            String question = I18n.get("control_freak.confirm.unbind_modded", moddedKeys.size());
+            this.confirm(question, I18n.get("control_freak.menu.unbind"), () -> {
+                int count = this.state.setMany(moddedKeys, false);
+                this.status = I18n.get("control_freak.status.unbound", count);
+                this.rebuild();
+            });
+        }, !moddedKeys.isEmpty(), Ui.RED));
+        this.popup(null, entries, x, y - entries.size() * Popup.ROW - 8);
     }
 
     private void resetAll(boolean toPack) {
@@ -577,7 +589,10 @@ public final class ControlFreakScreen extends Screen {
     }
 
     String heldLabel() {
-        return Keys.label(Keys.combo(InputConstants.getKey(new KeyEvent(this.pendingMod, this.pendingScan, 0)))) + " + …";
+        if (!Keys.loader.modifiers()) {
+            return I18n.get("control_freak.hint.modifiers_required");
+        }
+        return Keys.label(Keys.combo(InputConstants.getKey(Mc.keyEvent(this.pendingMod, this.pendingScan, 0)))) + " + …";
     }
 
     void deliver(Combo c) {
@@ -673,14 +688,18 @@ public final class ControlFreakScreen extends Screen {
             this.pendingMod = key;
             this.pendingScan = scan;
         } else {
+            if (!Keys.loader.modifiers() && (this.pendingMod >= 0 || Keys.modFromBits(mods) != Combo.NO_MOD)) {
+                this.rejectUnsupportedModifiers();
+                return;
+            }
             int mod = Keys.fit(Keys.modFromBits(mods));
-            this.deliver(Keys.combo(InputConstants.getKey(new KeyEvent(key, scan, mods))).withMod(mod));
+            this.deliver(Keys.combo(InputConstants.getKey(Mc.keyEvent(key, scan, mods))).withMod(mod));
         }
     }
 
     private boolean onKeyUp(int key, int scan) {
         if (this.capturing() && this.pendingMod == key) {
-            this.deliver(Keys.combo(InputConstants.getKey(new KeyEvent(key, scan, 0))));
+            this.deliver(Keys.combo(InputConstants.getKey(Mc.keyEvent(key, scan, 0))));
             return true;
         }
         return false;
@@ -697,10 +716,19 @@ public final class ControlFreakScreen extends Screen {
             return true;
         }
         if (this.capturing()) {
+            if (!Keys.loader.modifiers() && Keys.held() != Combo.NO_MOD) {
+                this.rejectUnsupportedModifiers();
+                return true;
+            }
             this.deliver(Combo.mouse(button).withMod(Keys.fit(Keys.held())));
             return true;
         }
         return false;
+    }
+
+    private void rejectUnsupportedModifiers() {
+        this.stopCapture();
+        this.status = I18n.get("control_freak.status.modifiers_unsupported");
     }
 
     private boolean clickHits(double mouseX, double mouseY, int button) {
@@ -726,7 +754,7 @@ public final class ControlFreakScreen extends Screen {
     }
 
     private void clickSound() {
-        this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.minecraft.getSoundManager().play(Mc.clickSound());
     }
 
     Hit findHit(String id) {

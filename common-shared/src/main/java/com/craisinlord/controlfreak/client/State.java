@@ -44,6 +44,13 @@ import net.minecraft.network.chat.Component;
 public final class State {
     public static final State I = new State();
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static final Set<String> VANILLA_DEBUG_KEYS = Set.of(
+            "key.debug.clearChat", "key.debug.copyLocation", "key.debug.copyRecreateCommand", "key.debug.crash",
+            "key.debug.debugOptions", "key.debug.dumpDynamicTextures", "key.debug.dumpVersion", "key.debug.environmentAttributeOptions",
+            "key.debug.focusPause", "key.debug.fpsCharts", "key.debug.improvedTransparency", "key.debug.lightmapTexture",
+            "key.debug.modifier", "key.debug.networkCharts", "key.debug.overlay", "key.debug.profiling", "key.debug.profilingChart",
+            "key.debug.reloadChunk", "key.debug.reloadResourcePacks", "key.debug.showAdvancedTooltips", "key.debug.showChunkBorders",
+            "key.debug.showHitboxes", "key.debug.spectate", "key.debug.switchGameMode");
 
     public static final class Pack {
         public final Map<String, Combo> keys = new LinkedHashMap<>();
@@ -719,6 +726,17 @@ public final class State {
     public void deleteProfile(String name) {
         this.profiles.delete(name, this.live);
         this.commit();
+    }
+
+    List<KeyEdit> moddedKeyUnbinds() {
+        List<KeyEdit> edits = new ArrayList<>();
+        for (Bind b : this.binds()) {
+            if (!b.current.isNone() && !Keys.VANILLA.contains(b.id) && !b.id.matches("key\\.hotbar\\.[1-9]")
+                    && !VANILLA_DEBUG_KEYS.contains(b.id)) {
+                edits.add(new KeyEdit(b.id, Combo.NONE));
+            }
+        }
+        return edits;
     }
 
     public int resetAll(boolean toPack) {

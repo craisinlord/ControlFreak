@@ -16,6 +16,14 @@ import net.minecraft.world.level.levelgen.WorldOptions;
 import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 final class Mc {
+    static double mouseX(Minecraft client) {
+        return client.mouseHandler.xpos();
+    }
+
+    static double mouseY(Minecraft client) {
+        return client.mouseHandler.ypos();
+    }
+
     static final SystemToast.SystemToastId TOAST = new SystemToast.SystemToastId();
 
     private Mc() {

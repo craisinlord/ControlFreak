@@ -8,7 +8,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public final class WheelHud {
@@ -35,7 +34,7 @@ public final class WheelHud {
         holdRing(g, w, h);
         primed(g, font, w, h);
         if (WheelRun.flashTicks > 0 && !WheelRun.flash.isEmpty()) {
-            int alpha = Mth.clamp(WheelRun.flashTicks * 255 / 10, 20, 255);
+            int alpha = Math.clamp(WheelRun.flashTicks * 255 / 10, 20, 255);
             g.centeredText(font, WheelRun.flash, w / 2, h / 2 + 14, (alpha << 24) | 0xFFFFFF);
         }
     }
@@ -80,7 +79,7 @@ public final class WheelHud {
         int count = notches.size();
         int cx = w / 2;
         int cy = h / 2;
-        int r = Mth.clamp(Math.min(w, h) * 3 / 10, 52, 100);
+        int r = Math.clamp(Math.min(w, h) * 3 / 10, 52, 100);
         g.fill(0, 0, w, h, DIM_BG);
         for (int i = 0; i < count; i++) {
             double a = Wheels.angle(i, count);

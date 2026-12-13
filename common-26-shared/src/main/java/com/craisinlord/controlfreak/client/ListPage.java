@@ -21,7 +21,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 
 final class ListPage implements Page {
     enum View { ALL, NEW, PINNED, CLASHES, UNBOUND, CHANGED, HIDDEN }
@@ -249,7 +248,7 @@ final class ListPage implements Page {
         Item foot = new Item(Item.FOOTER, "", I18n.get("control_freak.group_by", groupName), null, null);
         this.place(foot, y + 4, HEAD_H);
         this.contentH = y + 4 + HEAD_H;
-        this.scroll = Mth.clamp(this.scroll, 0, this.maxScroll());
+        this.scroll = Math.clamp(this.scroll, 0, this.maxScroll());
     }
 
     private int place(Item item, int y, int h) {
@@ -265,11 +264,11 @@ final class ListPage implements Page {
 
     @Override
     public void scroll(double amount) {
-        this.scroll = Mth.clamp(this.scroll - amount * ROW_H * 2, 0, this.maxScroll());
+        this.scroll = Math.clamp(this.scroll - amount * ROW_H * 2, 0, this.maxScroll());
     }
 
     int keyW() {
-        return Mth.clamp((int) (this.s.mw * 0.32), 56, 100);
+        return Math.clamp((int) (this.s.mw * 0.32), 56, 100);
     }
 
     @Override
@@ -616,7 +615,7 @@ final class ListPage implements Page {
         for (Item item : this.items) {
             if (item.bind == b) {
                 int listH = this.s.bottom - this.s.top;
-                this.scroll = Mth.clamp(item.y - listH / 3.0, 0, Math.max(0, this.contentH - listH));
+                this.scroll = Math.clamp(item.y - listH / 3.0, 0, Math.max(0, this.contentH - listH));
                 return;
             }
         }

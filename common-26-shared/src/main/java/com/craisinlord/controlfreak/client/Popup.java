@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 
 final class Popup {
     record Entry(String label, Runnable run, boolean enabled, int color) {
@@ -15,6 +17,7 @@ final class Popup {
     static final int ROW = 12;
     final String title;
     final List<Entry> entries;
+    List<FormattedCharSequence> body = List.of();
     int x;
     int y;
     int w;
@@ -40,6 +43,20 @@ final class Popup {
         return p;
     }
 
+    static Popup help(Font font, String title, String text, String done, int screenW, int screenH) {
+        Popup popup = centered(font, title, List.of(Entry.of(done, () -> {})), screenW, screenH);
+        popup.w = Math.min(288, screenW - 8);
+        popup.body = font.split(Component.literal(text), Math.max(1, popup.w - 12));
+        popup.h += popup.bodyHeight();
+        popup.x = (screenW - popup.w) / 2;
+        popup.y = Math.max(4, (screenH - popup.h) / 2);
+        return popup;
+    }
+
+    private int bodyHeight() {
+        return this.body.isEmpty() ? 0 : this.body.size() * 10 + 4;
+    }
+
     private int titleH() {
         return this.title == null ? 0 : ROW + 2;
     }
@@ -53,6 +70,11 @@ final class Popup {
             ty += this.titleH();
             g.fill(this.x + 1, ty - 2, this.x + this.w - 1, ty - 1, Ui.LINE);
         }
+        for (FormattedCharSequence line : this.body) {
+            g.text(font, line, this.x + 6, ty + 2, Ui.WHITE);
+            ty += 10;
+        }
+        if (!this.body.isEmpty()) ty += 4;
         for (Entry e : this.entries) {
             if (e.enabled && Ui.in(mouseX, mouseY, this.x, ty, this.w, ROW)) {
                 g.fill(this.x + 1, ty, this.x + this.w - 1, ty + ROW, Ui.TINT_HOVER);
@@ -63,7 +85,7 @@ final class Popup {
     }
 
     Entry at(double mouseX, double mouseY) {
-        int ty = this.y + 3 + this.titleH();
+        int ty = this.y + 3 + this.titleH() + this.bodyHeight();
         for (Entry e : this.entries) {
             if (Ui.in(mouseX, mouseY, this.x, ty, this.w, ROW)) {
                 return e.enabled ? e : null;
@@ -74,6 +96,6 @@ final class Popup {
     }
 
     int entryY(int index) {
-        return this.y + 3 + this.titleH() + index * ROW + ROW / 2;
+        return this.y + 3 + this.titleH() + this.bodyHeight() + index * ROW + ROW / 2;
     }
 }

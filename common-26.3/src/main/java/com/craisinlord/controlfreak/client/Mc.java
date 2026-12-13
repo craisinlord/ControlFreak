@@ -3,6 +3,13 @@ package com.craisinlord.controlfreak.client;
 import com.mojang.blaze3d.Blaze3D;
 import java.nio.file.Path;
 import com.mojang.blaze3d.pipeline.RenderTarget;
+import java.util.List;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.Screen;
@@ -15,6 +22,39 @@ import net.minecraft.world.level.levelgen.presets.WorldPresets;
 
 // 26.3 moved screens onto Gui and input onto sdl, this keeps 26-shared the same for both
 final class Mc {
+    static void visible(AbstractWidget widget, boolean visible) {
+        widget.visible = visible;
+    }
+
+    static SimpleSoundInstance clickSound() {
+        return SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F);
+    }
+
+    static KeyEvent keyEvent(int key, int scan, int modifiers) {
+        return new KeyEvent(key, scan, modifiers);
+    }
+
+    static ItemStack item(String id) {
+        Identifier key = Identifier.tryParse(id);
+        if (key == null) {
+            return ItemStack.EMPTY;
+        }
+        return BuiltInRegistries.ITEM.getOptional(key).map(ItemStack::new).orElse(ItemStack.EMPTY);
+    }
+
+    static List<String> itemIds() {
+        return BuiltInRegistries.ITEM.keySet().stream().map(Identifier::toString).sorted().toList();
+    }
+
+
+    static double mouseX(Minecraft client) {
+        return client.mouseHandler.xpos();
+    }
+
+    static double mouseY(Minecraft client) {
+        return client.mouseHandler.ypos();
+    }
+
     static final SystemToast.SystemToastId TOAST = new SystemToast.SystemToastId();
 
     private Mc() {

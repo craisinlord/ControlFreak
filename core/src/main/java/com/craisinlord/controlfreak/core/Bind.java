@@ -3,6 +3,8 @@ package com.craisinlord.controlfreak.core;
 public final class Bind {
     public enum Place { ANY, GAME, GUI, OTHER }
 
+    public enum Behaviour { NORMAL, TOGGLE, PRESS_RELEASE }
+
     public final String id;
     public final String name;
     public final String category;
@@ -14,6 +16,9 @@ public final class Bind {
     public String keyLabel = "";
     public String keyOnlyLabel = "";
     public Places.Guess guess;
+    public Behaviour behaviour = Behaviour.NORMAL;
+    public boolean held;
+    public String locationLabel = "";
 
     public Bind(String id, String name, String category, String modName, Place place, String placeLabel, Combo modDefault, Combo current) {
         this.id = id;

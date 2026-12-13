@@ -17,6 +17,8 @@ abstract class KeyboardHandlerMixin {
     private void control_freak$key(long handle, int action, KeyEvent event, CallbackInfo ci) {
         if (action == GLFW.GLFW_PRESS) {
             ControlFreak.input(Keys.combo(InputConstants.getKey(event)), event.modifiers());
+        } else if (action == GLFW.GLFW_RELEASE) {
+            ControlFreak.release(Keys.combo(InputConstants.getKey(event)));
         }
     }
 }

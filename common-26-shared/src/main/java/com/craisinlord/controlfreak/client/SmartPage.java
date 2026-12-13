@@ -12,7 +12,6 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
-import net.minecraft.util.Mth;
 
 final class SmartPage implements Page {
     private record Snapshot(String profile, List<Combo> keys, Set<String> fine) {
@@ -201,7 +200,7 @@ final class SmartPage implements Page {
         boolean shareRow = !this.plan.shares().isEmpty();
         int rows = this.plan.moves().size() + (shareRow ? 1 : 0);
         int max = Math.max(0, rows * Ui.ROW - (listBottom - listTop));
-        this.scroll = Mth.clamp(this.scroll, 0, max);
+        this.scroll = Math.clamp(this.scroll, 0, max);
         g.enableScissor(this.s.mx, listTop, this.s.mx + this.s.mw, listBottom);
         int y = listTop - (int) this.scroll;
         this.hoverRow = -2;

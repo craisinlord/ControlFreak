@@ -198,6 +198,16 @@ public final class WheelRun {
     }
 
     static int press(List<String> ids, KeyMapping fireKey) {
+        return press(ids, fireKey, false);
+    }
+
+    // Tap/hold actions: each bind gets one short press, even while the trigger is still held.
+    // Only Press-and-release binds stay down until the trigger is let go, since they need the release.
+    static int pressOnce(List<String> ids, KeyMapping fireKey) {
+        return press(ids, fireKey, true);
+    }
+
+    private static int press(List<String> ids, KeyMapping fireKey, boolean once) {
         int done = 0;
         for (String id : ids) {
             KeyMapping k = State.I.mapping(id);
@@ -213,8 +223,9 @@ public final class WheelRun {
             }
             k.clickCount++;
             k.setDown(true);
-            if (fireKey != null) {
-                held.add(new Held(k, fireKey, bind != null && bind.behaviour == Bind.Behaviour.PRESS_RELEASE));
+            boolean pressRelease = bind != null && bind.behaviour == Bind.Behaviour.PRESS_RELEASE;
+            if (fireKey != null && (!once || pressRelease)) {
+                held.add(new Held(k, fireKey, pressRelease));
             } else {
                 pending.add(new Pending(k, TAP_TICKS));
             }
@@ -256,8 +267,8 @@ public final class WheelRun {
             lastX = Double.NaN;
             return;
         }
-        double x = mc.mouseHandler.xpos();
-        double y = mc.mouseHandler.ypos();
+        double x = Mc.mouseX(mc);
+        double y = Mc.mouseY(mc);
         if (!Double.isNaN(lastX)) {
             mouse(x - lastX, y - lastY);
         }

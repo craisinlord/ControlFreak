@@ -40,13 +40,13 @@ dependencies {
     mappings loom.officialMojangMappings()
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version_1_21_1}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version_1_21_1}"
-    // optional: real modifier keys. -Pamecs puts it in the dev run
+    // required: real modifier keys, so amecs is always in the dev run
     // pinned below latest, newer amecs jars need a newer loom than this build has.
-    // the dev run uses just the modifiers module, the 1.21.1 bundle wants a separate amecsapi jar
     modCompileOnly "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc1.21.1:1.0.2"
-    if (findProperty('amecs')) {
-        modLocalRuntime "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc1.21.1:1.0.2"
-    }
+    // loom here doesn't load the jars amecs bundles, so its modules go in one by one
+    modLocalRuntime "maven.modrinth:amecs:1.6.6+mc1.21.1"
+    modLocalRuntime "de.siphalor.amecs.amecs-api-legacy:amecs-api-legacy-mc1.21.1:1.9.0"
+    modLocalRuntime "de.siphalor.amecs.amecs-key-modifiers:amecs-key-modifiers-mc1.21.1:1.0.3"
     // -Pcontrolify puts controlify (3.x) + yacl in the dev run, only to test the controller link
     if (findProperty('controlify')) {
         modLocalRuntime "maven.modrinth:controlify:y9bu5RxH"

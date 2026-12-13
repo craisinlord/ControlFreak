@@ -9,7 +9,6 @@ import java.util.Map;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.util.Mth;
 
 final class KeyboardPage implements Page {
     private static final String[] MOD_NAMES = {"control_freak.kb.mod.none", "key.keyboard.left.shift", "key.keyboard.left.control", "key.keyboard.left.alt"};
@@ -153,7 +152,7 @@ final class KeyboardPage implements Page {
         int listTop = y;
         int listBottom = this.s.bottom - 2;
         int max = Math.max(0, list.size() * Ui.ROW - (this.s.bottom - 4 - listTop));
-        this.scroll = Mth.clamp(this.scroll, 0, max);
+        this.scroll = Math.clamp(this.scroll, 0, max);
         g.enableScissor(this.s.mx, listTop, this.s.mx + this.s.mw, listBottom);
         y -= (int) this.scroll;
         for (Bind b : list) {

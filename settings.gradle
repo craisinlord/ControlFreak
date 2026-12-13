@@ -5,10 +5,10 @@ pluginManagement {
         maven { url = 'https://maven.fabricmc.net/' }
     }
     plugins {
-        id 'net.neoforged.moddev' version '2.0.148'
-        id 'net.neoforged.moddev.legacyforge' version '2.0.148'
-        id 'net.fabricmc.fabric-loom' version '1.16.3'
-        id 'net.fabricmc.fabric-loom-remap' version '1.16.3'
+        id 'net.neoforged.moddev' version '2.0.150'
+        id 'net.neoforged.moddev.legacyforge' version '2.0.150'
+        id 'net.fabricmc.fabric-loom' version '1.19.7'
+        id 'net.fabricmc.fabric-loom-remap' version '1.19.7'
     }
 }
 
@@ -21,7 +21,7 @@ rootProject.name = 'control_freak'
 include 'core'
 
 // -Pports=1.21.1 to only build some targets
-def ports = providers.gradleProperty('ports').getOrElse('1.20.1,1.21.1,26.1,26.3').split(',')*.trim()
+def ports = providers.gradleProperty('ports').getOrElse('1.20.1,1.21.1,26.1,26.3,26.4').split(',')*.trim()
 def present = { String name -> new File(settingsDir, "$name/build.gradle").exists() }
 
 [
@@ -29,8 +29,10 @@ def present = { String name -> new File(settingsDir, "$name/build.gradle").exist
     '1.21.1': ['neoforge-1.21.1', 'fabric-1.21.1'],
     '26.1'  : ['neoforge-26.1', 'fabric-26.1'],
     '26.3'  : ['neoforge-26.3', 'fabric-26.3'],
+    '26.4'  : ['neoforge-26.4', 'fabric-26.4'],
 ].each { v, mods ->
     if (ports.contains(v)) {
         mods.findAll(present).each { include it }
     }
 }
+

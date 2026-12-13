@@ -31,6 +31,7 @@ import net.minecraft.util.Mth;
 import org.lwjgl.glfw.GLFW;
 
 public final class ControlFreakScreen extends BaseScreen {
+    long renderedFrames;
     enum Tab { LIST, KEYBOARD, SMART, WHEELS, TAP_HOLD, PROFILES, PACK }
 
     record Hit(String id, int x, int y, int w, int h, IntConsumer click) {
@@ -356,6 +357,7 @@ public final class ControlFreakScreen extends BaseScreen {
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partial) {
         super.render(g, mouseX, mouseY, partial);
+        this.renderedFrames++;
         if (this.popup != null) {
             Ui.overlay(g, () -> this.popup.render(g, this.font, mouseX, mouseY));
         } else if (!this.details && this.tab == Tab.LIST) {
@@ -476,7 +478,11 @@ public final class ControlFreakScreen extends BaseScreen {
     }
 
     void confirm(String question, Runnable yes) {
-        List<Popup.Entry> entries = List.of(new Popup.Entry(I18n.get("control_freak.confirm.yes"), yes, true, Ui.RED), Popup.Entry.of(I18n.get("gui.cancel"), () -> {
+        this.confirm(question, I18n.get("control_freak.confirm.yes"), yes);
+    }
+
+    private void confirm(String question, String action, Runnable yes) {
+        List<Popup.Entry> entries = List.of(new Popup.Entry(action, yes, true, Ui.RED), Popup.Entry.of(I18n.get("gui.cancel"), () -> {
         }));
         this.popup = Popup.centered(this.font, question, entries, this.width, this.height);
     }
@@ -485,7 +491,16 @@ public final class ControlFreakScreen extends BaseScreen {
         List<Popup.Entry> entries = new ArrayList<>();
         entries.add(Popup.Entry.of(I18n.get("control_freak.reset.pack"), () -> this.confirm(I18n.get("control_freak.confirm.reset_pack"), () -> this.resetAll(true))));
         entries.add(Popup.Entry.of(I18n.get("control_freak.reset.mod"), () -> this.confirm(I18n.get("control_freak.confirm.reset_mod"), () -> this.resetAll(false))));
-        this.popup(null, entries, x, y - 2 * Popup.ROW - 8);
+        List<State.KeyEdit> moddedKeys = this.state.moddedKeyUnbinds();
+        entries.add(new Popup.Entry(I18n.get("control_freak.reset.unbind_modded"), () -> {
+            String question = I18n.get("control_freak.confirm.unbind_modded", moddedKeys.size());
+            this.confirm(question, I18n.get("control_freak.menu.unbind"), () -> {
+                int count = this.state.setMany(moddedKeys, false);
+                this.status = I18n.get("control_freak.status.unbound", count);
+                this.rebuild();
+            });
+        }, !moddedKeys.isEmpty(), Ui.RED));
+        this.popup(null, entries, x, y - entries.size() * Popup.ROW - 8);
     }
 
     private void resetAll(boolean toPack) {

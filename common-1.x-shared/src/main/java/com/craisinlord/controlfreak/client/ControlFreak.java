@@ -2,7 +2,11 @@ package com.craisinlord.controlfreak.client;
 
 import com.craisinlord.controlfreak.core.Combo;
 import com.craisinlord.controlfreak.core.Profiles;
+import com.craisinlord.controlfreak.core.TapHolds;
+import com.craisinlord.controlfreak.core.Wheels;
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -14,6 +18,9 @@ public final class ControlFreak {
     public static final String CATEGORY = "key.categories.control_freak";
     public static KeyMapping OPEN;
     public static KeyMapping CYCLE;
+    public static final KeyMapping[] WHEEL_OPEN = new KeyMapping[Wheels.SLOTS];
+    public static final KeyMapping[] WHEEL_FIRE = new KeyMapping[Wheels.SLOTS];
+    public static final KeyMapping[] TAP_HOLD = new KeyMapping[TapHolds.SLOTS];
     private static Runnable smoke;
 
     private ControlFreak() {
@@ -35,6 +42,13 @@ public final class ControlFreak {
         Keys.loader = loader;
         OPEN = loader.newKey("key.control_freak.open", CATEGORY);
         CYCLE = loader.newKey("key.control_freak.cycle", CATEGORY);
+        for (int i = 0; i < WHEEL_OPEN.length; i++) {
+            WHEEL_OPEN[i] = loader.newKey(Wheels.openId(i + 1), CATEGORY);
+            WHEEL_FIRE[i] = loader.newKey(Wheels.fireId(i + 1), CATEGORY);
+        }
+        for (int i = 0; i < TAP_HOLD.length; i++) {
+            TAP_HOLD[i] = loader.newKey(TapHolds.id(i + 1), CATEGORY);
+        }
         String dir = System.getProperty("control_freak.smoke", "");
         if (!dir.isEmpty()) {
             smoke = newSmoke(new File(dir));
@@ -43,6 +57,20 @@ public final class ControlFreak {
 
     public static Loader loader() {
         return Keys.loader;
+    }
+
+    public static List<KeyMapping> keys() {
+        List<KeyMapping> keys = new ArrayList<>(List.of(OPEN, CYCLE));
+        for (int i = 0; i < WHEEL_OPEN.length; i++) {
+            keys.add(WHEEL_OPEN[i]);
+            keys.add(WHEEL_FIRE[i]);
+        }
+        keys.addAll(List.of(TAP_HOLD));
+        return keys;
+    }
+
+    public static void preTick() {
+        WheelRun.preTick();
     }
 
     public static Screen opening(Screen screen) {
@@ -69,6 +97,9 @@ public final class ControlFreak {
         while (CYCLE.consumeClick()) {
             state.switchProfile(state.profiles.next(), true);
         }
+        WheelRun.tick(mc.screen != null);
+        TapHoldRun.tick(mc.screen != null);
+        BehaviourRun.tick(mc.screen != null);
         if (smoke != null) {
             smoke.run();
         }
@@ -80,6 +111,7 @@ public final class ControlFreak {
         if (!state.loaded || mc.screen != null || mc.level == null) {
             return;
         }
+        BehaviourRun.input(pressed, mods);
         for (Profiles.Profile p : state.profiles.list) {
             Combo hk = p.hotkey;
             if (!hk.isNone() && hk.type() == pressed.type() && hk.code() == pressed.code() && (hk.mod() == Combo.NO_MOD || hk.mod() == Keys.modFromBits(mods))) {
@@ -87,5 +119,9 @@ public final class ControlFreak {
                 return;
             }
         }
+    }
+
+    public static void release(Combo released) {
+        BehaviourRun.release(released);
     }
 }
